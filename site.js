@@ -156,12 +156,26 @@ function rbList(v) {
   const vs = VIDEOS.filter(x => !v || x.id !== v.id).slice(0, 5);
   return `<div class="rb-list"><p class="eyebrow">Poprzednie odcinki</p><ul>${vs.map(x => `<li><a href="#/film/${x.id}"><span class="xs faint">${fmtD(x.at)}</span><b>${esc(x.title)}</b></a></li>`).join('')}</ul><a class="link small" href="#/wideo">Wszystkie odcinki</a></div>`;
 }
+function liveBanner() {
+  const z = NW().zapowiedz; if (!z || !z.at || !z.temat) return '';
+  const at = new Date(z.at), now = new Date(); if (isNaN(at)) return '';
+  if (now - at > 3 * 3600e3) return '';
+  const pl = o => at.toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw', ...o });
+  const day = d => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
+  const godz = pl({ hour: '2-digit', minute: '2-digit' });
+  const prog = esc(z.program || 'RENTGEN LIVE');
+  let tag, when;
+  if (now >= at) { tag = `TERAZ NA ŻYWO W ${prog}`; when = 'Oglądaj teraz'; }
+  else if (day(now) === day(at)) { tag = `DZIŚ W ${prog}`; when = `GODZ. ${godz}`; }
+  else { tag = 'W NAJBLIŻSZYM LIVE NA KANALE BEZ MASKI'; when = `${pl({ weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase()}, GODZ. ${godz}`; }
+  return `<a class="live-banner${now >= at ? ' on' : ''}" href="${esc(z.url || YT + '/streams')}" ${ext}><span class="lb-tag"><span class="live-dot" aria-hidden="true"></span>${tag}:</span><span class="lb-t">${esc(z.temat).toUpperCase()}</span><span class="lb-w">${when}</span><span class="lb-go">Oglądaj na YouTube →</span></a>`;
+}
 function radarBox() {
   const t = RD().temat, v = VIDEOS[0];
   const left = t ? `<div class="rb-main"><p class="eyebrow"><span class="tag red">Temat dnia</span> ${fmtD(t.date)}</p><h3><a href="#/radar">${esc(t.title)}</a></h3><p class="small">${esc(t.lead)}</p>${t.change ? `<p class="small"><strong>Co to zmienia?</strong> ${esc(t.change)}</p>` : ''}<a class="btn sm red" href="#/radar">Czytaj Temat dnia</a></div>`
     : v ? `<a class="rb-main rb-video" href="#/film/${v.id}"><p class="eyebrow"><span class="tag red">Najnowszy materiał</span> ${fmtD(v.at)}</p><div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"><span class="play" aria-hidden="true">▶</span></div><h3>${esc(v.title)}</h3></a>` : '';
   return `<div class="radar-box"><div class="rb-head"><div><p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Radar Bez Maski</p><h2>Newsy i clou tematu</h2></div><a class="btn sm" href="#/radar">Cały Radar</a></div>
-    <div class="rb-grid">${left}${rbList(v)}</div>
+    ${liveBanner()}<div class="rb-grid">${left}${rbList(v)}</div>
     <div class="rb-ed">${[['7:00', 'poranne'], ['13:00', 'południowe'], ['20:00', 'wieczorne']].map(([h, l]) => { const e = (C.radar || []).find(x => x.slot === h); return `<a href="#/radar"><b>${h}</b> wydanie ${l}${e ? ' · ' + esc(e.items[0].title) : ' · wkrótce'}</a>`; }).join('')}</div></div>`;
 }
 function radarSlots() {

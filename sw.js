@@ -1,7 +1,7 @@
 // Bez Maski: tryb offline. Zawsze najpierw sieć, kopia w pamięci tylko gdy brak internetu.
 // Powiadomienia push (OneSignal). Aktywne dopiero po wpisaniu appId w data.js.
 try{importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');}catch(e){}
-const C='bezmaski-v9';
+const C='bezmaski-v10';
 const SHELL=['/','/index.html','/style.css','/logo.js','/data.js','/videos.js','/content.js','/site.js','/icon.svg','/icons/icon-192.png','/data/teczki.json','/data/radar.json','/data/news.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).catch(()=>{}));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()));});

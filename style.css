@@ -451,3 +451,13 @@ a.si:hover{transform:translateY(-1px)}
 .official{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 12px;border:1px solid var(--gold-dim);border-radius:999px;color:var(--gold);font-family:var(--display);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:var(--t-xs)}
 @media (max-width:480px){.official{letter-spacing:.02em;font-size:11px;padding:5px 10px;gap:6px}}
 .official{display:flex;width:fit-content;margin:0 auto 14px}
+
+/* baner zapowiedzi live */
+.live-banner{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 18px;padding:14px 18px;background:var(--red);color:#fff;border-radius:var(--r);text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}
+.live-banner:hover{filter:brightness(1.08)}
+.live-banner .live-dot{background:#fff}
+.lb-tag{font-family:var(--display);font-weight:800;letter-spacing:.08em;font-size:var(--t-sm)}
+.lb-t{font-family:var(--display);font-weight:800;font-size:clamp(17px,2.1vw,24px);line-height:1.2;flex:1 1 320px}
+.lb-w{font-family:var(--display);font-weight:800;letter-spacing:.06em;background:#fff;color:var(--red);padding:5px 10px;border-radius:4px;font-size:var(--t-sm);white-space:nowrap}
+.lb-go{font-size:var(--t-xs);font-weight:600;opacity:.9;white-space:nowrap}
+@media (max-width:640px){.lb-t{flex-basis:100%}}

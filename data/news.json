@@ -1,6 +1,18 @@
 {
  "breaking": [],
  "tylko": [],
- "live": { "on": false, "title": "", "lead": "", "url": "", "since": "" },
- "liveArchiwum": []
+ "live": {
+  "on": false,
+  "title": "",
+  "lead": "",
+  "url": "",
+  "since": ""
+ },
+ "liveArchiwum": [],
+ "zapowiedz": {
+  "at": "2026-12-06T18:00:00+01:00",
+  "temat": "Czy Hołownia i Kobosko podpisali umowy z datą wsteczną?",
+  "url": "https://www.youtube.com/watch?v=lFMXwYQ0j7M",
+  "program": "RENTGEN LIVE"
+ }
 }
