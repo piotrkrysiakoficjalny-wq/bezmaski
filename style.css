@@ -412,3 +412,28 @@ a.si:hover{transform:translateY(-1px)}
 .push-home{margin-top:18px;max-width:620px}
 .push-tags{display:flex;flex-wrap:wrap;gap:6px 16px}.push-tags label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 @media (max-width:640px){.news-bar .nb-d{display:none}}
+
+/* pasek NA BIEŻĄCO */
+.with-side{display:block}
+.side-feed{background:var(--bg2);border-bottom:1px solid var(--line)}
+.side-feed summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 20px;font-family:var(--display);font-weight:800;letter-spacing:.12em;font-size:var(--t-xs);color:var(--red)}
+.side-feed summary::-webkit-details-marker{display:none}
+.sf-first{color:var(--text);letter-spacing:0;font-family:var(--sans);font-weight:600;font-size:var(--t-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.sf-demo{margin:0 20px 6px;font-size:var(--t-xs);color:var(--warn)}
+.sf-list{list-style:none;margin:0;padding:0 12px}
+.sf-i{display:block;padding:10px 8px;border-top:1px solid var(--line);text-decoration:none;color:var(--text)}
+.sf-i:hover .sf-t{text-decoration:underline}
+.sf-i.br{border-left:3px solid var(--red);padding-left:10px}
+.sf-m{display:block;font-size:var(--t-xs);color:var(--faint);margin-bottom:2px}
+.sf-br{color:var(--red);letter-spacing:.08em}
+.sf-t{display:block;font-size:var(--t-sm);font-weight:600;line-height:1.35}
+.sf-more{display:block;padding:10px 20px 14px;font-size:var(--t-xs);color:var(--muted)}
+@media (min-width:1100px){
+  .with-side{display:grid;grid-template-columns:290px minmax(0,1fr);align-items:start}
+  .side-feed{position:sticky;top:var(--mast-h,64px);max-height:calc(100vh - var(--mast-h,64px));overflow:auto;border-bottom:0;border-right:1px solid var(--line)}
+  .side-feed summary{pointer-events:none;padding-top:16px}
+  .with-side main .wrap{max-width:min(var(--wrap),100%)}
+}
+.official{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 12px;border:1px solid var(--gold-dim);border-radius:999px;color:var(--gold);font-family:var(--display);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:var(--t-xs)}
+@media (max-width:480px){.official{letter-spacing:.02em;font-size:11px;padding:5px 10px;gap:6px}}
+.official{display:flex;width:fit-content;margin:0 auto 14px}

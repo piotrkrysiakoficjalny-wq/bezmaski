@@ -98,6 +98,7 @@ function film(id) {
 function home() {
   const latest = VIDEOS.slice(0, 6);
   return `${newsBar() ? `<div class="wrap" style="padding-top:14px">${newsBar()}</div>` : ''}<section class="hero"><div class="wrap">
+      <p class="official"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Jedyny oficjalny serwis Piotra Krysiaka</p>
       <div class="logo-big">${BMLogo({ sub: true })}</div>
       <p class="hero-sub">${esc(C.slogan)}</p>
       <div class="hero-actions"><a class="btn primary" href="#/teczki">Teczki spraw</a><a class="btn" href="#/wideo">Najnowsze odcinki</a><a class="btn red" href="#/informator">Masz informację? INFORMATOR</a></div>
@@ -613,6 +614,26 @@ function newsTrio() {
   </div>`;
 }
 
+
+/* ---------- pasek NA BIEŻĄCO (podgląd: ?pasek=1, wyłączenie: ?pasek=0) ---------- */
+const PASEK = (() => { try { const q = new URLSearchParams(location.search).get('pasek'); if (q === '1') localStorage.setItem('bm_pasek', '1'); if (q === '0') localStorage.removeItem('bm_pasek'); return localStorage.getItem('bm_pasek') === '1' || (window.SIDEFEED && SIDEFEED.on === true); } catch (e) { return false; } })();
+const hm = s => { const d = new Date(s); if (isNaN(d)) return ''; const now = new Date(); const min = Math.round((now - d) / 60000); if (min < 1) return 'przed chwilą'; if (min < 60) return min + ' min temu'; return d.toDateString() === now.toDateString() ? d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleString('pl-PL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); };
+function sideFeed() {
+  const n = NW();
+  let items = [...(n.breaking || []).map(x => ({ ...x, kind: 'breaking', href: '#/breaking/' + x.id })), ...(n.biezace || []).map(x => ({ ...x, href: x.link || x.sourceUrl || '#/radar' }))]
+    .sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 30);
+  const demo = !items.length;
+  if (demo) { const t = Date.now(); items = [
+    { kind: 'breaking', at: new Date(t - 2 * 60e3).toISOString(), title: 'Przykład pilnej wiadomości. Tu agent wstawi przeredagowany news', source: 'nazwa medium', href: '#/breaking' },
+    { at: new Date(t - 9 * 60e3).toISOString(), title: 'Przykład: najważniejsza wypowiedź z porannej rozmowy politycznej', source: 'nazwa stacji', href: '#/radar' },
+    { at: new Date(t - 38 * 60e3).toISOString(), title: 'Przykład: wiadomość z serwisu informacyjnego, własnymi słowami', source: 'nazwa serwisu', href: '#/radar' } ]; }
+  const wide = matchMedia('(min-width: 1100px)').matches;
+  const li = x => `<li><a class="sf-i${x.kind === 'breaking' ? ' br' : ''}" href="${esc(x.href)}"${/^https?:/.test(x.href) ? ' target="_blank" rel="noopener"' : ''}><span class="sf-m">${x.kind === 'breaking' ? '<b class="sf-br">BREAKING</b> ' : ''}${esc(hm(x.at))}${x.source ? ' · podało: ' + esc(x.source) : ''}</span><span class="sf-t">${esc(x.title)}</span></a></li>`;
+  return `<details class="side-feed"${wide ? ' open' : ''}><summary><span class="live-dot" aria-hidden="true"></span>NA BIEŻĄCO${!wide && items[0] ? `<span class="sf-first">${esc(items[0].title)}</span>` : ''}</summary>
+    ${demo ? '<p class="sf-demo">PODGLĄD. Poniżej przykłady, nie prawdziwe wiadomości.</p>' : ''}<ol class="sf-list">${items.map(li).join('')}</ol>
+    <a class="sf-more" href="#/radar">Cały Radar</a></details>`;
+}
+
 /* ---------- powiadomienia push (OneSignal) ---------- */
 let OS_READY = null;
 const pushOn = () => !!(window.PUSH && PUSH.appId);
@@ -675,8 +696,9 @@ function render() {
   else if (p[0] === 'tylko-u-nas') html = tylko(p[1]);
   else if (p[0] === 'na-zywo') html = naZywo();
   else html = (views[p[0]] || notFound)();
-  $('#app').innerHTML = header(p[0]) + `<main id="main">${html}</main>` + footer();
-  const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — Piotr Krysiak', rentgen: 'RENTGEN LIVE', radar: 'Radar', teczki: 'Teczki spraw', wideo: 'Wideo', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu' };
+  $('#app').innerHTML = header(p[0]) + (PASEK ? `<div class="with-side">${sideFeed()}<main id="main">${html}</main></div>` : `<main id="main">${html}</main>`) + footer();
+  if (PASEK) { const m = document.querySelector('.mast'); if (m) document.documentElement.style.setProperty('--mast-h', m.offsetHeight + 'px'); }
+  const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — jedyny oficjalny serwis Piotra Krysiaka', rentgen: 'RENTGEN LIVE', radar: 'Radar', teczki: 'Teczki spraw', wideo: 'Wideo', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu' };
   if (p[0] === 'teczka') { const t = allT().find(x => x.id === p[1]); document.title = (t ? t.title : 'Teczka') + ' · Bez Maski'; return; }
   document.title = p[0] === '' ? titles[''] : (titles[p[0]] || 'Bez Maski') + ' · Bez Maski';
 }
