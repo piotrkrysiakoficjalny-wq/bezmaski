@@ -545,8 +545,8 @@ function aplikacja() {
   const ios = isIOS();
   const steps = (h, li) => `<div class="card app-step"><h3>${h}</h3><ol>${li.map(x => `<li>${x}</li>`).join('')}</ol></div>`;
   const iphone = steps('iPhone i iPad (Safari)', ['Otwórz <b>bezmaski.me</b> w przeglądarce Safari.', 'Naciśnij przycisk <b>Udostępnij</b> (kwadrat ze strzałką w górę, na dole ekranu).', 'Przewiń listę i wybierz <b>Do ekranu początkowego</b>.', 'Naciśnij <b>Dodaj</b> w prawym górnym rogu.']);
-  const android = steps('Android (Chrome)', ['Otwórz <b>bezmaski.me</b> w przeglądarce Chrome.', 'Naciśnij przycisk <b>Zainstaluj</b> poniżej albo menu (trzy kropki w prawym górnym rogu).', 'Wybierz <b>Zainstaluj aplikację</b> lub <b>Dodaj do ekranu głównego</b>.', 'Potwierdź <b>Zainstaluj</b>.']);
-  const pc = steps('Komputer (Chrome lub Edge)', ['Otwórz <b>bezmaski.me</b>.', 'Naciśnij przycisk <b>Zainstaluj</b> poniżej albo ikonę instalacji na końcu paska adresu.', 'Potwierdź <b>Zainstaluj</b>. Ikona pojawi się na pulpicie.']);
+  const android = steps('Android (Chrome)', ['Otwórz <b>bezmaski.me</b> w przeglądarce Chrome.', 'Naciśnij przycisk <b>Zainstaluj</b> powyżej albo menu (trzy kropki w prawym górnym rogu).', 'Wybierz <b>Zainstaluj aplikację</b> lub <b>Dodaj do ekranu głównego</b>.', 'Potwierdź <b>Zainstaluj</b>.']);
+  const pc = steps('Komputer (Chrome lub Edge)', ['Otwórz <b>bezmaski.me</b>.', 'Naciśnij przycisk <b>Zainstaluj</b> powyżej albo ikonę instalacji na końcu paska adresu.', 'Potwierdź <b>Zainstaluj</b>. Ikona pojawi się na pulpicie.']);
   const body = isStandalone() ? `<p class="app-msg card">Korzystasz już z aplikacji Bez Maski.</p>` : `
     <div class="app-hero card"><div class="app-ico"><img src="icons/icon-192.png" width="96" height="96" alt=""></div>
       <div><h2 style="margin:0 0 6px">Bez Maski na telefonie</h2><p class="muted small" style="margin:0 0 14px">Bezpłatna. Bez sklepu z aplikacjami. Ikona na ekranie, pełny ekran, treści aktualizują się same. Ostatnio otwarte strony działają też bez internetu.</p>
