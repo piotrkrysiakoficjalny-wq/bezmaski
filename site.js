@@ -10,10 +10,10 @@ const C = window.CONTENT;
 const YT = YOUTUBE.url;
 const ext = 'target="_blank" rel="noopener noreferrer"';
 const PAY_ON = !!(window.PAYMENT && window.PAYMENT.enabled);
-// PODGLĄD czcionek w stylu prasowym: ?font=lemonde włącza, ?font=0 wraca do obecnych. Domyślnie wyłączony.
-const FONT_PRESS = (() => { try { const q = new URLSearchParams(location.search).get('font'); if (q === 'lemonde') localStorage.setItem('bm_font', 'press'); if (q === '0') localStorage.removeItem('bm_font'); return localStorage.getItem('bm_font') === 'press'; } catch (e) { return false; } })();
+// Czcionki w stylu prasowym (Source Serif 4 + Inter, licencja SIL OFL) — domyślne od 6.12.2026. Powrót do starych: ?font=0, ponowne włączenie: ?font=lemonde.
+const FONT_PRESS = (() => { try { const q = new URLSearchParams(location.search).get('font'); if (q === '0') localStorage.setItem('bm_font', 'old'); if (q === 'lemonde') localStorage.removeItem('bm_font'); return localStorage.getItem('bm_font') !== 'old'; } catch (e) { return true; } })();
 if (FONT_PRESS) { document.documentElement.classList.add('font-press'); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap'; document.head.appendChild(l); }
-const fontPill = () => FONT_PRESS ? '<div class="font-pill">Podgląd czcionek prasowych. <a href="?font=0">Wróć do obecnych</a></div>' : '';
+const fontPill = () => '';
 const PAY_SOON = '<p class="small muted" style="margin-top:12px">Płatności w Klubie uruchomimy po wyborze operatora płatności. Wtedy płatne części teczek będą odblokowywać się automatycznie po potwierdzeniu wpłaty.</p>';
 
 function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3600); }
