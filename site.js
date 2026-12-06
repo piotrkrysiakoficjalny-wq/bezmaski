@@ -564,11 +564,11 @@ document.addEventListener('click', async e => {
 /* ---------- BREAKING NEWS, TYLKO U NAS, NA ŻYWO (dane: data/news.json) ---------- */
 const NW = () => window.NEWS || { breaking: [], tylko: [], live: { on: false }, liveArchiwum: [] };
 const fmtT = s => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? esc(s) : d.toLocaleString('pl-PL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); };
-const NKIND = { breaking: ['breaking', 'BREAKING NEWS', 'Pilne informacje opublikowane między wydaniami Radaru. Krótko, z podanym źródłem. Rozwinięcie w teczce lub w kolejnym wydaniu.'], tylko: ['tylko-u-nas', 'TYLKO U NAS', 'Materiały i dokumenty, które Bez Maski publikuje jako pierwsze. Każdy wpis wskazuje, co jest ustaleniem redakcji, a co komentarzem.'] };
+const NKIND = { breaking: ['breaking', 'BREAKING NEWS', 'Pilne informacje opublikowane między wydaniami Radaru. Krótko, z podanym źródłem. Rozwinięcie w teczce lub w kolejnym wydaniu.'], tylko: ['tylko-u-nas', 'TYLKO U NAS', 'Materiały i dokumenty, które Bez Maski publikuje jako pierwsze. Każdy wpis wskazuje, co jest ustaleniem redakcji, a co komentarzem.'], biezace: ['na-biezaco', 'NA BIEŻĄCO', 'Wiadomości z innych mediów opracowane przez redakcję Bez Maski. Przy każdej podajemy, kto podał ją pierwszy, i link do oryginału.'] };
 function newsItem(kind, x, full) {
   const tz = x.teczka && allT().find(t => t.id === x.teczka);
   const href = `#/${NKIND[kind][0]}/${x.id}`;
-  return `<article class="card news-it ${kind}"><p class="eyebrow"><span class="tag red">${NKIND[kind][1]}</span> ${fmtT(x.at)}</p>
+  return `<article class="card news-it ${kind}"><p class="eyebrow"><span class="tag red">${NKIND[kind][1]}</span> ${fmtT(x.at)}${kind === 'biezace' && x.source ? ' · podało: ' + esc(x.source) : ''}</p>
     <h${full ? 2 : 3} class="news-h">${full ? esc(x.title) : `<a href="${href}">${esc(x.title)}</a>`}</h${full ? 2 : 3}>
     ${x.film && full ? player(x.film) : ''}
     <p class="${full ? '' : 'small'}" style="margin:0 0 8px">${esc(x.lead)}</p>
@@ -585,6 +585,7 @@ function newsPage(kind, id) {
 }
 const breaking = id => newsPage('breaking', id);
 const tylko = id => newsPage('tylko', id);
+const naBiezaco = id => newsPage('biezace', id);
 function naZywo() {
   const L = NW().live || {}, arch = NW().liveArchiwum || [];
   const ytId = L.url && (L.url.match(/(?:v=|youtu\.be\/|live\/)([\w-]{11})/) || [])[1];
@@ -620,7 +621,7 @@ const PASEK = (() => { try { const q = new URLSearchParams(location.search).get(
 const hm = s => { const d = new Date(s); if (isNaN(d)) return ''; const now = new Date(); const min = Math.round((now - d) / 60000); if (min < 1) return 'przed chwilą'; if (min < 60) return min + ' min temu'; return d.toDateString() === now.toDateString() ? d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleString('pl-PL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); };
 function sideFeed() {
   const n = NW();
-  let items = [...(n.breaking || []).map(x => ({ ...x, kind: 'breaking', href: '#/breaking/' + x.id })), ...(n.biezace || []).map(x => ({ ...x, href: x.link || x.sourceUrl || '#/radar' }))]
+  let items = [...(n.breaking || []).map(x => ({ ...x, kind: 'breaking', href: '#/breaking/' + x.id })), ...(n.biezace || []).map(x => ({ ...x, href: (x.body || x.lead) && x.id ? '#/na-biezaco/' + x.id : (x.link || x.sourceUrl || '#/radar') }))]
     .sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 30);
   const demo = !items.length;
   if (demo) { const t = Date.now(); items = [
@@ -631,7 +632,7 @@ function sideFeed() {
   const li = x => `<li><a class="sf-i${x.kind === 'breaking' ? ' br' : ''}" href="${esc(x.href)}"${/^https?:/.test(x.href) ? ' target="_blank" rel="noopener"' : ''}><span class="sf-m">${x.kind === 'breaking' ? '<b class="sf-br">BREAKING</b> ' : ''}${esc(hm(x.at))}${x.source ? ' · podało: ' + esc(x.source) : ''}</span><span class="sf-t">${esc(x.title)}</span></a></li>`;
   return `<details class="side-feed"${wide ? ' open' : ''}><summary><span class="live-dot" aria-hidden="true"></span>NA BIEŻĄCO${!wide && items[0] ? `<span class="sf-first">${esc(items[0].title)}</span>` : ''}</summary>
     ${demo ? '<p class="sf-demo">PODGLĄD. Poniżej przykłady, nie prawdziwe wiadomości.</p>' : ''}<ol class="sf-list">${items.map(li).join('')}</ol>
-    <a class="sf-more" href="#/radar">Cały Radar</a></details>`;
+    <a class="sf-more" href="#/na-biezaco">Wszystkie wiadomości</a> <a class="sf-more" href="#/radar">Radar</a></details>`;
 }
 
 /* ---------- powiadomienia push (OneSignal) ---------- */
@@ -694,11 +695,12 @@ function render() {
   else if (p[0] === 'film') html = film(p[1]);
   else if (p[0] === 'breaking') html = breaking(p[1]);
   else if (p[0] === 'tylko-u-nas') html = tylko(p[1]);
+  else if (p[0] === 'na-biezaco') html = naBiezaco(p[1]);
   else if (p[0] === 'na-zywo') html = naZywo();
   else html = (views[p[0]] || notFound)();
   $('#app').innerHTML = header(p[0]) + (PASEK ? `<div class="with-side">${sideFeed()}<main id="main">${html}</main></div>` : `<main id="main">${html}</main>`) + footer();
   if (PASEK) { const m = document.querySelector('.mast'); if (m) document.documentElement.style.setProperty('--mast-h', m.offsetHeight + 'px'); }
-  const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — jedyny oficjalny serwis Piotra Krysiaka', rentgen: 'RENTGEN LIVE', radar: 'Radar', teczki: 'Teczki spraw', wideo: 'Wideo', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu' };
+  const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-biezaco': 'NA BIEŻĄCO', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — jedyny oficjalny serwis Piotra Krysiaka', rentgen: 'RENTGEN LIVE', radar: 'Radar', teczki: 'Teczki spraw', wideo: 'Wideo', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu' };
   if (p[0] === 'teczka') { const t = allT().find(x => x.id === p[1]); document.title = (t ? t.title : 'Teczka') + ' · Bez Maski'; return; }
   document.title = p[0] === '' ? titles[''] : (titles[p[0]] || 'Bez Maski') + ' · Bez Maski';
 }
