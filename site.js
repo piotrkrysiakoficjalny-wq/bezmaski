@@ -666,6 +666,7 @@ if (pushOn() && localStorage.getItem('bm_push') === '1') osLoad().catch(() => {}
 function route() { return (location.hash.replace(/^#\/?/, '') || '').split('?')[0]; }
 function render() {
   const p = route().split('/');
+  if (p[0] === 'poznaj-mnie' || p[0] === 'o-mnie') { location.replace('#/poznaj'); return; }
   const views = { aplikacja, kim, '': home, rentgen, radar, teczki, wideo, procesy, poznaj, ksiazki, regulamin, warsztat, newsletter, wesprzyj, klubowicze, vip, informator, kontakt, informacje };
   let html;
   if (p[0] === 'teczka') html = teczka(p[1], p[2], p[3]);
