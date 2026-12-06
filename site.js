@@ -146,9 +146,9 @@ function home() {
 
 /* ---------- radar ---------- */
 function tematCard(t, big) {
-  if (!t) return `<div class="card temat temat-empty"><p class="eyebrow"><span class="tag red">Temat dnia</span></p><h3>Jedna sprawa, która dziś zmienia najwięcej</h3><p class="small muted">Codziennie jeden temat: fakty, źródła i odpowiedź na pytanie „Co to zmienia?”. Pierwszy Temat dnia pojawi się wraz ze startem Info dnia.</p></div>`;
+  if (!t) return `<div class="card temat temat-empty"><p class="eyebrow"><span class="tag red">Café solo · News dnia</span></p><h3>Jedna sprawa, która dziś zmienia najwięcej</h3><p class="small muted">Codziennie jeden temat: fakty, źródła i odpowiedź na pytanie „Co to zmienia?”. Pierwszy news dnia pojawi się wraz ze startem Info dnia.</p></div>`;
   const tz = t.teczka && allT().find(x => x.id === t.teczka);
-  return `<article class="card temat"><p class="eyebrow"><span class="tag red">Temat dnia</span> ${fmtD(t.date)}</p>
+  return `<article class="card temat"><p class="eyebrow"><span class="tag red">Café solo · News dnia</span> ${fmtD(t.date)}</p>
     <h${big ? 2 : 3} class="temat-h">${esc(t.title)}</h${big ? 2 : 3}>
     ${t.film && big ? `<div class="temat-film"><iframe src="https://www.youtube-nocookie.com/embed/${esc(t.film)}" title="${esc(t.title)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>` : ''}
     ${t.audio && big ? `<audio controls preload="none" src="${esc(t.audio)}" style="width:100%;margin:6px 0 10px"></audio>` : ''}
@@ -184,34 +184,45 @@ function liveBanner() {
 }
 function radarBox() {
   const t = RD().temat, v = VIDEOS[0];
-  const left = t ? `<div class="rb-main"><p class="eyebrow"><span class="tag red">Temat dnia</span> ${fmtD(t.date)}</p><h3><a href="#/info-dnia">${esc(t.title)}</a></h3><p class="small">${esc(t.lead)}</p>${t.change ? `<p class="small"><strong>Co to zmienia?</strong> ${esc(t.change)}</p>` : ''}<a class="btn sm red" href="#/info-dnia">Czytaj Temat dnia</a></div>`
+  const left = t ? `<div class="rb-main"><p class="eyebrow"><span class="tag red">Café solo · News dnia</span> ${fmtD(t.date)}</p><h3><a href="#/info-dnia">${esc(t.title)}</a></h3><p class="small">${esc(t.lead)}</p>${t.change ? `<p class="small"><strong>Co to zmienia?</strong> ${esc(t.change)}</p>` : ''}<a class="btn sm red" href="#/info-dnia">Czytaj Temat dnia</a></div>`
     : v ? `<a class="rb-main rb-video" href="#/film/${v.id}"><p class="eyebrow"><span class="tag red">Najnowszy materiał</span> ${fmtD(v.at)}</p><div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"><span class="play" aria-hidden="true">▶</span></div><h3>${esc(v.title)}</h3></a>` : '';
   return `<div class="radar-box"><div class="rb-head"><div><p class="eyebrow">Info dnia</p><h2>Newsy i clou tematu</h2></div><a class="btn sm" href="#/info-dnia">Całe Info dnia</a></div>
     ${liveBanner()}<div class="rb-grid">${left}${rbList(v)}</div>
-    <div class="rb-ed">${[['7:00', 'poranne'], ['13:00', 'południowe'], ['20:00', 'wieczorne']].map(([h, l]) => { const e = ED().find(x => x.slot === h); return `<a href="#/info-dnia"><b>${h}</b> wydanie ${l}${e ? ' · ' + esc(e.items[0].title) : ' · wkrótce'}</a>`; }).join('')}</div></div>`;
+    <div class="rb-ed">${WYD.map(([h, n]) => { const e = ED().find(x => x.slot === h); return `<a href="#/info-dnia"><b>${h}</b> ${n}${e ? ' · ' + esc(e.items[0].title) : ' · wkrótce'}</a>`; }).join('')}</div></div>`;
 }
+// Info dnia: trzy wydania dnia i trzy formaty uzupełniające (nazwy i opisy zatwierdzone przez autora 6.12.2026)
+const WYD = [
+  ['7:00', 'Café solo doble', 'Podwójna dawka informacji', 'Rano', 'Podwójna dawka informacji na dzień dobry. Najważniejsze fakty prosto do rzeczy, bez zbędnych dodatków.'],
+  ['13:00', 'Cortado', 'Przegląd dnia', 'W ciągu dnia', 'Espresso przecięte odrobiną mleka. Szybki, wyważony przegląd najważniejszych wydarzeń w ciągu dnia.'],
+  ['20:00', 'Carajillo', 'Mocne zamknięcie', 'Wieczorem', 'Czarna kawa z prądem. Skondensowane, kluczowe informacje i mocne domknięcie dnia.']];
+const FORMATY = [
+  ['solo', 'Café solo', 'News dnia', 'Czarna, bez dodatków. Jeden najważniejszy news dnia – konkretnie i na temat.'],
+  ['bombon', 'Café bombón', 'Komentarz autorski', 'Gęsty i z własnym charakterem. Autorski komentarz, kontekst i wyraźna puenta.'],
+  ['conleche', 'Café con leche', 'Rozmydlony news', 'Dużo mleka, ogólników i PR-owego wygładzania, ale coś w tym nie gra. Rozmydlony news pod lupą.']];
+const wydN = slot => (WYD.find(w => w[0] === slot) || [slot, 'Wydanie ' + slot])[1];
 const ED = () => [...((RD().wydania) || []), ...(C.radar || [])].filter(e => e && e.items && e.items.length);
 function radarSlots() {
   const ed = ED();
-  return `<div class="grid g3">${[['7:00', 'Wydanie poranne'], ['13:00', 'Wydanie południowe'], ['20:00', 'Wydanie wieczorne']].map(([h, l]) => {
+  return `<div class="grid g3 wyd">${WYD.map(([h, n, sub, pora, opis]) => {
     const e = ed.find(x => x.slot === h);
-    return e ? `<a class="card" href="#/info-dnia"><p class="eyebrow">${h} · ${fmtD(e.date)}</p><h3>${l}</h3><p class="small muted">${esc(e.items[0].title)}</p>${e.audio ? '<span class="tag">▶ Posłuchaj</span>' : ''}</a>`
-      : `<div class="card"><p class="eyebrow">${h}</p><h3>${l}</h3><p class="small muted">Czyta Piotr Krysiak. Pierwsze wydania wkrótce.</p></div>`;
+    return `<div class="card wyd-card"><p class="eyebrow">${pora} · ${h}</p><h3 style="margin:0 0 2px">${n}</h3><p class="wyd-sub">${sub}</p><p class="small muted" style="margin:6px 0 0">${opis}</p>${e ? `<p class="small" style="margin:10px 0 0"><a class="link" href="#wyd-${esc(e.id || h)}">${fmtD(e.date)} · ${esc(e.items[0].title)}</a></p>${e.audio ? '<span class="tag">▶ Posłuchaj</span>' : ''}` : '<p class="xs faint" style="margin:10px 0 0">Pierwsze wydania wkrótce. Czyta Piotr Krysiak.</p>'}</div>`;
   }).join('')}</div>`;
+}
+function formatyCards() {
+  const k = (RD().komentarze || []);
+  return `<div class="grid g3 wyd">${FORMATY.map(([id, n, sub, opis]) => `<div class="card wyd-card fmt-${id}"><p class="eyebrow">Format</p><h3 style="margin:0 0 2px">${n}</h3><p class="wyd-sub">${sub}</p><p class="small muted" style="margin:6px 0 0">${opis}</p>${id === 'bombon' && k[0] ? `<p class="small" style="margin:10px 0 0"><a class="link" href="#kom-${esc(k[0].id)}">${esc(k[0].tytul || k[0].title || 'Najnowszy komentarz')}</a></p>` : ''}</div>`).join('')}</div>`;
 }
 function radar() {
   const ed = ED().slice(0, 9);
-  return page('Info dnia', 'Info dnia', 'Temat dnia i przegląd najważniejszych informacji w trzech stałych wydaniach: 7:00, 13:00 i 20:00. Każde wydanie czyta Piotr Krysiak. Fakty i źródła, bez emocjonalnych ocen.', `
-    ${tematCard(RD().temat, true)}
-    <h2 style="margin-top:30px">Wydania</h2>
+  return page('Info dnia', 'Info dnia', 'Trzy wydania dnia: Café solo doble rano, Cortado w ciągu dnia i Carajillo wieczorem. Każde wydanie czyta Piotr Krysiak.', `
+    <h2 style="margin-top:8px">Główny rytm dnia</h2>
     ${radarSlots()}
-    ${ed.length ? ed.map(e => `<div class="card" style="margin-top:18px"><p class="eyebrow">${e.slot} · ${fmtD(e.date)}</p>${e.audio ? `<audio controls preload="none" src="${esc(e.audio)}" style="width:100%;margin:6px 0 10px"></audio>` : ''}${e.items.map(i => `<div class="block k-fact" style="margin:10px 0"><h3>${esc(i.title)}</h3><p style="margin:0 0 6px">${esc(i.text)}</p>${i.change ? `<p class="small" style="margin:0"><strong>Co to zmienia?</strong> ${esc(i.change)}</p>` : ''}${i.source ? `<p class="xs faint" style="margin:6px 0 0">Źródło: <a class="link" href="${esc(i.sourceUrl || '#')}" ${ext}>${esc(i.source)}</a></p>` : ''}</div>`).join('')}</div>`).join('') : ''}
+    <h2 style="margin-top:30px">Formaty uzupełniające</h2>
+    ${formatyCards()}
+    <div style="margin-top:26px">${tematCard(RD().temat, true)}</div>
+    ${ed.length ? ed.map(e => `<div class="card" id="wyd-${esc(e.id || e.slot)}" style="margin-top:18px"><p class="eyebrow">${esc(wydN(e.slot))} · ${e.slot} · ${fmtD(e.date)}</p>${e.audio ? `<audio controls preload="none" src="${esc(e.audio)}" style="width:100%;margin:6px 0 10px"></audio>` : ''}${e.items.map(i => `<div class="block k-fact" style="margin:10px 0"><h3>${esc(i.title)}</h3><p style="margin:0 0 6px">${esc(i.text)}</p>${i.change ? `<p class="small" style="margin:0"><strong>Co to zmienia?</strong> ${esc(i.change)}</p>` : ''}${i.source ? `<p class="xs faint" style="margin:6px 0 0">Źródło: <a class="link" href="${esc(i.sourceUrl || '#')}" ${ext}>${esc(i.source)}</a></p>` : ''}</div>`).join('')}</div>`).join('') : ''}
     ${(RD().archiwum || []).length ? `<h2 style="margin-top:34px">Poprzednie tematy dnia</h2><ul class="srcs">${RD().archiwum.slice(0, 30).map(a => `<li><span class="xs faint">${fmtD(a.date)}</span> · ${a.teczka ? `<a class="link" href="#/teczka/${esc(a.teczka)}">${esc(a.title)}</a>` : esc(a.title)}</li>`).join('')}</ul>` : ''}
-    <h2 style="margin-top:34px">Tryby specjalne</h2>
-    <div class="grid g2">
-      <div class="card"><span class="tag red">Z ostatniej chwili</span><h3>Pilne informacje</h3><p class="small muted">Gdy coś ważnego dzieje się między wydaniami, Info dnia publikuje krótką notę z podanym źródłem.</p></div>
-      <div class="card"><span class="tag red">Na żywo</span><h3>Konferencje i studio</h3><p class="small muted">Relacje z konferencji, rozpraw i komentarze ze studia, oznaczone jako komentarz.</p></div>
-    </div>
+    ${(RD().komentarze || []).length ? `<h2 style="margin-top:34px">Café bombón — Komentarz autorski</h2>${RD().komentarze.slice(0, 10).map(k => `<div class="card" id="kom-${esc(k.id)}" style="margin-top:14px"><p class="eyebrow">Komentarz autorski · ${fmtD(k.date || k.data)}</p><h3>${esc(k.tytul || k.title || '')}</h3>${k.audio ? `<audio controls preload="none" src="${esc(k.audio)}" style="width:100%;margin:6px 0 10px"></audio>` : ''}${k.text || k.tekst ? `<p class="small" style="white-space:pre-line">${esc(k.text || k.tekst)}</p>` : ''}</div>`).join('')}` : ''}
     <div style="margin-top:28px;max-width:620px" class="nl-box"><h3>Powiadom mnie o starcie Info dnia</h3>${newsletterForm('radar')}</div>`);
 }
 
