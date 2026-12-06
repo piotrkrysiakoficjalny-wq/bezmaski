@@ -18,11 +18,19 @@ window.ICON_PATHS = {
  "youtube": "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
 };
 
-// Dwa progi wsparcia (WESPRZYJ). Kwoty ROBOCZE: do potwierdzenia po sprawdzeniu członkostw w YouTube Studio.
-// Te same nazwy i kwoty mają obowiązywać tutaj, na YouTube i na Patronite.
+// Trzy progi wsparcia (WESPRZYJ). Nazwy i kwoty zatwierdzone. Dodatkowe korzyści: w przygotowaniu, nie publikować przed zatwierdzeniem.
 window.TIERS = [
-  { id: 'p1', name: 'PO DRUGIEJ STRONIE MASKI', price: '15 zł', perks: ['W każdą niedzielę o 19:00 przewodnik po nadchodzącym tygodniu i plan nowych materiałów', 'Komentarz autorski po odcinku (3–5 minut)', 'Imię lub nick na liście KLUBOWICZE (za zgodą)'] },
-  { id: 'p2', name: 'AKTA KRYSIAKA', price: '25 zł', top: true, perks: ['Wszystko z progu PO DRUGIEJ STRONIE MASKI', 'Wszystkie odcinki nowego serialu w dniu premiery pierwszego', 'ODCINEK PLUS do każdego serialu: kulisy, niewykorzystane fragmenty, dodatkowe tropy', 'Cyfrowe „Akta Krysiaka” po zakończeniu wybranych produkcji', 'Spotkanie na żywo raz w miesiącu'] }
+  { id: 'p1', name: 'INFORMATOR', price: '9,99 zł', perks: ['Dostęp do Strefy VIP na stronie i w aplikacji', 'Newsletter'] },
+  { id: 'p2', name: 'ŚLEDCZY', price: '39,99 zł', top: true, perks: ['Dostęp do Strefy VIP na stronie i w aplikacji', 'Newsletter'], note: 'Dodatkowe korzyści w przygotowaniu.' },
+  { id: 'p3', name: 'MECENAS', price: '99,99 zł', perks: ['Dostęp do Strefy VIP na stronie i w aplikacji', 'Newsletter'], note: 'Dodatkowe korzyści w przygotowaniu.' }
+];
+// Archiwum RTG LIVE: tylko nagrania sprawdzone 6.12.2026 (osadzenie działa). ok: false = YouTube podaje „wydarzenie nie jest już dostępne”.
+window.RTG_ARCHIWUM = [
+  { id: '25gmO28HaF0', title: 'ZAMACH W KRAKOWIE', czas: '1:47:46', rtg: true, ok: true },
+  { id: 'e3nxNqPuwHg', title: 'REKRUTER EPSTEINA', czas: '1:34:40', rtg: true, ok: true },
+  { id: 'mDwohI06jTc', title: 'Nowy stream', czas: '1:09:00', rtg: true, ok: true },
+  { id: 'omGwyZg3Tp0', title: 'LEGENDA WIĘKSZA NIŻ FAKTY? RUTKOWSKI POD RENTGENEM', czas: '2:04:18', rtg: true, ok: false },
+  { id: '8y7I2xhyWdc', title: 'CO WIEDZIAŁA DODA? |DAWID TOKARZ -PULS BIZNESU | LIVE', czas: '1:02:31', rtg: true, ok: false }
 ];
 window.YT_JOIN = 'https://www.youtube.com/@Piotr_Krysiak/join';
 window.PATRONITE = 'https://patronite.pl/krysiak';

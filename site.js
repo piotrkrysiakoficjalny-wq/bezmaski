@@ -10,12 +10,16 @@ const C = window.CONTENT;
 const YT = YOUTUBE.url;
 const ext = 'target="_blank" rel="noopener noreferrer"';
 const PAY_ON = !!(window.PAYMENT && window.PAYMENT.enabled);
+// PODGLĄD czcionek w stylu prasowym: ?font=lemonde włącza, ?font=0 wraca do obecnych. Domyślnie wyłączony.
+const FONT_PRESS = (() => { try { const q = new URLSearchParams(location.search).get('font'); if (q === 'lemonde') localStorage.setItem('bm_font', 'press'); if (q === '0') localStorage.removeItem('bm_font'); return localStorage.getItem('bm_font') === 'press'; } catch (e) { return false; } })();
+if (FONT_PRESS) { document.documentElement.classList.add('font-press'); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap'; document.head.appendChild(l); }
+const fontPill = () => FONT_PRESS ? '<div class="font-pill">Podgląd czcionek prasowych. <a href="?font=0">Wróć do obecnych</a></div>' : '';
 const PAY_SOON = '<p class="small muted" style="margin-top:12px">Płatności w Klubie uruchomimy po wyborze operatora płatności. Wtedy płatne części teczek będą odblokowywać się automatycznie po potwierdzeniu wpłaty.</p>';
 
 function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3600); }
 
 /* ---------- elementy wspólne ---------- */
-const NAV = [['breaking', 'BREAKING NEWS'], ['tylko-u-nas', 'TYLKO U NAS'], ['na-zywo', 'NA ŻYWO'], ['rentgen', 'RENTGEN LIVE'], ['radar', 'Radar'], ['teczki', 'Teczki spraw'], ['wideo', 'Wideo'], ['procesy', 'Moje sprawy sądowe'], ['poznaj', 'Poznaj mnie'], ['ksiazki', 'Książki'], ['warsztat', 'Warsztat'], ['newsletter', 'Newsletter'], ['wesprzyj', 'Wesprzyj'], ['klubowicze', 'Klubowicze'], ['vip', 'STREFA VIP']];
+const NAV = [['info-dnia', 'INFO DNIA'], ['teczki', 'TECZKI'], ['wideo', 'BEZ MASKI'], ['rentgen', 'RTG LIVE'], ['ksiazki', 'KSIĄŻKI'], ['vip', 'VIP'], ['wesprzyj', 'WESPRZYJ'], ['poznaj', 'POZNAJ MNIE']];
 const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON_PATHS[id]}"/></svg>`;
 function ytBtn(cls = '') { return `<a class="yt-btn ${cls}" href="${YT}" ${ext} aria-label="Kanał na YouTube (otwiera nową kartę)">${icon('youtube')}<span>YouTube</span></a>`; }
 function socialsHtml(cls) {
@@ -23,9 +27,10 @@ function socialsHtml(cls) {
     ? `<a class="si si-${s.id}" href="${s.url}" ${ext} aria-label="${s.name} (otwiera nową kartę)" title="${s.name}">${icon(s.id)}</a>`
     : `<span class="si si-${s.id} off" title="${s.name}: wkrótce" aria-label="${s.name}: wkrótce">${icon(s.id)}</span>`).join('')}</div>`;
 }
-function navCls(id) { return id === 'vip' ? 'vip' : id === 'na-zywo' && NW().live && NW().live.on ? 'live' : id === 'breaking' || id === 'tylko-u-nas' || id === 'na-zywo' ? 'hot' : id === 'rentgen' ? 'live' : ''; }
+function navCls(id) { return id === 'vip' ? 'vip' : id === 'rentgen' && NW().live && NW().live.on ? 'live' : ''; }
+const navTop = t => t === 'radar' ? 'info-dnia' : t === 'film' ? 'wideo' : t;
 function sideMenu(top) {
-  return `<nav class="side-nav" aria-label="Działy (menu boczne)"><p class="sn-h">MENU</p><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${top === id ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>`;
+  return `<nav class="side-nav" aria-label="Działy (menu boczne)"><p class="sn-h">MENU</p><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>`;
 }
 function header(top) {
   return `<header class="mast"><div class="wrap mast-row">
@@ -33,7 +38,7 @@ function header(top) {
     <div class="mast-social">${socialsHtml('socials')}${ytBtn()}</div>
     <a class="btn-informator" href="#/informator"><i aria-hidden="true"></i>INFORMATOR</a>
   </div>
-  <nav class="nav" aria-label="Działy"><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${top === id ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav></header>`;
+  <nav class="nav" aria-label="Działy"><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav></header>`;
 }
 function footer() {
   return `<footer class="foot"><div class="wrap">
@@ -41,7 +46,7 @@ function footer() {
     <p>Większość treści jest bezpłatna. Wspierasz — masz wcześniej.</p>
     <div class="foot-social">${ytBtn()}${socialsHtml('socials-f')}</div>
     <div>${appBtn()}</div>
-    <p><a class="link" href="#/informator">Informator</a> · <a class="link" href="#/newsletter">Newsletter</a> · <a class="link" href="#/wesprzyj">Wesprzyj</a> · <a class="link" href="#/kontakt">Kontakt</a></p>
+    <p class="foot-links"><a class="link" href="#/informator">INFORMATOR</a> · <a class="link" href="#/na-biezaco">Na bieżąco</a> · <a class="link" href="#/procesy">Moje sprawy sądowe</a> · <a class="link" href="#/warsztat">Warsztat</a> · <a class="link" href="#/newsletter">Newsletter</a> · <a class="link" href="#/klubowicze">Klubowicze</a> · <a class="link" href="#/kontakt">Kontakt</a></p>
     <p class="xs"><a href="#/informacje">Informacje prawne i prywatność</a> · © ${new Date().getFullYear()} Piotr Krysiak</p>
     <p class="xs">Sklep i serwis prowadzi Investigation Production sp. z o.o., al. Jana Pawła II 27, 00-867 Warszawa, KRS 0001182733, NIP 5273172547.</p>
   </div></footer>`;
@@ -62,39 +67,47 @@ function player(id) {
   return `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Film YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
 }
 function wideo() {
-  return page('Wideo', 'Wideo', 'Odcinki i fragmenty z kanału Piotr Krysiak – Bez maski na YouTube.', `
+  return page('Bez Maski', 'BEZ MASKI', 'Odcinki i fragmenty z kanału Piotr Krysiak – Bez maski na YouTube.', `
     <div class="grid g3">${VIDEOS.map(videoCard).join('')}</div>
     <div class="row" style="margin-top:22px"><a class="btn primary" href="${YT}" ${ext}>Wszystkie filmy na YouTube</a><a class="btn ghost" href="${YT}?sub_confirmation=1" ${ext}>Subskrybuj kanał</a></div>`);
 }
 function rentgen() {
-  const arch = VIDEOS.filter(v => /rentgen/i.test(v.title));
-  return page('RENTGEN LIVE', 'RENTGEN LIVE', 'Program na żywo Piotra Krysiaka: sprawa dnia prześwietlona do kości, z gośćmi w studiu i zdalnie. Pytania widzów w czacie na YouTube.', `
+  const L = NW().live || {}, z = NW().zapowiedz, at = z && z.at ? new Date(z.at) : null;
+  const next = !L.on && at && !isNaN(at) && at > new Date() ? z : null;
+  const arch = (window.RTG_ARCHIWUM || []).filter(x => x.ok);
+  const pl = o => at.toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw', ...o });
+  const live = L.on ? `<p class="eyebrow"><span class="tag red"><span class="live-dot" aria-hidden="true"></span>TERAZ NA ŻYWO</span></p>
+      <div class="yt"><iframe src="https://www.youtube.com/embed/live_stream?channel=${YOUTUBE.channelId}" title="RTG LIVE — transmisja na żywo" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="xs faint" style="margin-top:8px">Czat i pytania do gości są dostępne na YouTube.</p>`
+    : next ? `<div class="card rtg-next"><p class="eyebrow">Najbliższy program</p><h2 style="margin:0 0 6px">${esc(pl({ weekday: 'long', day: 'numeric', month: 'long' }))}, godz. ${esc(pl({ hour: '2-digit', minute: '2-digit' }))}</h2>${next.temat ? `<p style="margin:0 0 10px">${esc(next.temat)}</p>` : ''}${next.url ? `<a class="btn red sm" href="${esc(next.url)}" ${ext}>Zapowiedź na YouTube</a>` : ''}</div>`
+    : '<div class="card rtg-next"><p class="small muted" style="margin:0 0 10px">Transmisja „Rentgenu” pojawi się w tym miejscu w trakcie programu. Termin kolejnego programu podamy tutaj, gdy zostanie ustalony.</p><a class="btn ghost sm" href="${YT}/live" ${ext}>Sprawdź na YouTube, czy trwa transmisja</a></div>';
+  const card = v => `<div class="card vcard rtg-card"><a href="#/film/${v.id}" class="thumb-wrap" aria-label="Oglądaj: ${esc(v.title)}"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"><span class="tag rec">NAGRANIE</span></a><h3>${esc(v.title)}</h3>${v.czas ? `<p class="xs faint" style="margin:0 0 10px">Czas: ${esc(v.czas)}</p>` : ''}<a class="btn primary sm" href="#/film/${v.id}">Oglądaj</a></div>`;
+  return page('RTG LIVE', 'RTG LIVE — Rentgen na żywo', 'Autorski program Piotra Krysiaka na żywo. Tutaj obejrzysz transmisję „Rentgenu”, a po jej zakończeniu znajdziesz wcześniejsze odcinki.', `
     <div class="layout"><div>
-      <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Transmisja</p>
-      <div class="yt"><iframe src="https://www.youtube.com/embed/live_stream?channel=${YOUTUBE.channelId}" title="RENTGEN LIVE — transmisja na żywo" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-      <p class="xs faint" style="margin-top:8px">Gdy program nie jest nadawany, odtwarzacz pokazuje zapowiedź lub ostatnią transmisję. Czat i pytania do gości są dostępne na YouTube.</p>
-      <h2 style="margin-top:30px">Wydania RENTGEN</h2>
-      ${arch.length ? `<div class="grid g2">${arch.map(videoCard).join('')}</div>` : '<div class="empty">Archiwum wydań pojawi się tutaj.</div>'}
+      ${live}
+      <h2 style="margin-top:30px">Obejrzyj poprzednie LIVy</h2>
+      ${arch.length ? `<div class="grid g2">${arch.map(card).join('')}</div>` : '<div class="empty">Archiwum pojawi się tutaj.</div>'}
+      <p class="xs faint" style="margin-top:12px">Wszystkie transmisje: <a class="link" href="${YT}/streams" ${ext}>zakładka Na żywo na YouTube</a>.</p>
     </div>
     <aside class="aside">
-      <div class="card"><h3>Oglądaj na żywo</h3><p class="small muted">Włącz powiadomienia na kanale, żeby nie przegapić startu transmisji.</p><div class="row"><a class="btn red" href="${YT}/streams" ${ext}>Transmisje na YouTube</a><a class="btn ghost" href="${YT}?sub_confirmation=1" ${ext}>Subskrybuj</a></div></div>
-      <div class="card"><h3>Powiadomienie e-mail</h3><p class="small muted">Wyślemy wiadomość przed kolejnym wydaniem RENTGEN LIVE.</p>${newsletterForm('rentgen', 'RENTGEN LIVE')}</div>
+      <div class="card"><h3>Powiadomienie o transmisji</h3><p class="small muted">Włącz powiadomienia na kanale, żeby nie przegapić startu.</p><div class="row"><a class="btn ghost sm" href="${YT}?sub_confirmation=1" ${ext}>Subskrybuj</a></div></div>
+      <div class="card"><h3>Powiadomienie e-mail</h3><p class="small muted">Wyślemy wiadomość przed kolejnym programem.</p>${newsletterForm('rentgen', 'RTG LIVE')}</div>
       <div class="card"><h3>Masz informację do sprawy z programu?</h3><a class="btn red sm" href="#/informator">INFORMATOR</a></div>
-    </aside></div>`, '<span class="live-dot" aria-hidden="true"></span>Na żywo');
+    </aside></div>`);
 }
 function film(id) {
-  const v = VIDEOS.find(x => x.id === id);
+  const v = VIDEOS.find(x => x.id === id) || (window.RTG_ARCHIWUM || []).find(x => x.id === id);
   const t = allT().find(x => (x.videos || []).some(v => v.id === id));
   return `<section class="page"><div class="wrap">
-    <nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / <a href="#/wideo">Wideo</a> / Film</nav>
+    <nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / <a href="#/wideo">Bez Maski</a> / Film</nav>
     <div class="layout"><div>
       ${player(id)}
       <h1>${esc(v ? v.title : 'Film')}</h1>
-      ${v ? `<p class="small muted">Opublikowano ${fmtD(v.at)} · <a class="link" href="https://www.youtube.com/watch?v=${id}" ${ext}>Oglądaj na YouTube</a></p>` : ''}
+      ${v ? `<p class="small muted">${v.at ? 'Opublikowano ' + fmtD(v.at) + ' · ' : (v.rtg ? 'Nagranie transmisji RTG LIVE · ' : '')}<a class="link" href="https://www.youtube.com/watch?v=${id}" ${ext}>Oglądaj na YouTube</a></p>` : ''}
     </div>
     <aside class="aside">
       ${t ? `<div class="card"><p class="eyebrow">Teczka sprawy</p><h3>${esc(t.title)}</h3><a class="btn sm" href="#/teczka/${t.id}">Otwórz teczkę</a></div>` : ''}
-      <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Wspierasz — masz wcześniej</p><p class="small muted">Komentarz autorski po odcinku, ODCINEK PLUS i wcześniejszy dostęp do nowych serii.</p><a class="btn gold sm" href="#/wesprzyj">Zobacz progi</a></div>
+      <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Strefa VIP</p><p class="small muted">Każdy próg wsparcia daje dostęp do Strefy VIP na stronie i w aplikacji.</p><a class="btn gold sm" href="#/wesprzyj">Zobacz progi</a></div>
     </aside></div></div></section>`;
 }
 
@@ -110,9 +123,9 @@ function home() {
       <div class="hero-app">${appBtn('big')}</div>
     </div></section>
 
-    <section class="section radar-sec"><div class="wrap">${radarBox()}${newsTrio()}<div class="push-home">${pushCard()}</div></div></section>
+    <section class="section radar-sec"><div class="wrap">${radarBox()}<div class="push-home">${pushCard()}</div></div></section>
 
-    <section class="section"><div class="wrap"><a class="card rentgen-band" href="#/rentgen"><div><p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Na żywo</p><h2 style="margin:0">RENTGEN LIVE</h2><p class="small muted" style="margin:4px 0 0">Sprawa dnia prześwietlona do kości. Program na żywo z gośćmi.</p></div><span class="btn red">Oglądaj</span></a></div></section>
+    <section class="section"><div class="wrap"><a class="card rentgen-band" href="#/rentgen"><div><p class="eyebrow">${NW().live && NW().live.on ? '<span class="live-dot" aria-hidden="true"></span>TERAZ NA ŻYWO' : 'Program na żywo'}</p><h2 style="margin:0">RTG LIVE — Rentgen na żywo</h2><p class="small muted" style="margin:4px 0 0">Transmisja „Rentgenu”, a po jej zakończeniu wcześniejsze odcinki.</p></div><span class="btn red">${NW().live && NW().live.on ? 'Oglądaj teraz' : 'Przejdź'}</span></a></div></section>
 
     <section class="section"><div class="wrap">
       <div class="sect-head"><h2>Najnowsze odcinki</h2><a class="link small" href="#/wideo">Wszystkie filmy</a></div>
@@ -126,14 +139,14 @@ function home() {
     </div></section>
 
     <section class="section"><div class="wrap grid g2" style="align-items:start">
-      <div class="nl-box"><h2>Newsletter</h2><p class="muted">Bezpłatny. Nowe odcinki, aktualizacje teczek i wydania Radaru w jednej wiadomości.</p>${newsletterForm('home')}</div>
+      <div class="nl-box"><h2>Newsletter</h2><p class="muted">Bezpłatny. Nowe odcinki, aktualizacje teczek i wydania Info dnia w jednej wiadomości.</p>${newsletterForm('home')}</div>
       <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Strefa VIP</p><h2>Wspierasz — masz wcześniej</h2><p class="muted small">Większość materiałów jest bezpłatna. Wspierający dostają wybrane odcinki wcześniej, komentarz autorski po odcinku i spotkania na żywo.</p><div class="row"><a class="btn gold" href="#/vip">Wejdź do Strefy VIP</a><a class="btn ghost" href="#/wesprzyj">Progi wsparcia</a></div></div>
     </div></section>`;
 }
 
 /* ---------- radar ---------- */
 function tematCard(t, big) {
-  if (!t) return `<div class="card temat temat-empty"><p class="eyebrow"><span class="tag red">Temat dnia</span></p><h3>Jedna sprawa, która dziś zmienia najwięcej</h3><p class="small muted">Codziennie jeden temat: fakty, źródła i odpowiedź na pytanie „Co to zmienia?”. Pierwszy Temat dnia pojawi się wraz ze startem Radaru.</p></div>`;
+  if (!t) return `<div class="card temat temat-empty"><p class="eyebrow"><span class="tag red">Temat dnia</span></p><h3>Jedna sprawa, która dziś zmienia najwięcej</h3><p class="small muted">Codziennie jeden temat: fakty, źródła i odpowiedź na pytanie „Co to zmienia?”. Pierwszy Temat dnia pojawi się wraz ze startem Info dnia.</p></div>`;
   const tz = t.teczka && allT().find(x => x.id === t.teczka);
   return `<article class="card temat"><p class="eyebrow"><span class="tag red">Temat dnia</span> ${fmtD(t.date)}</p>
     <h${big ? 2 : 3} class="temat-h">${esc(t.title)}</h${big ? 2 : 3}>
@@ -143,7 +156,7 @@ function tematCard(t, big) {
     ${t.change ? `<p class="small" style="margin:0 0 8px"><strong>Co to zmienia?</strong> ${esc(t.change)}</p>` : ''}
     ${t.comment && big ? `<p class="small temat-kom"><strong>Komentarz autora.</strong> ${esc(t.comment)}</p>` : ''}
     ${(t.sources || []).length && big ? `<p class="xs faint" style="margin:8px 0 0">Źródła: ${t.sources.map(z => `<a class="link" href="${esc(z.url)}" ${ext}>${esc(z.title)}</a>${z.outlet ? ' · ' + esc(z.outlet) : ''}`).join('; ')}</p>` : ''}
-    <div class="row-btns" style="margin-top:12px">${big ? '' : '<a class="btn sm primary" href="#/radar">Czytaj</a>'}${tz ? `<a class="btn sm" href="#/teczka/${tz.id}">Teczka: ${esc(tz.title)}</a>` : ''}${t.film && !big ? `<a class="btn sm" href="https://www.youtube.com/watch?v=${esc(t.film)}" ${ext}>Film</a>` : ''}</div></article>`;
+    <div class="row-btns" style="margin-top:12px">${big ? '' : '<a class="btn sm primary" href="#/info-dnia">Czytaj</a>'}${tz ? `<a class="btn sm" href="#/teczka/${tz.id}">Teczka: ${esc(tz.title)}</a>` : ''}${t.film && !big ? `<a class="btn sm" href="https://www.youtube.com/watch?v=${esc(t.film)}" ${ext}>Film</a>` : ''}</div></article>`;
 }
 function newsList(n) {
   const N = NW();
@@ -159,36 +172,36 @@ function rbList(v) {
 function liveBanner() {
   const z = NW().zapowiedz; if (!z || !z.at || !z.temat) return '';
   const at = new Date(z.at), now = new Date(); if (isNaN(at)) return '';
-  if (now - at > 3 * 3600e3) return '';
+  if (now >= at || (NW().live && NW().live.on)) return '';
   const pl = o => at.toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw', ...o });
   const day = d => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
   const godz = pl({ hour: '2-digit', minute: '2-digit' });
   const prog = esc(z.program || 'RENTGEN LIVE');
   let tag, when;
-  if (now >= at) { tag = `TERAZ NA ŻYWO W ${prog}`; when = 'Oglądaj teraz'; }
-  else if (day(now) === day(at)) { tag = `DZIŚ W ${prog}`; when = `GODZ. ${godz}`; }
+  if (day(now) === day(at)) { tag = `DZIŚ W ${prog}`; when = `GODZ. ${godz}`; }
   else { tag = 'W NAJBLIŻSZYM LIVE NA KANALE BEZ MASKI'; when = `${pl({ weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase()}, GODZ. ${godz}`; }
-  return `<a class="live-banner${now >= at ? ' on' : ''}" href="${esc(z.url || YT + '/streams')}" ${ext}><span class="lb-tag"><span class="live-dot" aria-hidden="true"></span>${tag}:</span><span class="lb-t">${esc(z.temat).toUpperCase()}</span><span class="lb-w">${when}</span><span class="lb-go">Oglądaj na YouTube →</span></a>`;
+  return `<a class="live-banner" href="${z.url ? esc(z.url) : '#/rentgen'}" ${z.url ? ext : ''}><span class="lb-tag">${tag}:</span><span class="lb-t">${esc(z.temat).toUpperCase()}</span><span class="lb-w">${when}</span><span class="lb-go">${z.url ? 'Zapowiedź na YouTube →' : 'RTG LIVE →'}</span></a>`;
 }
 function radarBox() {
   const t = RD().temat, v = VIDEOS[0];
-  const left = t ? `<div class="rb-main"><p class="eyebrow"><span class="tag red">Temat dnia</span> ${fmtD(t.date)}</p><h3><a href="#/radar">${esc(t.title)}</a></h3><p class="small">${esc(t.lead)}</p>${t.change ? `<p class="small"><strong>Co to zmienia?</strong> ${esc(t.change)}</p>` : ''}<a class="btn sm red" href="#/radar">Czytaj Temat dnia</a></div>`
+  const left = t ? `<div class="rb-main"><p class="eyebrow"><span class="tag red">Temat dnia</span> ${fmtD(t.date)}</p><h3><a href="#/info-dnia">${esc(t.title)}</a></h3><p class="small">${esc(t.lead)}</p>${t.change ? `<p class="small"><strong>Co to zmienia?</strong> ${esc(t.change)}</p>` : ''}<a class="btn sm red" href="#/info-dnia">Czytaj Temat dnia</a></div>`
     : v ? `<a class="rb-main rb-video" href="#/film/${v.id}"><p class="eyebrow"><span class="tag red">Najnowszy materiał</span> ${fmtD(v.at)}</p><div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"><span class="play" aria-hidden="true">▶</span></div><h3>${esc(v.title)}</h3></a>` : '';
-  return `<div class="radar-box"><div class="rb-head"><div><p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Radar Bez Maski</p><h2>Newsy i clou tematu</h2></div><a class="btn sm" href="#/radar">Cały Radar</a></div>
+  return `<div class="radar-box"><div class="rb-head"><div><p class="eyebrow">Info dnia</p><h2>Newsy i clou tematu</h2></div><a class="btn sm" href="#/info-dnia">Całe Info dnia</a></div>
     ${liveBanner()}<div class="rb-grid">${left}${rbList(v)}</div>
-    <div class="rb-ed">${[['7:00', 'poranne'], ['13:00', 'południowe'], ['20:00', 'wieczorne']].map(([h, l]) => { const e = (C.radar || []).find(x => x.slot === h); return `<a href="#/radar"><b>${h}</b> wydanie ${l}${e ? ' · ' + esc(e.items[0].title) : ' · wkrótce'}</a>`; }).join('')}</div></div>`;
+    <div class="rb-ed">${[['7:00', 'poranne'], ['13:00', 'południowe'], ['20:00', 'wieczorne']].map(([h, l]) => { const e = ED().find(x => x.slot === h); return `<a href="#/info-dnia"><b>${h}</b> wydanie ${l}${e ? ' · ' + esc(e.items[0].title) : ' · wkrótce'}</a>`; }).join('')}</div></div>`;
 }
+const ED = () => [...((RD().wydania) || []), ...(C.radar || [])].filter(e => e && e.items && e.items.length);
 function radarSlots() {
-  const ed = C.radar || [];
+  const ed = ED();
   return `<div class="grid g3">${[['7:00', 'Wydanie poranne'], ['13:00', 'Wydanie południowe'], ['20:00', 'Wydanie wieczorne']].map(([h, l]) => {
     const e = ed.find(x => x.slot === h);
-    return e ? `<a class="card" href="#/radar"><p class="eyebrow">${h} · ${fmtD(e.date)}</p><h3>${l}</h3><p class="small muted">${esc(e.items[0].title)}</p>${e.audio ? '<span class="tag">▶ Posłuchaj</span>' : ''}</a>`
+    return e ? `<a class="card" href="#/info-dnia"><p class="eyebrow">${h} · ${fmtD(e.date)}</p><h3>${l}</h3><p class="small muted">${esc(e.items[0].title)}</p>${e.audio ? '<span class="tag">▶ Posłuchaj</span>' : ''}</a>`
       : `<div class="card"><p class="eyebrow">${h}</p><h3>${l}</h3><p class="small muted">Czyta Piotr Krysiak. Pierwsze wydania wkrótce.</p></div>`;
   }).join('')}</div>`;
 }
 function radar() {
-  const ed = C.radar || [];
-  return page('Radar', 'Radar Bez Maski', 'Temat dnia i przegląd najważniejszych informacji w trzech stałych wydaniach: 7:00, 13:00 i 20:00. Każde wydanie czyta Piotr Krysiak. Fakty i źródła, bez emocjonalnych ocen.', `
+  const ed = ED().slice(0, 9);
+  return page('Info dnia', 'Info dnia', 'Temat dnia i przegląd najważniejszych informacji w trzech stałych wydaniach: 7:00, 13:00 i 20:00. Każde wydanie czyta Piotr Krysiak. Fakty i źródła, bez emocjonalnych ocen.', `
     ${tematCard(RD().temat, true)}
     <h2 style="margin-top:30px">Wydania</h2>
     ${radarSlots()}
@@ -196,10 +209,10 @@ function radar() {
     ${(RD().archiwum || []).length ? `<h2 style="margin-top:34px">Poprzednie tematy dnia</h2><ul class="srcs">${RD().archiwum.slice(0, 30).map(a => `<li><span class="xs faint">${fmtD(a.date)}</span> · ${a.teczka ? `<a class="link" href="#/teczka/${esc(a.teczka)}">${esc(a.title)}</a>` : esc(a.title)}</li>`).join('')}</ul>` : ''}
     <h2 style="margin-top:34px">Tryby specjalne</h2>
     <div class="grid g2">
-      <div class="card"><span class="tag red">Z ostatniej chwili</span><h3>Pilne informacje</h3><p class="small muted">Gdy coś ważnego dzieje się między wydaniami, Radar publikuje krótką notę z podanym źródłem.</p></div>
+      <div class="card"><span class="tag red">Z ostatniej chwili</span><h3>Pilne informacje</h3><p class="small muted">Gdy coś ważnego dzieje się między wydaniami, Info dnia publikuje krótką notę z podanym źródłem.</p></div>
       <div class="card"><span class="tag red">Na żywo</span><h3>Konferencje i studio</h3><p class="small muted">Relacje z konferencji, rozpraw i komentarze ze studia, oznaczone jako komentarz.</p></div>
     </div>
-    <div style="margin-top:28px;max-width:620px" class="nl-box"><h3>Powiadom mnie o starcie Radaru</h3>${newsletterForm('radar')}</div>`);
+    <div style="margin-top:28px;max-width:620px" class="nl-box"><h3>Powiadom mnie o starcie Info dnia</h3>${newsletterForm('radar')}</div>`);
 }
 
 /* ---------- teczki (dane: data/teczki.json, liczniki: data/stats.json) ---------- */
@@ -463,36 +476,36 @@ function warsztat() {
 
 /* ---------- wsparcie ---------- */
 function tierCards() {
-  return `<div class="grid g2">${TIERS.map(t => `<div class="card ${t.top ? 'vip-card' : ''}">
+  return `<div class="grid g3">${TIERS.map(t => `<div class="card ${t.top ? 'vip-card' : ''}">
     <p class="eyebrow" ${t.top ? 'style="color:var(--gold)"' : ''}>${esc(t.name)}</p>
     <p class="price">${esc(t.price)} <span class="small muted">/ miesiąc</span></p>
-    <ul class="small" style="padding-left:18px;margin:0">${t.perks.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <ul class="small" style="padding-left:18px;margin:0">${t.perks.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${t.note ? `<p class="xs faint" style="margin:10px 0 0">${esc(t.note)}</p>` : ''}
     ${PAY_ON ? `<div class="row" style="margin-top:14px"><a class="btn ${t.top ? 'gold' : 'primary'}" href="${YT_JOIN}" ${ext}>Dołącz na YouTube</a><a class="btn ghost" href="${PATRONITE}" ${ext}>Patronite</a></div>` : ''}
   </div>`).join('')}</div>`;
 }
 function wesprzyj() {
-  return page('Wesprzyj', 'Wesprzyj', 'Większość treści Bez Maski jest i pozostanie bezpłatna. Wspierający dostają wybrane materiały wcześniej oraz dodatki, których nie ma na kanale.', `
-    <h2>Dwa progi wsparcia</h2>
+  return page('Wesprzyj', 'Wesprzyj', 'Większość treści Bez Maski jest i pozostanie bezpłatna. Każdy próg wsparcia daje dostęp do Strefy VIP na stronie i w aplikacji.', `
+    <h2>Trzy progi wsparcia</h2>
     ${tierCards()}
     ${PAY_ON ? '<p class="small muted" style="margin-top:12px">Wsparcie obsługuje YouTube (członkostwo kanału) lub Patronite. Tam wybierasz próg, płacisz i w każdej chwili możesz zrezygnować. Bez Maski nie przetwarza Twoich danych płatniczych.</p>' : PAY_SOON}
     <h2 style="margin-top:34px">Zasady</h2>
-    <ul class="prose"><li>Nie ma płatnych „wersji VIP” odcinków: odcinki trafiają do wszystkich, wspierający oglądają je wcześniej.</li><li>Komentarz autorski po odcinku jest oznaczony jako opinia autora.</li><li>Żaden próg nie obejmuje książek. Książki kupisz w zakładce <a class="link" href="#/ksiazki">Książki</a>.</li></ul>
+    <ul class="prose"><li>Odcinki programu pozostają bezpłatne dla wszystkich.</li><li>Każdy próg obejmuje dostęp do Strefy VIP na stronie i w aplikacji. Newsletter jest dostępny od pierwszego progu.</li><li>Dodatkowe korzyści dla poszczególnych progów są w przygotowaniu. Ogłosimy je tutaj po zatwierdzeniu.</li><li>Żaden próg nie obejmuje książek. Książki kupisz w zakładce <a class="link" href="#/ksiazki">Książki</a>.</li></ul>
     <div class="row" style="margin-top:18px">${PAY_ON ? `<a class="btn gold" href="${YT_JOIN}" ${ext}>Dołącz na YouTube</a>` : ''}<a class="btn ghost" href="#/klubowicze">KLUBOWICZE</a><a class="btn ghost" href="#/vip">Co jest w Strefie VIP</a></div>`);
 }
 function klubowicze() {
   const k = C.klubowicze || [];
-  return page('Klubowicze', 'KLUBOWICZE', 'Osoby, które wspierają Bez Maski. Dzięki nim powstają teczki, Radar i kolejne śledztwa.', `
+  return page('Klubowicze', 'KLUBOWICZE', 'Osoby, które wspierają Bez Maski. Dzięki nim powstają teczki, Info dnia i kolejne śledztwa.', `
     ${k.length ? `<div class="grid g4">${k.map(x => `<div class="card"><h3 style="margin:0">${esc(x.name)}</h3><p class="xs faint" style="margin:4px 0 0">${esc(x.tier || '')}${x.since ? ' · od ' + esc(x.since) : ''}</p></div>`).join('')}</div>`
       : '<div class="empty">Lista KLUBOWICZÓW powstaje. Pojawią się tu imiona lub nicki wspierających, którzy zgodzą się na ich publikację.</div>'}
     <div class="grid g2" style="margin-top:26px">
-      <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Dołącz</p><h3>Zostań KLUBOWICZEM</h3><p class="small muted">Wybierz jeden z dwóch progów. Po dołączeniu napisz, jakim imieniem lub nickiem chcesz być podpisany na liście.</p><div class="row"><a class="btn gold" href="#/wesprzyj">Zobacz progi</a>${PAY_ON ? `<a class="btn ghost" href="${YT_JOIN}" ${ext}>Dołącz na YouTube</a>` : ''}</div></div>
+      <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Dołącz</p><h3>Zostań KLUBOWICZEM</h3><p class="small muted">Wybierz jeden z trzech progów. Po dołączeniu napisz, jakim imieniem lub nickiem chcesz być podpisany na liście.</p><div class="row"><a class="btn gold" href="#/wesprzyj">Zobacz progi</a>${PAY_ON ? `<a class="btn ghost" href="${YT_JOIN}" ${ext}>Dołącz na YouTube</a>` : ''}</div></div>
       <div class="card"><p class="eyebrow">Zasady listy</p><ul class="small" style="padding-left:18px;margin:0"><li>Na liście są tylko osoby, które wyraziły zgodę.</li><li>Możesz podpisać się nickiem zamiast nazwiska.</li><li>Usunięcie z listy: wystarczy e-mail na ${mail('link')}.</li></ul></div>
     </div>`);
 }
 function vip() {
-  return `<section class="vip-hero"><div class="wrap"><nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / Strefa VIP</nav><h1>STREFA VIP</h1><p class="lead">Materiały dla wspierających. Tytuły i opisy widzi każdy, a pełny dostęp będą mieli Klubowicze.</p></div></section>
+  return `<section class="vip-hero"><div class="wrap"><nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / Strefa VIP</nav><h1>STREFA VIP</h1><p class="lead">Materiały dla wspierających. Dostęp mają wspierający z każdego progu, na stronie i w aplikacji.</p></div></section>
     <section class="page"><div class="wrap">
-      <div class="grid g3">${C.vip.map(x => `<a class="card vip-card locked" href="#/wesprzyj"><div class="thumb-wrap"><div class="thumb">${esc(x.kind)}</div>${lockBadge()}</div><p class="eyebrow" style="color:var(--gold)">${esc(x.tier)}</p><h3>${esc(x.title)}</h3><p class="small muted">${esc(x.text)}</p></a>`).join('')}</div>
+      <div class="grid g2"><div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Dostęp</p><h3>Każdy próg wsparcia</h3><p class="small muted">Informator, Śledczy i Mecenas: Strefa VIP na stronie i w aplikacji. Newsletter od pierwszego progu.</p><a class="btn gold sm" href="#/wesprzyj">Zobacz progi</a></div><div class="card"><p class="eyebrow">Zawartość</p><h3>W przygotowaniu</h3><p class="small muted">Lista materiałów Strefy VIP pojawi się tutaj po zatwierdzeniu.</p></div></div>
       <div class="row" style="margin-top:22px">${PAY_ON ? `<a class="btn gold" href="${YT_JOIN}" ${ext}>Dołącz na YouTube</a>` : ''}<a class="btn ghost" href="#/wesprzyj">Porównaj progi</a></div>${PAY_ON ? '' : PAY_SOON}
     </div></section>`;
 }
@@ -507,7 +520,7 @@ function newsletterForm(where, topic) {
   </form>`;
 }
 function newsletter() {
-  return page('Newsletter', 'Newsletter Bez Maski', 'Bezpłatny. Nowe odcinki, aktualizacje teczek i wydania Radaru.', `
+  return page('Newsletter', 'Newsletter Bez Maski', 'Bezpłatny. Nowe odcinki, aktualizacje teczek i wydania Info dnia.', `
     <div class="nl-box" style="max-width:620px">${newsletterForm('newsletter')}</div>
     <ul class="prose" style="margin-top:22px"><li>Zapis nie wymaga konta.</li><li>Adres służy wyłącznie do wysyłki newslettera.</li><li>Każda wiadomość zawiera informację, jak się wypisać.</li></ul>`);
 }
@@ -534,7 +547,7 @@ function informator() {
     <div class="grid g2" style="align-items:start">
       <div class="card"><p class="eyebrow">Kontakt</p><h2 style="margin:0 0 .4em">Napisz do autora</h2>
         <p>${mail('btn red', 'INFORMATOR')}</p>
-        <p class="small muted">Wiadomości czyta wyłącznie Piotr Krysiak. Zgłoszenia nie trafiają do newslettera, statystyk ani Radaru.</p></div>
+        <p class="small muted">Wiadomości czyta wyłącznie Piotr Krysiak. Zgłoszenia nie trafiają do newslettera, statystyk ani Info dnia.</p></div>
       <div class="card"><p class="eyebrow">Zanim napiszesz</p><ul class="small" style="padding-left:18px;margin:0">
         <li>Nie pisz ze służbowego komputera, telefonu ani skrzynki.</li>
         <li>Jeśli zależy Ci na anonimowości, załóż nowy adres w szyfrowanej poczcie (np. Proton Mail) i nie podawaj w nim nazwiska.</li>
@@ -592,7 +605,7 @@ document.addEventListener('click', async e => {
 /* ---------- BREAKING NEWS, TYLKO U NAS, NA ŻYWO (dane: data/news.json) ---------- */
 const NW = () => window.NEWS || { breaking: [], tylko: [], live: { on: false }, liveArchiwum: [] };
 const fmtT = s => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? esc(s) : d.toLocaleString('pl-PL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); };
-const NKIND = { breaking: ['breaking', 'BREAKING NEWS', 'Pilne informacje opublikowane między wydaniami Radaru. Krótko, z podanym źródłem. Rozwinięcie w teczce lub w kolejnym wydaniu.'], tylko: ['tylko-u-nas', 'TYLKO U NAS', 'Materiały i dokumenty, które Bez Maski publikuje jako pierwsze. Każdy wpis wskazuje, co jest ustaleniem redakcji, a co komentarzem.'], biezace: ['na-biezaco', 'NA BIEŻĄCO', 'Wiadomości z innych mediów opracowane przez redakcję Bez Maski. Przy każdej podajemy, kto podał ją pierwszy, i link do oryginału.'] };
+const NKIND = { breaking: ['breaking', 'BREAKING NEWS', 'Pilne informacje opublikowane między wydaniami Info dnia. Krótko, z podanym źródłem. Rozwinięcie w teczce lub w kolejnym wydaniu.'], tylko: ['tylko-u-nas', 'TYLKO U NAS', 'Materiały i dokumenty, które Bez Maski publikuje jako pierwsze. Każdy wpis wskazuje, co jest ustaleniem redakcji, a co komentarzem.'], biezace: ['na-biezaco', 'NA BIEŻĄCO', 'Wiadomości z innych mediów opracowane przez redakcję Bez Maski. Przy każdej podajemy, kto podał ją pierwszy, i link do oryginału.'] };
 function newsItem(kind, x, full) {
   const tz = x.teczka && allT().find(t => t.id === x.teczka);
   const href = `#/${NKIND[kind][0]}/${x.id}`;
@@ -629,7 +642,7 @@ function naZywo() {
 }
 function newsBar() {
   const L = NW().live || {}, b = (NW().breaking || [])[0];
-  if (L.on) return `<a class="news-bar live" href="#/na-zywo"><span class="nb-tag"><span class="live-dot" aria-hidden="true"></span>NA ŻYWO</span><span class="nb-t">${esc(L.title || 'Transmisja Bez Maski')}</span></a>`;
+  if (L.on) return `<a class="news-bar live" href="#/rentgen"><span class="nb-tag"><span class="live-dot" aria-hidden="true"></span>TERAZ NA ŻYWO</span><span class="nb-t">${esc(L.title || 'Transmisja Bez Maski')}</span></a>`;
   if (b && Date.now() - new Date(b.at) < 24 * 3600e3) return `<a class="news-bar" href="#/breaking/${b.id}"><span class="nb-tag">BREAKING NEWS</span><span class="nb-t">${esc(b.title)}</span><span class="nb-d xs">${fmtT(b.at)}</span></a>`;
   return '';
 }
@@ -637,7 +650,7 @@ function newsTrio() {
   const b = (NW().breaking || [])[0], t = (NW().tylko || [])[0], L = NW().live || {};
   const cell = (href, tag, h, p) => `<a class="card news-cell" href="${href}"><p class="eyebrow"><span class="tag red">${tag}</span></p><h3>${h}</h3><p class="small muted">${p}</p></a>`;
   return `<div class="grid g3 news-trio">
-    ${cell(b ? `#/breaking/${b.id}` : '#/breaking', 'BREAKING NEWS', b ? esc(b.title) : 'Pilne informacje', b ? fmtT(b.at) : 'Krótkie noty między wydaniami Radaru, ze źródłem.')}
+    ${cell(b ? `#/breaking/${b.id}` : '#/breaking', 'BREAKING NEWS', b ? esc(b.title) : 'Pilne informacje', b ? fmtT(b.at) : 'Krótkie noty między wydaniami Info dnia, ze źródłem.')}
     ${cell(t ? `#/tylko-u-nas/${t.id}` : '#/tylko-u-nas', 'TYLKO U NAS', t ? esc(t.title) : 'Materiały Bez Maski', t ? fmtT(t.at) : 'Dokumenty i ustalenia publikowane najpierw tutaj.')}
     ${cell('#/na-zywo', L.on ? '<span class="live-dot" aria-hidden="true"></span>NA ŻYWO TERAZ' : 'NA ŻYWO', L.on ? esc(L.title || 'Transmisja') : 'Transmisje i relacje', L.on ? 'Oglądaj teraz' : 'RENTGEN LIVE, konferencje, rozprawy.')}
   </div>`;
@@ -649,18 +662,18 @@ const PASEK = (() => { try { const q = new URLSearchParams(location.search).get(
 const hm = s => { const d = new Date(s); if (isNaN(d)) return ''; const now = new Date(); const min = Math.round((now - d) / 60000); if (min < 1) return 'przed chwilą'; if (min < 60) return min + ' min temu'; return d.toDateString() === now.toDateString() ? d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleString('pl-PL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); };
 function sideFeed() {
   const n = NW();
-  let items = [...(n.breaking || []).map(x => ({ ...x, kind: 'breaking', href: '#/breaking/' + x.id })), ...(n.biezace || []).map(x => ({ ...x, href: (x.body || x.lead) && x.id ? '#/na-biezaco/' + x.id : (x.link || x.sourceUrl || '#/radar') }))]
+  let items = [...(n.breaking || []).map(x => ({ ...x, kind: 'breaking', href: '#/breaking/' + x.id })), ...(n.biezace || []).map(x => ({ ...x, href: (x.body || x.lead) && x.id ? '#/na-biezaco/' + x.id : (x.link || x.sourceUrl || '#/info-dnia') }))]
     .sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 30);
   const demo = !items.length;
   if (demo) { const t = Date.now(); items = [
     { kind: 'breaking', at: new Date(t - 2 * 60e3).toISOString(), title: 'Przykład pilnej wiadomości. Tu agent wstawi przeredagowany news', source: 'nazwa medium', href: '#/breaking' },
-    { at: new Date(t - 9 * 60e3).toISOString(), title: 'Przykład: najważniejsza wypowiedź z porannej rozmowy politycznej', source: 'nazwa stacji', href: '#/radar' },
-    { at: new Date(t - 38 * 60e3).toISOString(), title: 'Przykład: wiadomość z serwisu informacyjnego, własnymi słowami', source: 'nazwa serwisu', href: '#/radar' } ]; }
+    { at: new Date(t - 9 * 60e3).toISOString(), title: 'Przykład: najważniejsza wypowiedź z porannej rozmowy politycznej', source: 'nazwa stacji', href: '#/info-dnia' },
+    { at: new Date(t - 38 * 60e3).toISOString(), title: 'Przykład: wiadomość z serwisu informacyjnego, własnymi słowami', source: 'nazwa serwisu', href: '#/info-dnia' } ]; }
   const wide = matchMedia('(min-width: 1100px)').matches;
   const li = x => `<li><a class="sf-i${x.kind === 'breaking' ? ' br' : ''}" href="${esc(x.href)}"${/^https?:/.test(x.href) ? ' target="_blank" rel="noopener"' : ''}><span class="sf-m">${x.kind === 'breaking' ? '<b class="sf-br">BREAKING</b> ' : ''}${esc(hm(x.at))}${x.source ? ' · podało: ' + esc(x.source) : ''}</span><span class="sf-t">${esc(x.title)}</span></a></li>`;
   return `<details class="side-feed"${wide ? ' open' : ''}><summary><span class="live-dot" aria-hidden="true"></span>NA BIEŻĄCO${!wide && items[0] ? `<span class="sf-first">${esc(items[0].title)}</span>` : ''}</summary>
     ${demo ? '<p class="sf-demo">PODGLĄD. Poniżej przykłady, nie prawdziwe wiadomości.</p>' : ''}<ol class="sf-list">${items.map(li).join('')}</ol>
-    <a class="sf-more" href="#/na-biezaco">Wszystkie wiadomości</a> <a class="sf-more" href="#/radar">Radar</a></details>`;
+    <a class="sf-more" href="#/na-biezaco">Wszystkie wiadomości</a> <a class="sf-more" href="#/info-dnia">Info dnia</a></details>`;
 }
 
 /* ---------- powiadomienia push (OneSignal) ---------- */
@@ -679,7 +692,7 @@ function pushCard() {
   const tags = (window.PUSH_TAGS || []);
   const saved = JSON.parse(localStorage.getItem('bm_push_tags') || 'null') || tags.map(t => t[0]);
   const on = localStorage.getItem('bm_push') === '1' && typeof Notification !== 'undefined' && Notification.permission === 'granted';
-  if (!pushOn()) return `<div class="card push-card"><h3>Powiadomienia</h3><p class="small muted">Powiadomienia o BREAKING NEWS, materiałach TYLKO U NAS, transmisjach NA ŻYWO, Radarze i nowych filmach uruchamiamy wkrótce. Do tego czasu: <a class="link" href="#/newsletter">newsletter</a>.</p></div>`;
+  if (!pushOn()) return `<div class="card push-card"><h3>Powiadomienia</h3><p class="small muted">Powiadomienia o BREAKING NEWS, materiałach TYLKO U NAS, transmisjach NA ŻYWO, Info dnia i nowych filmach uruchamiamy wkrótce. Do tego czasu: <a class="link" href="#/newsletter">newsletter</a>.</p></div>`;
   return `<div class="card push-card"><h3>Powiadomienia</h3><p class="small muted">Dostaniesz sygnał na telefon lub komputer, gdy pojawi się coś nowego. Wybierz, o czym:</p>
     <div class="push-tags">${tags.map(([k, l]) => `<label class="small"><input type="checkbox" value="${k}" ${saved.includes(k) ? 'checked' : ''}> ${l}</label>`).join('')}</div>
     <div class="row" style="margin-top:10px"><button class="btn red" type="button" data-push="on">${on ? 'Zapisz wybór' : 'Włącz powiadomienia'}</button>${on ? '<button class="btn ghost sm" type="button" data-push="off">Wyłącz</button>' : ''}</div>
@@ -717,7 +730,9 @@ function route() { return (location.hash.replace(/^#\/?/, '') || '').split('?')[
 function render() {
   const p = route().split('/');
   if (p[0] === 'poznaj-mnie' || p[0] === 'o-mnie') { location.replace('#/poznaj'); return; }
-  const views = { aplikacja, kim, '': home, rentgen, radar, teczki, wideo, procesy, poznaj, ksiazki, regulamin, warsztat, newsletter, wesprzyj, klubowicze, vip, informator, kontakt, informacje };
+  if (p[0] === 'radar') { location.replace('#/info-dnia'); return; }
+  if (p[0] === 'rtg-live') { location.replace('#/rentgen'); return; }
+  const views = { aplikacja, kim, '': home, rentgen, 'info-dnia': radar, teczki, wideo, procesy, poznaj, ksiazki, regulamin, warsztat, newsletter, wesprzyj, klubowicze, vip, informator, kontakt, informacje };
   let html;
   if (p[0] === 'teczka') html = teczka(p[1], p[2], p[3]);
   else if (p[0] === 'film') html = film(p[1]);
@@ -726,9 +741,9 @@ function render() {
   else if (p[0] === 'na-biezaco') html = naBiezaco(p[1]);
   else if (p[0] === 'na-zywo') html = naZywo();
   else html = (views[p[0]] || notFound)();
-  $('#app').innerHTML = header(p[0]) + `<div class="with-side"><aside class="side" aria-label="Menu i wiadomości">${sideMenu(p[0])}${PASEK || newsList(1).length ? sideFeed() : ''}</aside><main id="main">${html}</main></div>` + footer();
+  $('#app').innerHTML = header(p[0]) + `<div class="with-side"><aside class="side" aria-label="Menu i wiadomości">${sideMenu(p[0])}${PASEK || newsList(1).length ? sideFeed() : ''}</aside><main id="main">${html}</main></div>` + footer() + fontPill();
   { const m = document.querySelector('.mast'); if (m) document.documentElement.style.setProperty('--mast-h', m.offsetHeight + 'px'); }
-  const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-biezaco': 'NA BIEŻĄCO', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — jedyny oficjalny serwis Piotra Krysiaka', rentgen: 'RENTGEN LIVE', radar: 'Radar', teczki: 'Teczki spraw', wideo: 'Wideo', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu' };
+  const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-biezaco': 'NA BIEŻĄCO', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — jedyny oficjalny serwis Piotra Krysiaka', rentgen: 'RTG LIVE — Rentgen na żywo', 'info-dnia': 'Info dnia', teczki: 'Teczki spraw', wideo: 'Bez Maski — odcinki', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu' };
   if (p[0] === 'teczka') { const t = allT().find(x => x.id === p[1]); document.title = (t ? t.title : 'Teczka') + ' · Bez Maski'; return; }
   document.title = p[0] === '' ? titles[''] : (titles[p[0]] || 'Bez Maski') + ' · Bez Maski';
 }
@@ -743,7 +758,7 @@ async function refreshStats() {
 }
 Promise.all([getJ('data/teczki.json'), getJ('data/stats.json'), getJ('data/radar.json'), getJ('data/news.json')]).then(([t, s, r, n]) => { if (t) window.TECZKI = t; if (s) window.STATS = s; if (r) window.RADAR = r; if (n) window.NEWS = n; render(); });
 setInterval(async () => { const n = await getJ('data/news.json'); if (n && JSON.stringify(n) !== JSON.stringify(window.NEWS)) { window.NEWS = n; if (!document.querySelector('iframe:focus, input:focus')) { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 2 * 60 * 1000);
-setInterval(async () => { const r = await getJ('data/radar.json'); if (r && JSON.stringify(r) !== JSON.stringify(window.RADAR)) { window.RADAR = r; if (route() === '' || route() === 'radar') { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 5 * 60 * 1000);
+setInterval(async () => { const r = await getJ('data/radar.json'); if (r && JSON.stringify(r) !== JSON.stringify(window.RADAR)) { window.RADAR = r; if (route() === '' || route() === 'info-dnia') { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 5 * 60 * 1000);
 setInterval(refreshStats, 10 * 60 * 1000);
 render();
 })();
