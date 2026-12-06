@@ -39,6 +39,7 @@ function footer() {
     <div>${appBtn()}</div>
     <p><a class="link" href="#/informator">Informator</a> · <a class="link" href="#/newsletter">Newsletter</a> · <a class="link" href="#/wesprzyj">Wesprzyj</a> · <a class="link" href="#/kontakt">Kontakt</a></p>
     <p class="xs"><a href="#/informacje">Informacje prawne i prywatność</a> · © ${new Date().getFullYear()} Piotr Krysiak</p>
+    <p class="xs">Sklep i serwis prowadzi Investigation Production sp. z o.o., al. Jana Pawła II 27, 00-867 Warszawa, KRS 0001182733, NIP 5273172547.</p>
   </div></footer>`;
 }
 function page(crumb, title, lead, body, eyebrow) {
@@ -410,8 +411,8 @@ async function submitOrder(f) {
   btn.disabled = false; btn.textContent = label;
 }
 function regulamin() {
-  return page('Regulamin sklepu', 'Regulamin sklepu', 'Obowiązuje od 6 grudnia 2026 r.', `<div class="legal prose">
-    <h2>1. Sprzedawca</h2><p>Sprzedawcą jest Piotr Krysiak, prowadzący sprzedaż w ramach działalności nierejestrowanej (art. 5 ustawy Prawo przedsiębiorców). Adres do korespondencji sprzedawca podaje w e-mailu potwierdzającym zamówienie oraz na każde żądanie przesłane e-mailem. Kontakt: ${mail('link')}.</p>
+  return page('Regulamin sklepu', 'Regulamin sklepu', 'Obowiązuje od 7 grudnia 2026 r.', `<div class="legal prose">
+    <h2>1. Sprzedawca</h2><p>Sprzedawcą i operatorem sklepu jest Investigation Production sp. z o.o. z siedzibą w Warszawie, al. Jana Pawła II 27, 00-867 Warszawa, wpisana do rejestru przedsiębiorców Krajowego Rejestru Sądowego pod numerem KRS 0001182733 przez Sąd Rejonowy dla m.st. Warszawy w Warszawie, XIII Wydział Gospodarczy KRS, NIP 5273172547, REGON 542190765, kapitał zakładowy 5000,00 zł. Adres do korespondencji: al. Jana Pawła II 27, 00-867 Warszawa. Kontakt: ${mail('link')} oraz formularz w zakładce <a class="link" href="#/kontakt">Kontakt</a>.</p>
     <h2>2. Przedmiot sprzedaży</h2><p>Sklep sprzedaje książki papierowe autorstwa Piotra Krysiaka, wymienione w zakładce <a class="link" href="#/ksiazki">Książki</a>, wraz z opisem, rokiem wydania i wydawcą. Cena jednej książki wynosi 25 zł. Przy zakupie kilku książek obowiązują ceny pakietowe podane w zakładce Książki.</p>
     <h2>3. Zamówienia</h2><p>Zamówienie składa się przez formularz w zakładce Książki, po zaakceptowaniu niniejszego regulaminu. Umowa zostaje zawarta z chwilą wysłania przez sprzedawcę e-maila z potwierdzeniem zamówienia, ceną łączną z kosztem dostawy i linkiem do płatności. Rezerwacja złożona przed uruchomieniem sprzedaży nie jest zamówieniem i nie rodzi obowiązku zapłaty.</p>
     <h2>4. Ceny i płatności</h2><p>Ceny podane są w złotych polskich (PLN) i są cenami końcowymi. Całkowity koszt zamówienia, z kosztem dostawy, podawany jest w potwierdzeniu zamówienia przed zapłatą. Płatności przyjmowane są online (szybki przelew, BLIK). Rozliczenia transakcji e-przelewem przeprowadzane są za pośrednictwem HotPay, operatora płatności ePłatności sp. z o.o. sp. k., ul. 27 Stycznia 9, 34-120 Andrychów.</p>
@@ -516,7 +517,7 @@ function kontakt() {
 }
 function informacje() {
   return page('Informacje prawne', 'Informacje prawne i prywatność', null, `<div class="legal prose">
-    <h2>Kto prowadzi serwis</h2><p>Serwis bezmaski.me prowadzi Piotr Krysiak. Kontakt: ${mail('link')}.</p>
+    <h2>Kto prowadzi serwis</h2><p>Serwis bezmaski.me i sklep z książkami prowadzi Investigation Production sp. z o.o. z siedzibą w Warszawie, al. Jana Pawła II 27, 00-867 Warszawa, wpisana do rejestru przedsiębiorców Krajowego Rejestru Sądowego pod numerem KRS 0001182733 przez Sąd Rejonowy dla m.st. Warszawy w Warszawie, XIII Wydział Gospodarczy KRS, NIP 5273172547, REGON 542190765, kapitał zakładowy 5000,00 zł. Autorem treści jest Piotr Krysiak. Kontakt: ${mail('link')}.</p><h2>Administrator danych</h2><p>Administratorem danych osobowych jest Investigation Production sp. z o.o., al. Jana Pawła II 27, 00-867 Warszawa. W sprawach danych osobowych piszesz na ${mail('link')}.</p>
     <h2>Treści</h2><p>Treści serwisu są bezpłatne i nie wymagają konta. Ustalenia redakcji są oddzielone od stanowisk stron i od komentarza autora, który jest zawsze oznaczony jako komentarz.</p>
     <h2>Wsparcie</h2><p>Płatne wsparcie odbywa się w serwisie Patronite, na zasadach jego regulaminu.</p><h2>Sklep z książkami</h2><p>Sprzedaż książek odbywa się na zasadach <a class="link" href="#/regulamin">regulaminu sklepu</a>. Dane z formularza zamówienia (imię i nazwisko, e-mail, telefon, adres dostawy) przetwarzamy w celu realizacji zamówienia i rozliczeń wymaganych prawem. Dane płatnicze obsługuje operator płatności; serwis ich nie przetwarza.</p>
     <h2>Newsletter</h2><p>Jeśli zapiszesz się na newsletter, przetwarzamy Twój adres e-mail wyłącznie w celu wysyłki newslettera, na podstawie Twojej zgody, do czasu jej wycofania. Zgodę wycofasz, pisząc na adres kontaktowy albo korzystając z informacji w każdej wiadomości. Formularz przekazuje adres do skrzynki autora za pośrednictwem usługi FormSubmit. Masz prawo dostępu do danych, ich sprostowania, usunięcia i skargi do Prezesa UODO.</p>
