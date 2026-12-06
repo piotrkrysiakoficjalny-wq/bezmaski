@@ -23,13 +23,17 @@ function socialsHtml(cls) {
     ? `<a class="si si-${s.id}" href="${s.url}" ${ext} aria-label="${s.name} (otwiera nową kartę)" title="${s.name}">${icon(s.id)}</a>`
     : `<span class="si si-${s.id} off" title="${s.name}: wkrótce" aria-label="${s.name}: wkrótce">${icon(s.id)}</span>`).join('')}</div>`;
 }
+function navCls(id) { return id === 'vip' ? 'vip' : id === 'na-zywo' && NW().live && NW().live.on ? 'live' : id === 'breaking' || id === 'tylko-u-nas' || id === 'na-zywo' ? 'hot' : id === 'rentgen' ? 'live' : ''; }
+function sideMenu(top) {
+  return `<nav class="side-nav" aria-label="Działy (menu boczne)"><p class="sn-h">MENU</p><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${top === id ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>`;
+}
 function header(top) {
   return `<header class="mast"><div class="wrap mast-row">
     <a class="brand" href="#/" aria-label="Bez Maski — strona główna">${BMLogo()}</a>
     <div class="mast-social">${socialsHtml('socials')}${ytBtn()}</div>
     <a class="btn-informator" href="#/informator"><i aria-hidden="true"></i>INFORMATOR</a>
   </div>
-  <nav class="nav" aria-label="Działy"><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${id === 'vip' ? 'vip' : id === 'na-zywo' && NW().live && NW().live.on ? 'live' : id === 'breaking' || id === 'tylko-u-nas' || id === 'na-zywo' ? 'hot' : id === 'rentgen' ? 'live' : ''}" ${top === id ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav></header>`;
+  <nav class="nav" aria-label="Działy"><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${top === id ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav></header>`;
 }
 function footer() {
   return `<footer class="foot"><div class="wrap">
@@ -141,13 +145,23 @@ function tematCard(t, big) {
     ${(t.sources || []).length && big ? `<p class="xs faint" style="margin:8px 0 0">Źródła: ${t.sources.map(z => `<a class="link" href="${esc(z.url)}" ${ext}>${esc(z.title)}</a>${z.outlet ? ' · ' + esc(z.outlet) : ''}`).join('; ')}</p>` : ''}
     <div class="row-btns" style="margin-top:12px">${big ? '' : '<a class="btn sm primary" href="#/radar">Czytaj</a>'}${tz ? `<a class="btn sm" href="#/teczka/${tz.id}">Teczka: ${esc(tz.title)}</a>` : ''}${t.film && !big ? `<a class="btn sm" href="https://www.youtube.com/watch?v=${esc(t.film)}" ${ext}>Film</a>` : ''}</div></article>`;
 }
+function newsList(n) {
+  const N = NW();
+  return [...(N.breaking || []).map(x => ({ ...x, br: 1, href: '#/breaking/' + x.id })), ...(N.biezace || []).map(x => ({ ...x, href: (x.body || x.lead) && x.id ? '#/na-biezaco/' + x.id : (x.link || x.sourceUrl || '#/na-biezaco') }))]
+    .sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, n);
+}
+function rbList(v) {
+  const n = newsList(5);
+  if (n.length) return `<div class="rb-list"><p class="eyebrow">Najnowsze wiadomości</p><ul>${n.map(x => `<li><a href="${esc(x.href)}"${/^https?:/.test(x.href) ? ' target="_blank" rel="noopener"' : ''}><span class="xs faint">${x.br ? '<b style="color:var(--red)">BREAKING</b> · ' : ''}${esc(hm(x.at))}${x.source ? ' · podało: ' + esc(x.source) : ''}</span><b>${esc(x.title)}</b>${x.lead ? `<span class="small muted">${esc(x.lead)}</span>` : ''}</a></li>`).join('')}</ul><a class="link small" href="#/na-biezaco">Wszystkie wiadomości</a></div>`;
+  const vs = VIDEOS.filter(x => !v || x.id !== v.id).slice(0, 5);
+  return `<div class="rb-list"><p class="eyebrow">Poprzednie odcinki</p><ul>${vs.map(x => `<li><a href="#/film/${x.id}"><span class="xs faint">${fmtD(x.at)}</span><b>${esc(x.title)}</b></a></li>`).join('')}</ul><a class="link small" href="#/wideo">Wszystkie odcinki</a></div>`;
+}
 function radarBox() {
   const t = RD().temat, v = VIDEOS[0];
-  const upd = allT().filter(x => x.updated && x.group !== 'Moje sprawy sądowe').sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 5);
   const left = t ? `<div class="rb-main"><p class="eyebrow"><span class="tag red">Temat dnia</span> ${fmtD(t.date)}</p><h3><a href="#/radar">${esc(t.title)}</a></h3><p class="small">${esc(t.lead)}</p>${t.change ? `<p class="small"><strong>Co to zmienia?</strong> ${esc(t.change)}</p>` : ''}<a class="btn sm red" href="#/radar">Czytaj Temat dnia</a></div>`
     : v ? `<a class="rb-main rb-video" href="#/film/${v.id}"><p class="eyebrow"><span class="tag red">Najnowszy materiał</span> ${fmtD(v.at)}</p><div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"><span class="play" aria-hidden="true">▶</span></div><h3>${esc(v.title)}</h3></a>` : '';
   return `<div class="radar-box"><div class="rb-head"><div><p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Radar Bez Maski</p><h2>Newsy i clou tematu</h2></div><a class="btn sm" href="#/radar">Cały Radar</a></div>
-    <div class="rb-grid">${left}<div class="rb-list"><p class="eyebrow">Najnowsze w teczkach</p><ul>${upd.map(x => `<li><a href="#/teczka/${x.id}"><span class="xs faint">${fmtD(x.updated)}</span><b>${esc(x.title)}</b><span class="small muted">${esc(x.lead || '')}</span></a></li>`).join('')}</ul></div></div>
+    <div class="rb-grid">${left}${rbList(v)}</div>
     <div class="rb-ed">${[['7:00', 'poranne'], ['13:00', 'południowe'], ['20:00', 'wieczorne']].map(([h, l]) => { const e = (C.radar || []).find(x => x.slot === h); return `<a href="#/radar"><b>${h}</b> wydanie ${l}${e ? ' · ' + esc(e.items[0].title) : ' · wkrótce'}</a>`; }).join('')}</div></div>`;
 }
 function radarSlots() {
@@ -698,8 +712,8 @@ function render() {
   else if (p[0] === 'na-biezaco') html = naBiezaco(p[1]);
   else if (p[0] === 'na-zywo') html = naZywo();
   else html = (views[p[0]] || notFound)();
-  $('#app').innerHTML = header(p[0]) + (PASEK ? `<div class="with-side">${sideFeed()}<main id="main">${html}</main></div>` : `<main id="main">${html}</main>`) + footer();
-  if (PASEK) { const m = document.querySelector('.mast'); if (m) document.documentElement.style.setProperty('--mast-h', m.offsetHeight + 'px'); }
+  $('#app').innerHTML = header(p[0]) + `<div class="with-side"><aside class="side" aria-label="Menu i wiadomości">${sideMenu(p[0])}${PASEK || newsList(1).length ? sideFeed() : ''}</aside><main id="main">${html}</main></div>` + footer();
+  { const m = document.querySelector('.mast'); if (m) document.documentElement.style.setProperty('--mast-h', m.offsetHeight + 'px'); }
   const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-biezaco': 'NA BIEŻĄCO', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — jedyny oficjalny serwis Piotra Krysiaka', rentgen: 'RENTGEN LIVE', radar: 'Radar', teczki: 'Teczki spraw', wideo: 'Wideo', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu' };
   if (p[0] === 'teczka') { const t = allT().find(x => x.id === p[1]); document.title = (t ? t.title : 'Teczka') + ' · Bez Maski'; return; }
   document.title = p[0] === '' ? titles[''] : (titles[p[0]] || 'Bez Maski') + ' · Bez Maski';

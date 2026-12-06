@@ -415,6 +415,8 @@ a.si:hover{transform:translateY(-1px)}
 
 /* pasek NA BIEŻĄCO */
 .with-side{display:block}
+.side{display:contents}
+.side-nav{display:none}
 .side-feed{background:var(--bg2);border-bottom:1px solid var(--line)}
 .side-feed summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 20px;font-family:var(--display);font-weight:800;letter-spacing:.12em;font-size:var(--t-xs);color:var(--red)}
 .side-feed summary::-webkit-details-marker{display:none}
@@ -429,8 +431,20 @@ a.si:hover{transform:translateY(-1px)}
 .sf-t{display:block;font-size:var(--t-sm);font-weight:600;line-height:1.35}
 .sf-more{display:block;padding:10px 20px 14px;font-size:var(--t-xs);color:var(--muted)}
 @media (min-width:1100px){
-  .with-side{display:grid;grid-template-columns:290px minmax(0,1fr);align-items:start}
-  .side-feed{position:sticky;top:var(--mast-h,64px);max-height:calc(100vh - var(--mast-h,64px));overflow:auto;border-bottom:0;border-right:1px solid var(--line)}
+  .with-side{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start}
+  .nav{display:none}
+  .side{display:block;position:sticky;top:var(--mast-h,64px);max-height:calc(100vh - var(--mast-h,64px));overflow:auto;border-right:1px solid var(--line);background:var(--bg2);scrollbar-width:thin}
+  .side-nav{display:block;padding:14px 12px 10px}
+  .sn-h{margin:0 8px 6px;font-family:var(--display);font-weight:800;letter-spacing:.12em;font-size:var(--t-xs);color:var(--faint)}
+  .side-nav ul{list-style:none;margin:0;padding:0}
+  .side-nav a{display:block;padding:7px 8px;border-radius:4px;text-decoration:none;color:var(--muted);font-size:var(--t-sm);font-weight:500}
+  .side-nav a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+  .side-nav a[aria-current=page]{color:var(--text);background:rgba(255,255,255,.07);box-shadow:inset 3px 0 0 var(--red)}
+  .side-nav a.vip{color:var(--gold);font-weight:700;letter-spacing:.06em}
+  .side-nav a.hot{color:#ff8b96;font-weight:800;letter-spacing:.03em}
+  .side-nav a.live{color:#fff;font-weight:800;letter-spacing:.04em}
+  .side-nav a.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
+  .side-feed{border-top:1px solid var(--line);border-bottom:0;background:transparent}
   .side-feed summary{pointer-events:none;padding-top:16px}
   .with-side main .wrap{max-width:min(var(--wrap),100%)}
 }
