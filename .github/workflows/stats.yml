@@ -1,0 +1,18 @@
+name: Liczniki teczek (YouTube)
+on:
+  schedule: [{ cron: '17 * * * *' }]
+  workflow_dispatch:
+  push: { paths: ['data/teczki.json'] }
+permissions: { contents: write }
+concurrency: { group: stats, cancel-in-progress: false }
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/update-stats.py
+        env: { YT_API_KEY: '${{ secrets.YT_API_KEY }}' }
+      - run: |
+          git config user.name "bezmaski-bot"; git config user.email "bezmaski-bot@users.noreply.github.com"
+          git add data/stats.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Liczniki teczek: odświeżenie" && git pull --rebase && git push)

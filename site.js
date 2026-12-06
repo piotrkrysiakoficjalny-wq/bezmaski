@@ -1,0 +1,694 @@
+/* Bez Maski — publiczna strona bezmaski.me (wersja statyczna, bez kont i płatności na stronie).
+   Wsparcie: Patronite. Filmy: YouTube. Treści teczek dodaje się w content.js. */
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtD = t => new Date(t).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+const C = window.CONTENT;
+const YT = YOUTUBE.url;
+const ext = 'target="_blank" rel="noopener noreferrer"';
+const PAY_ON = !!(window.PAYMENT && window.PAYMENT.enabled);
+const PAY_SOON = '<p class="small muted" style="margin-top:12px">Płatności w Klubie uruchomimy po wyborze operatora płatności. Wtedy płatne części teczek będą odblokowywać się automatycznie po potwierdzeniu wpłaty.</p>';
+
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3600); }
+
+/* ---------- elementy wspólne ---------- */
+const NAV = [['breaking', 'BREAKING NEWS'], ['tylko-u-nas', 'TYLKO U NAS'], ['na-zywo', 'NA ŻYWO'], ['rentgen', 'RENTGEN LIVE'], ['radar', 'Radar'], ['teczki', 'Teczki spraw'], ['wideo', 'Wideo'], ['procesy', 'Moje sprawy sądowe'], ['poznaj', 'Poznaj mnie'], ['ksiazki', 'Książki'], ['warsztat', 'Warsztat'], ['newsletter', 'Newsletter'], ['wesprzyj', 'Wesprzyj'], ['klubowicze', 'Klubowicze'], ['vip', 'STREFA VIP']];
+const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON_PATHS[id]}"/></svg>`;
+function ytBtn(cls = '') { return `<a class="yt-btn ${cls}" href="${YT}" ${ext} aria-label="Kanał na YouTube (otwiera nową kartę)">${icon('youtube')}<span>YouTube</span></a>`; }
+function socialsHtml(cls) {
+  return `<div class="${cls}">${SOCIALS.map(s => s.url
+    ? `<a class="si si-${s.id}" href="${s.url}" ${ext} aria-label="${s.name} (otwiera nową kartę)" title="${s.name}">${icon(s.id)}</a>`
+    : `<span class="si si-${s.id} off" title="${s.name}: wkrótce" aria-label="${s.name}: wkrótce">${icon(s.id)}</span>`).join('')}</div>`;
+}
+function header(top) {
+  return `<header class="mast"><div class="wrap mast-row">
+    <a class="brand" href="#/" aria-label="Bez Maski — strona główna">${BMLogo()}</a>
+    <div class="mast-social">${socialsHtml('socials')}${ytBtn()}</div>
+    <a class="btn-informator" href="#/informator"><i aria-hidden="true"></i>INFORMATOR</a>
+  </div>
+  <nav class="nav" aria-label="Działy"><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${id === 'vip' ? 'vip' : id === 'na-zywo' && NW().live && NW().live.on ? 'live' : id === 'breaking' || id === 'tylko-u-nas' || id === 'na-zywo' ? 'hot' : id === 'rentgen' ? 'live' : ''}" ${top === id ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav></header>`;
+}
+function footer() {
+  return `<footer class="foot"><div class="wrap">
+    <div>${BMLogo()}</div>
+    <p>Większość treści jest bezpłatna. Wspierasz — masz wcześniej.</p>
+    <div class="foot-social">${ytBtn()}${socialsHtml('socials-f')}</div>
+    <div>${appBtn()}</div>
+    <p><a class="link" href="#/informator">Informator</a> · <a class="link" href="#/newsletter">Newsletter</a> · <a class="link" href="#/wesprzyj">Wesprzyj</a> · <a class="link" href="#/kontakt">Kontakt</a></p>
+    <p class="xs"><a href="#/informacje">Informacje prawne i prywatność</a> · © ${new Date().getFullYear()} Piotr Krysiak</p>
+  </div></footer>`;
+}
+function page(crumb, title, lead, body, eyebrow) {
+  return `<section class="page"><div class="wrap"><nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / ${esc(crumb)}</nav>${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}<h1>${esc(title)}</h1>${lead ? `<p class="lead">${esc(lead)}</p>` : ''}${body}</div></section>`;
+}
+const mail = (cls, subj) => C.contactEmail ? `<a class="${cls}" href="mailto:${C.contactEmail}${subj ? '?subject=' + subj : ''}">${C.contactEmail}</a>` : '<span class="muted">adres e-mail podamy wkrótce</span>';
+const lockBadge = () => '<span class="lock"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 10V8a6 6 0 1 1 12 0v2h1v12H5V10zm2 0h8V8a4 4 0 1 0-8 0z"/></svg>Dla wspierających</span>';
+
+/* ---------- wideo ---------- */
+function videoCard(v) {
+  return `<a class="card vcard" href="#/film/${v.id}">
+    <div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"><span class="play" aria-hidden="true">▶</span></div>
+    <p class="xs faint" style="margin:0 0 4px">${fmtD(v.at)}</p><h3>${esc(v.title)}</h3></a>`;
+}
+function player(id) {
+  return `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Film YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+}
+function wideo() {
+  return page('Wideo', 'Wideo', 'Odcinki i fragmenty z kanału Piotr Krysiak – Bez maski na YouTube.', `
+    <div class="grid g3">${VIDEOS.map(videoCard).join('')}</div>
+    <div class="row" style="margin-top:22px"><a class="btn primary" href="${YT}" ${ext}>Wszystkie filmy na YouTube</a><a class="btn ghost" href="${YT}?sub_confirmation=1" ${ext}>Subskrybuj kanał</a></div>`);
+}
+function rentgen() {
+  const arch = VIDEOS.filter(v => /rentgen/i.test(v.title));
+  return page('RENTGEN LIVE', 'RENTGEN LIVE', 'Program na żywo Piotra Krysiaka: sprawa dnia prześwietlona do kości, z gośćmi w studiu i zdalnie. Pytania widzów w czacie na YouTube.', `
+    <div class="layout"><div>
+      <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Transmisja</p>
+      <div class="yt"><iframe src="https://www.youtube.com/embed/live_stream?channel=${YOUTUBE.channelId}" title="RENTGEN LIVE — transmisja na żywo" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="xs faint" style="margin-top:8px">Gdy program nie jest nadawany, odtwarzacz pokazuje zapowiedź lub ostatnią transmisję. Czat i pytania do gości są dostępne na YouTube.</p>
+      <h2 style="margin-top:30px">Wydania RENTGEN</h2>
+      ${arch.length ? `<div class="grid g2">${arch.map(videoCard).join('')}</div>` : '<div class="empty">Archiwum wydań pojawi się tutaj.</div>'}
+    </div>
+    <aside class="aside">
+      <div class="card"><h3>Oglądaj na żywo</h3><p class="small muted">Włącz powiadomienia na kanale, żeby nie przegapić startu transmisji.</p><div class="row"><a class="btn red" href="${YT}/streams" ${ext}>Transmisje na YouTube</a><a class="btn ghost" href="${YT}?sub_confirmation=1" ${ext}>Subskrybuj</a></div></div>
+      <div class="card"><h3>Powiadomienie e-mail</h3><p class="small muted">Wyślemy wiadomość przed kolejnym wydaniem RENTGEN LIVE.</p>${newsletterForm('rentgen', 'RENTGEN LIVE')}</div>
+      <div class="card"><h3>Masz informację do sprawy z programu?</h3><a class="btn red sm" href="#/informator">INFORMATOR</a></div>
+    </aside></div>`, '<span class="live-dot" aria-hidden="true"></span>Na żywo');
+}
+function film(id) {
+  const v = VIDEOS.find(x => x.id === id);
+  const t = allT().find(x => (x.videos || []).some(v => v.id === id));
+  return `<section class="page"><div class="wrap">
+    <nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / <a href="#/wideo">Wideo</a> / Film</nav>
+    <div class="layout"><div>
+      ${player(id)}
+      <h1>${esc(v ? v.title : 'Film')}</h1>
+      ${v ? `<p class="small muted">Opublikowano ${fmtD(v.at)} · <a class="link" href="https://www.youtube.com/watch?v=${id}" ${ext}>Oglądaj na YouTube</a></p>` : ''}
+    </div>
+    <aside class="aside">
+      ${t ? `<div class="card"><p class="eyebrow">Teczka sprawy</p><h3>${esc(t.title)}</h3><a class="btn sm" href="#/teczka/${t.id}">Otwórz teczkę</a></div>` : ''}
+      <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Wspierasz — masz wcześniej</p><p class="small muted">Komentarz autorski po odcinku, ODCINEK PLUS i wcześniejszy dostęp do nowych serii.</p><a class="btn gold sm" href="#/wesprzyj">Zobacz progi</a></div>
+    </aside></div></div></section>`;
+}
+
+/* ---------- strona główna ---------- */
+function home() {
+  const latest = VIDEOS.slice(0, 6);
+  return `${newsBar() ? `<div class="wrap" style="padding-top:14px">${newsBar()}</div>` : ''}<section class="hero"><div class="wrap">
+      <div class="logo-big">${BMLogo({ sub: true })}</div>
+      <p class="hero-sub">${esc(C.slogan)}</p>
+      <div class="hero-actions"><a class="btn primary" href="#/teczki">Teczki spraw</a><a class="btn" href="#/wideo">Najnowsze odcinki</a><a class="btn red" href="#/informator">Masz informację? INFORMATOR</a></div>
+      <div class="hero-social">${ytBtn('big')}${socialsHtml('socials-h')}</div>
+      <div class="hero-app">${appBtn('big')}</div>
+    </div></section>
+
+    <section class="section radar-sec"><div class="wrap">${radarBox()}${newsTrio()}<div class="push-home">${pushCard()}</div></div></section>
+
+    <section class="section"><div class="wrap"><a class="card rentgen-band" href="#/rentgen"><div><p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Na żywo</p><h2 style="margin:0">RENTGEN LIVE</h2><p class="small muted" style="margin:4px 0 0">Sprawa dnia prześwietlona do kości. Program na żywo z gośćmi.</p></div><span class="btn red">Oglądaj</span></a></div></section>
+
+    <section class="section"><div class="wrap">
+      <div class="sect-head"><h2>Najnowsze odcinki</h2><a class="link small" href="#/wideo">Wszystkie filmy</a></div>
+      <div class="grid g3">${latest.map(videoCard).join('')}</div>
+    </div></section>
+
+    <section class="section"><div class="wrap">
+      <div class="sect-head"><h2>Teczki spraw</h2><a class="link small" href="#/teczki">Wszystkie teczki</a></div>
+      <p class="muted small" style="margin-top:-10px">Materiał się kończy. Sprawa trwa.</p>
+      <div class="grid g4">${allT().filter(t => t.group !== 'Moje sprawy sądowe').slice(0, 8).map(teczkaCard).join('')}</div>
+    </div></section>
+
+    <section class="section"><div class="wrap grid g2" style="align-items:start">
+      <div class="nl-box"><h2>Newsletter</h2><p class="muted">Bezpłatny. Nowe odcinki, aktualizacje teczek i wydania Radaru w jednej wiadomości.</p>${newsletterForm('home')}</div>
+      <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Strefa VIP</p><h2>Wspierasz — masz wcześniej</h2><p class="muted small">Większość materiałów jest bezpłatna. Wspierający dostają wybrane odcinki wcześniej, komentarz autorski po odcinku i spotkania na żywo.</p><div class="row"><a class="btn gold" href="#/vip">Wejdź do Strefy VIP</a><a class="btn ghost" href="#/wesprzyj">Progi wsparcia</a></div></div>
+    </div></section>`;
+}
+
+/* ---------- radar ---------- */
+function tematCard(t, big) {
+  if (!t) return `<div class="card temat temat-empty"><p class="eyebrow"><span class="tag red">Temat dnia</span></p><h3>Jedna sprawa, która dziś zmienia najwięcej</h3><p class="small muted">Codziennie jeden temat: fakty, źródła i odpowiedź na pytanie „Co to zmienia?”. Pierwszy Temat dnia pojawi się wraz ze startem Radaru.</p></div>`;
+  const tz = t.teczka && allT().find(x => x.id === t.teczka);
+  return `<article class="card temat"><p class="eyebrow"><span class="tag red">Temat dnia</span> ${fmtD(t.date)}</p>
+    <h${big ? 2 : 3} class="temat-h">${esc(t.title)}</h${big ? 2 : 3}>
+    ${t.film && big ? `<div class="temat-film"><iframe src="https://www.youtube-nocookie.com/embed/${esc(t.film)}" title="${esc(t.title)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>` : ''}
+    ${t.audio && big ? `<audio controls preload="none" src="${esc(t.audio)}" style="width:100%;margin:6px 0 10px"></audio>` : ''}
+    <p class="${big ? '' : 'small'}" style="margin:0 0 8px">${esc(t.lead)}</p>
+    ${t.change ? `<p class="small" style="margin:0 0 8px"><strong>Co to zmienia?</strong> ${esc(t.change)}</p>` : ''}
+    ${t.comment && big ? `<p class="small temat-kom"><strong>Komentarz autora.</strong> ${esc(t.comment)}</p>` : ''}
+    ${(t.sources || []).length && big ? `<p class="xs faint" style="margin:8px 0 0">Źródła: ${t.sources.map(z => `<a class="link" href="${esc(z.url)}" ${ext}>${esc(z.title)}</a>${z.outlet ? ' · ' + esc(z.outlet) : ''}`).join('; ')}</p>` : ''}
+    <div class="row-btns" style="margin-top:12px">${big ? '' : '<a class="btn sm primary" href="#/radar">Czytaj</a>'}${tz ? `<a class="btn sm" href="#/teczka/${tz.id}">Teczka: ${esc(tz.title)}</a>` : ''}${t.film && !big ? `<a class="btn sm" href="https://www.youtube.com/watch?v=${esc(t.film)}" ${ext}>Film</a>` : ''}</div></article>`;
+}
+function radarBox() {
+  const t = RD().temat, v = VIDEOS[0];
+  const upd = allT().filter(x => x.updated && x.group !== 'Moje sprawy sądowe').sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 5);
+  const left = t ? `<div class="rb-main"><p class="eyebrow"><span class="tag red">Temat dnia</span> ${fmtD(t.date)}</p><h3><a href="#/radar">${esc(t.title)}</a></h3><p class="small">${esc(t.lead)}</p>${t.change ? `<p class="small"><strong>Co to zmienia?</strong> ${esc(t.change)}</p>` : ''}<a class="btn sm red" href="#/radar">Czytaj Temat dnia</a></div>`
+    : v ? `<a class="rb-main rb-video" href="#/film/${v.id}"><p class="eyebrow"><span class="tag red">Najnowszy materiał</span> ${fmtD(v.at)}</p><div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"><span class="play" aria-hidden="true">▶</span></div><h3>${esc(v.title)}</h3></a>` : '';
+  return `<div class="radar-box"><div class="rb-head"><div><p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Radar Bez Maski</p><h2>Newsy i clou tematu</h2></div><a class="btn sm" href="#/radar">Cały Radar</a></div>
+    <div class="rb-grid">${left}<div class="rb-list"><p class="eyebrow">Najnowsze w teczkach</p><ul>${upd.map(x => `<li><a href="#/teczka/${x.id}"><span class="xs faint">${fmtD(x.updated)}</span><b>${esc(x.title)}</b><span class="small muted">${esc(x.lead || '')}</span></a></li>`).join('')}</ul></div></div>
+    <div class="rb-ed">${[['7:00', 'poranne'], ['13:00', 'południowe'], ['20:00', 'wieczorne']].map(([h, l]) => { const e = (C.radar || []).find(x => x.slot === h); return `<a href="#/radar"><b>${h}</b> wydanie ${l}${e ? ' · ' + esc(e.items[0].title) : ' · wkrótce'}</a>`; }).join('')}</div></div>`;
+}
+function radarSlots() {
+  const ed = C.radar || [];
+  return `<div class="grid g3">${[['7:00', 'Wydanie poranne'], ['13:00', 'Wydanie południowe'], ['20:00', 'Wydanie wieczorne']].map(([h, l]) => {
+    const e = ed.find(x => x.slot === h);
+    return e ? `<a class="card" href="#/radar"><p class="eyebrow">${h} · ${fmtD(e.date)}</p><h3>${l}</h3><p class="small muted">${esc(e.items[0].title)}</p>${e.audio ? '<span class="tag">▶ Posłuchaj</span>' : ''}</a>`
+      : `<div class="card"><p class="eyebrow">${h}</p><h3>${l}</h3><p class="small muted">Czyta Piotr Krysiak. Pierwsze wydania wkrótce.</p></div>`;
+  }).join('')}</div>`;
+}
+function radar() {
+  const ed = C.radar || [];
+  return page('Radar', 'Radar Bez Maski', 'Temat dnia i przegląd najważniejszych informacji w trzech stałych wydaniach: 7:00, 13:00 i 20:00. Każde wydanie czyta Piotr Krysiak. Fakty i źródła, bez emocjonalnych ocen.', `
+    ${tematCard(RD().temat, true)}
+    <h2 style="margin-top:30px">Wydania</h2>
+    ${radarSlots()}
+    ${ed.length ? ed.map(e => `<div class="card" style="margin-top:18px"><p class="eyebrow">${e.slot} · ${fmtD(e.date)}</p>${e.audio ? `<audio controls preload="none" src="${esc(e.audio)}" style="width:100%;margin:6px 0 10px"></audio>` : ''}${e.items.map(i => `<div class="block k-fact" style="margin:10px 0"><h3>${esc(i.title)}</h3><p style="margin:0 0 6px">${esc(i.text)}</p>${i.change ? `<p class="small" style="margin:0"><strong>Co to zmienia?</strong> ${esc(i.change)}</p>` : ''}${i.source ? `<p class="xs faint" style="margin:6px 0 0">Źródło: <a class="link" href="${esc(i.sourceUrl || '#')}" ${ext}>${esc(i.source)}</a></p>` : ''}</div>`).join('')}</div>`).join('') : ''}
+    ${(RD().archiwum || []).length ? `<h2 style="margin-top:34px">Poprzednie tematy dnia</h2><ul class="srcs">${RD().archiwum.slice(0, 30).map(a => `<li><span class="xs faint">${fmtD(a.date)}</span> · ${a.teczka ? `<a class="link" href="#/teczka/${esc(a.teczka)}">${esc(a.title)}</a>` : esc(a.title)}</li>`).join('')}</ul>` : ''}
+    <h2 style="margin-top:34px">Tryby specjalne</h2>
+    <div class="grid g2">
+      <div class="card"><span class="tag red">Z ostatniej chwili</span><h3>Pilne informacje</h3><p class="small muted">Gdy coś ważnego dzieje się między wydaniami, Radar publikuje krótką notę z podanym źródłem.</p></div>
+      <div class="card"><span class="tag red">Na żywo</span><h3>Konferencje i studio</h3><p class="small muted">Relacje z konferencji, rozpraw i komentarze ze studia, oznaczone jako komentarz.</p></div>
+    </div>
+    <div style="margin-top:28px;max-width:620px" class="nl-box"><h3>Powiadom mnie o starcie Radaru</h3>${newsletterForm('radar')}</div>`);
+}
+
+/* ---------- teczki (dane: data/teczki.json, liczniki: data/stats.json) ---------- */
+const RD = () => window.RADAR || { temat: null, archiwum: [] };
+const TD = () => window.TECZKI || { przekladki: [], teczki: [] };
+const allT = () => TD().teczki;
+const PRZ = () => TD().przekladki;
+const vids = t => (t.videos || []).map(v => VIDEOS.find(x => x.id === v.id) ? { ...v, at: VIDEOS.find(x => x.id === v.id).at } : v);
+const filled = t => PRZ().filter(([k]) => (t.sekcje[k] || []).length);
+const chapters = t => (t.rozdzialy || []).filter(r => r.published !== false);
+const nf = n => Number(n).toLocaleString('pl-PL');
+function counters(t) {
+  const v = (t.videos || [])[0]; const s = v && window.STATS && window.STATS.videos && window.STATS.videos[v.id];
+  if (!s) return '';
+  return `<div class="counters" data-video="${v.id}"><span><b>${nf(s.views)}</b> wyświetleń</span>${s.comments != null ? `<span><b>${nf(s.comments)}</b> komentarzy</span>` : ''}<span class="xs faint">film na YouTube, stan z ${new Date(window.STATS.updated).toLocaleString('pl-PL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</span></div>`;
+}
+function teczkaCard(t) {
+  const v = (t.videos || [])[0];
+  return `<a class="card tcard" href="#/teczka/${t.id}">${v ? `<div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"></div>` : t.group === 'Książki' ? `<div class="thumb-wrap"><div class="book-cover tbook" aria-hidden="true"><span>${esc(t.title)}</span><small>PIOTR KRYSIAK</small></div></div>` : '<div class="thumb-wrap"><div class="thumb">TECZKA</div></div>'}
+    <span class="tag">${esc(t.status)}</span>${t.group ? `<p class="eyebrow" style="margin:8px 0 0">${esc(t.group)}</p>` : ''}<h3>${esc(t.title)}</h3></a>`;
+}
+function teczki() {
+  const T = allT(), groups = [['Collegium Humanum', 'Osiem osobnych teczek. Każda osoba ma własną okładkę, adres i spis treści.'], ['Polskie wątki Epsteina', null], ['Książki', 'Teczki książek autora. Ustalenia opierają się na publikacjach prasowych i katalogowych, z linkami do źródeł.']];
+  const known = groups.map(g => g[0]).concat('Moje sprawy sądowe'), rest = T.filter(t => !known.includes(t.group)), own = T.filter(t => t.group === 'Moje sprawy sądowe');
+  const grid = a => `<div class="grid g4">${a.map(teczkaCard).join('')}</div>`;
+  return page('Teczki spraw', 'Teczki spraw', 'Każda teczka to żywe archiwum sprawy: ustalenia, dokumenty, chronologia, stanowiska stron i transkrypcje. Materiał się kończy. Sprawa trwa.', `
+    ${groups.filter(([g]) => T.some(t => t.group === g)).map(([g, d]) => `<h2 class="grp">${g}</h2>${d ? `<p class="small muted">${d}</p>` : ''}${grid(T.filter(t => t.group === g))}`).join('')}
+    <h2 class="grp">Pozostałe teczki</h2>${grid(rest)}
+    ${own.length ? `<h2 class="grp">Moje sprawy sądowe</h2><p class="small muted">Sprawy, w których autor jest stroną. Pełna lista w dziale <a class="link" href="#/procesy">Moje sprawy sądowe</a>.</p>${grid(own)}` : ''}`);
+}
+function tCrumbs(t, last) {
+  return `<nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / <a href="#/teczki">Teczki spraw</a> / ${last ? `<a href="#/teczka/${t.id}">${esc(t.title)}</a> / ${esc(last)}` : esc(t.title)}</nav>`;
+}
+function tocList(t) {
+  const items = [...filled(t).map(([k, l]) => ({ href: `#/teczka/${t.id}/${k}`, label: l, kind: 'Przekładka' })), ...chapters(t).map(r => ({ href: `#/teczka/${t.id}/r/${r.slug}`, label: r.title, kind: r.paid ? 'Rozdział dla Klubowiczów' : 'Rozdział' }))];
+  return items.length ? `<ol class="toc">${items.map((x, i) => `<li><a href="${x.href}"><span class="toc-n">${String(i + 1).padStart(2, '0')}</span><span class="toc-l">${esc(x.label)}</span><span class="toc-k xs faint">${x.kind}</span></a></li>`).join('')}</ol>`
+    : '<div class="empty">Spis treści uzupełni się po publikacji pierwszych materiałów.</div>';
+}
+function teczka(id, sub, slug) {
+  const t = allT().find(x => x.id === id); if (!t) return notFound();
+  if (sub === 'spis') return teczkaSpis(t);
+  if (sub === 'r') return teczkaRozdzial(t, slug);
+  if (sub) return teczkaSekcja(t, sub);
+  const v = vids(t), main = v[0];
+  return `<section class="page"><div class="wrap">${tCrumbs(t)}
+    <article class="cover">
+      <div class="cover-main">
+        <p class="eyebrow">${t.group ? esc(t.group) + ' · ' : ''}Teczka sprawy</p>
+        <h1>${esc(t.title)}</h1>
+        <p><span class="tag">${esc(t.status)}</span> <span class="xs faint">Ostatnia zmiana: ${fmtD(t.updated)}</span></p>
+        ${counters(t)}
+        <p class="lead">${esc(t.lead)}</p>
+        <div class="row"><a class="btn primary" href="#/teczka/${t.id}/spis">Spis treści</a><a class="btn red" href="#/informator">Wiesz coś w tej sprawie?</a></div>
+        <p class="xs faint" style="margin-top:14px">Strona 1 z 2 · okładka</p>
+      </div>
+      ${main ? `<div class="cover-film">${player(main.id)}<p class="small" style="margin:8px 0 0">${esc(main.title)}</p></div>` : ''}
+    </article>
+    ${v.length > 1 ? `<h2 style="margin-top:30px">Filmy w tej sprawie</h2><div class="grid g3">${v.map(x => `<a class="card vcard" href="https://www.youtube.com/watch?v=${x.id}" ${ext}><div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${x.id}/hqdefault.jpg" alt="" width="480" height="360"><span class="play" aria-hidden="true">▶</span></div>${x.date ? `<p class="xs faint" style="margin:0 0 4px">${fmtD(x.date)}</p>` : ''}<h3>${esc(x.title)}</h3></a>`).join('')}</div>` : ''}
+    ${(t.external || []).length ? `<h2 style="margin-top:30px">Materiały innych redakcji</h2><ul class="srcs">${t.external.map(e => `<li><a class="link" href="${esc(e.url)}" ${ext}>${esc(e.title)}</a> <span class="xs faint">· ${esc(e.outlet)}</span></li>`).join('')}</ul>` : ''}
+    <div class="card" style="margin-top:30px"><h3>Obserwuj teczkę</h3><p class="small muted">Bezpłatnie. Wyślemy wiadomość, gdy w tej sprawie pojawi się istotna aktualizacja.</p>${newsletterForm('teczka-' + t.id, t.title)}</div>
+  </div></section>`;
+}
+function teczkaSpis(t) {
+  return `<section class="page"><div class="wrap">${tCrumbs(t, 'Spis treści')}
+    <p class="eyebrow">${esc(t.title)}</p><h1>Spis treści</h1>${tocList(t)}
+    <p class="xs faint" style="margin-top:14px">Strona 2 z 2 · <a class="link" href="#/teczka/${t.id}">wróć do okładki</a></p></div></section>`;
+}
+function srcLine(e) {
+  const bits = [];
+  if (e.film) { const v = (window.TECZKI.teczki.flatMap(x => x.videos)).find(x => x.id === e.film); bits.push(`<a class="link" href="https://www.youtube.com/watch?v=${e.film}" ${ext}>${esc(v ? v.title : 'film')}</a>${e.date ? ', ' + fmtD(e.date) : ''}`); }
+  (e.zrodla || []).forEach(z => bits.push(`<a class="link" href="${esc(z.url)}" ${ext}>${esc(z.title)}</a>${z.outlet ? ' · ' + esc(z.outlet) : ''}`));
+  if (e.url) bits.push(`<a class="link" href="${esc(e.url)}" ${ext}>${esc(e.urlTitle || 'źródło')}</a>`);
+  return bits.length ? `<p class="xs faint" style="margin:6px 0 0">Źródło: ${bits.join(' · ')}</p>` : '';
+}
+function pager(t, cur) {
+  const it = [...filled(t).map(([k, l]) => [`#/teczka/${t.id}/${k}`, l]), ...chapters(t).map(r => [`#/teczka/${t.id}/r/${r.slug}`, r.title])];
+  const i = it.findIndex(x => x[0] === cur), p = it[i - 1], n = it[i + 1];
+  return `<div class="row pager">${p ? `<a class="btn ghost sm" href="${p[0]}">← ${esc(p[1])}</a>` : ''}<a class="btn ghost sm" href="#/teczka/${t.id}/spis">Spis treści</a>${n ? `<a class="btn ghost sm" href="${n[0]}">${esc(n[1])} →</a>` : ''}</div>`;
+}
+function teczkaSekcja(t, k) {
+  const p = PRZ().find(x => x[0] === k), list = (t.sekcje[k] || []);
+  if (!p || !list.length) return notFound();
+  return `<section class="page"><div class="wrap">${tCrumbs(t, p[1])}<p class="eyebrow">${esc(t.title)} · przekładka</p><h1>${esc(p[1])}</h1>
+    <div class="prose">${list.map(e => `<div class="card entry">${e.when ? `<p class="xs faint" style="margin:0 0 4px">${esc(e.when)}</p>` : ''}<p style="margin:0">${esc(e.text)}</p>${srcLine(e)}</div>`).join('')}</div>${pager(t, `#/teczka/${t.id}/${k}`)}</div></section>`;
+}
+function teczkaRozdzial(t, slug) {
+  const r = chapters(t).find(x => x.slug === slug); if (!r) return notFound();
+  const body = r.paid && !r.body ? `<div class="card vip-card locked">${lockBadge()}<p class="small muted" style="margin-top:10px">Ten rozdział jest dla Klubowiczów. Odblokuje się automatycznie po potwierdzeniu płatności, gdy uruchomimy płatności w Klubie.</p></div>`
+    : `<div class="prose">${String(r.body || '').split(/\n\s*\n/).map(x => `<p>${esc(x)}</p>`).join('')}</div>`;
+  return `<section class="page"><div class="wrap">${tCrumbs(t, r.title)}<p class="eyebrow">${esc(t.title)} · rozdział</p><h1>${esc(r.title)}</h1>${r.date ? `<p class="xs faint">${fmtD(r.date)}</p>` : ''}${body}${pager(t, `#/teczka/${t.id}/r/${r.slug}`)}</div></section>`;
+}
+
+/* ---------- procesy ---------- */
+function procesy() {
+  const cats = [['Podstawa prawna', 'Przepis, na którym oparto pozew lub akt oskarżenia.'], ['Zarzut', 'Co strona przeciwna zarzuca autorowi.'], ['Stanowisko autora', 'Odpowiedź autora, oznaczona jako stanowisko strony.'], ['Ocena z zewnątrz', 'Ocena organizacji lub ekspertów spoza redakcji, ze źródłem. Brak oceny oznaczamy wprost.'], ['Stan postępowania', 'Etap, najbliższy termin, prawomocność.']];
+  const own = allT().filter(t => t.group === 'Moje sprawy sądowe');
+  return page('Moje sprawy sądowe', 'Moje sprawy sądowe', 'Bezpłatna rubryka o postępowaniach, w których autor jest stroną: dokumenty, terminy i stan spraw.', `
+    ${own.length ? `<h2>Sprawy</h2><div class="grid g4" style="margin-bottom:30px">${own.map(teczkaCard).join('')}</div>` : ''}
+    <div class="grid g3">
+      <div class="card"><p class="eyebrow">Dział</p><h3>DONIEŚLI NA MNIE</h3><p class="small muted">Zawiadomienia, pozwy i prywatne akty oskarżenia skierowane przeciwko autorowi.</p><span class="tag">W przygotowaniu</span></div>
+      <div class="card"><p class="eyebrow">Dział</p><h3>SLAPP i art. 212 k.k.</h3><p class="small muted">Czym jest SLAPP, czym jest zniesławienie i jak rozdzielamy jedno od drugiego.</p><span class="tag">W przygotowaniu</span></div>
+      <div class="card"><p class="eyebrow">Dział</p><h3>ODRÓBKI — prace społeczne</h3><p class="small muted">Relacja z wykonywania prac społecznych.</p><span class="tag">W przygotowaniu</span></div>
+    </div>
+    <h2 style="margin-top:34px">Jak opisujemy każdą sprawę</h2>
+    <p class="prose">Art. 212 k.k. dotyczy zniesławienia. SLAPP to określenie postępowania wytaczanego w celu zastraszenia lub uciszenia osoby zabierającej głos w sprawie publicznej. Nie każda sprawa z art. 212 k.k. jest SLAPP. W każdej karcie rozdzielamy:</p>
+    <div class="grid g3">${cats.map(([a, b]) => `<div class="card"><h3>${a}</h3><p class="small muted">${b}</p></div>`).join('')}</div>`);
+}
+
+/* ---------- Kim jest Piotr Krysiak? (na podstawie Wirtualnemedia.pl, 17.07.2023) ---------- */
+const WM_URL = 'https://www.wirtualnemedia.pl/piotr-krysiak-dziewczyny-z-dubaju-mial-policyjna-ochrone-spedzil-kiedys-noc-na-dolku-edyta-gorniak-omenaa-mensah-senator-pozew,7169503207396993a';
+const KIM = [
+  ['1998', 'Trybuna', 'Pierwsza praca w dziale stołecznym „Trybuny”. Trafił do redakcji kilka dni po zabójstwie gen. Marka Papały. Tam pierwszy raz zajął się Krzysztofem Rutkowskim.'],
+  ['2003', 'Fakt · Życie Warszawy', 'Przejście do tworzącego się „Faktu”, potem do „Życia Warszawy”. Noc w policyjnej izbie zatrzymań przez pomyłkę w numerze telefonu; komendant stołeczny policji przysłał do redakcji list z przeprosinami.'],
+  ['2004', 'Majdan', 'Współorganizacja koncertu polskich artystów na Majdanie w czasie Pomarańczowej rewolucji: Edyta Górniak, Paweł Kukiz, Grzegorz Markowski. Transmisja w TVP1.'],
+  ['2005', 'Super Express · Wprost', 'Powrót do pracy. W dziale krajowym „Wprost” tekst o świadku koronnym; w maju 2007 roku tygodnik napisał, że ABW przesłuchała Kubę Wojewódzkiego.'],
+  ['2010', 'TVP Info', 'Reportaże m.in. o zabójstwie Krzysztofa Olewnika i śmierci Andrzeja Leppera. Książka „Agent Tomek. Spowiedź”, potem pierwszy wywiad telewizyjny z odsłoniętą twarzą agenta Tomka.'],
+  ['2013', 'TAI · Dominikana', 'Szef publicystyki TAI („Kuchnia z Wiejskiej”, „Woronicza 17”, „Minęła 20”). Jedyny wywiad z ks. Wojciechem Gilem, skazanym w 2015 roku na 7 lat więzienia.'],
+  ['2016', 'Odejście z TVP', 'Zwolnienie z telewizji publicznej po zmianie kierownictwa. Decyzja o pisaniu książek.'],
+  ['2017', 'Wyspa ślepców', 'Książka o sprawie ks. Gila, oparta na aktach i rozmowach z pokrzywdzonymi na Dominikanie.'],
+  ['2018', 'Dziewczyny z Dubaju', 'Premiera w kwietniu; po trzech dniach potrzebny był dodruk. Umowa na ekranizację.'],
+  ['2023', 'Sąd', 'Pod koniec czerwca sąd drugiej instancji prawomocnie zakończył sprawę z prywatnego aktu oskarżenia Jarosława Jakimowicza na korzyść autora.']
+];
+const KIM_Q = [
+  ['Piotr jest jednym z ostatnich Mohikaninów w tym zawodzie.', 'Tomasz Sygut, szef TVP Info i TAI w latach 2013–2016'],
+  ['Zawsze był taki, że jak złapał trop, to już go nie puszczał.', 'Rafał Pasztelański, reporter kryminalny TVP Info'],
+  ['Zawsze zajmowałem się patologią i tak mi zostało do dzisiaj.', 'Piotr Krysiak']
+];
+function kim() {
+  return `<section class="page"><div class="wrap">
+    <nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / <a href="#/poznaj">Poznaj mnie</a> / Kim jest Piotr Krysiak?</nav>
+    <div class="kim-hero"><p class="eyebrow">Na podstawie artykułu Wirtualnemedia.pl</p><h1>Kim jest Piotr Krysiak?</h1>
+      <p class="lead">Od „Trybuny” w 1998 roku do „Dziewczyn z Dubaju”. 25 lat reportażu w dziesięciu przystankach.</p>
+      <p class="small muted">Oprac. Bez Maski na podstawie: Beata Czuma, „Zasłynął »Dziewczynami z Dubaju«, miał policyjną ochronę, spędził noc na dołku. Kim jest Piotr Krysiak?”, Wirtualnemedia.pl, 17 lipca 2023.</p>
+      <a class="btn primary" href="${WM_URL}" ${ext}>Przeczytaj cały artykuł na Wirtualnemedia.pl</a></div>
+    <ol class="tl">${KIM.map(([y, w, t], i) => `<li class="tl-i"><div class="tl-y">${y}</div><div class="tl-c"><p class="tl-w">${esc(w)}</p><p>${esc(t)}</p></div></li>${i === 3 || i === 7 ? `<li class="tl-q"><blockquote><p>„${esc(KIM_Q[i === 3 ? 0 : 1][0])}”</p><footer>${esc(KIM_Q[i === 3 ? 0 : 1][1])}</footer></blockquote></li>` : ''}`).join('')}</ol>
+    <blockquote class="kim-end"><p>„${esc(KIM_Q[2][0])}”</p><footer>${esc(KIM_Q[2][1])}, w rozmowie z Wirtualnemedia.pl</footer></blockquote>
+    <div class="row" style="margin-top:20px"><a class="btn primary" href="${WM_URL}" ${ext}>Cały artykuł</a><a class="btn ghost" href="#/poznaj">Wróć do Poznaj mnie</a><a class="btn ghost" href="#/ksiazki">Książki</a></div>
+  </div></section>`;
+}
+
+/* ---------- autor ---------- */
+function poznaj() {
+  return page('Poznaj mnie', 'Poznaj mnie', 'Piotr Krysiak — dziennikarz śledczy i pisarz, autor i prowadzący Bez Maski.', `
+    <div class="layout"><div class="prose">
+      ${C.bio.map(p => `<p>${esc(p)}</p>`).join('')}
+      <a class="card kim-teaser" href="#/kim"><p class="eyebrow">25 lat w reportażu</p><h3>Kim jest Piotr Krysiak? Oś czasu 1998–2023</h3><p class="small muted">Dziesięć przystanków na podstawie artykułu Wirtualnemedia.pl z 17 lipca 2023.</p></a>
+      <h2 style="margin-top:30px">W mediach</h2>
+      <ul class="srcs">${C.media.map(m => `<li><a class="link" href="${esc(m.url)}" ${ext}>${esc(m.title)}</a> <span class="xs faint">· ${esc(m.outlet)}, ${esc(m.date)}</span></li>`).join('')}</ul>
+    </div>
+    <aside class="aside">
+      <div class="card"><h3>Kanały</h3>${ytBtn()}${socialsHtml('socials-f')}</div>
+      <div class="card"><h3>Książki</h3><p class="small muted">Reportaże i śledztwa w formie książkowej.</p><a class="btn sm" href="#/ksiazki">Zobacz książki</a></div>
+    </aside></div>`);
+}
+/* ---------- książki: koszyk i zamówienie ---------- */
+const zl = n => n.toFixed(2).replace('.', ',') + ' zł';
+const cart = { get() { try { return JSON.parse(localStorage.getItem('bm-cart') || '{}'); } catch (e) { return {}; } }, set(c) { try { localStorage.setItem('bm-cart', JSON.stringify(c)); } catch (e) {} } };
+const priced = () => BOOKS.some(b => typeof b.price === 'number');
+function packTotal(n) {
+  const P = window.BOOK_PACKS || {}, sizes = Object.keys(P).map(Number), best = [0];
+  for (let i = 1; i <= n; i++) best[i] = Math.min(...sizes.filter(s => s <= i).map(s => best[i - s] + P[s]));
+  return best[n];
+}
+function packSplit(n) {
+  const P = window.BOOK_PACKS || {}, out = []; let i = n;
+  while (i > 0) { const s = Object.keys(P).map(Number).filter(s => s <= i).find(s => packTotal(i - s) + P[s] === packTotal(i)); out.push(s); i -= s; }
+  return out;
+}
+function cartSummary() {
+  const c = cart.get(), rows = BOOKS.filter(b => c[b.id] > 0);
+  if (!rows.length) return '<p class="small muted" style="margin:0">Koszyk jest pusty. Wybierz książki powyżej.</p>';
+  const n = rows.reduce((t, b) => t + c[b.id], 0), sum = packTotal(n), base = rows.reduce((t, b) => t + (b.price || 0) * c[b.id], 0);
+  return `<ul class="cart-list">${rows.map(b => `<li><span>${esc(b.title)} × ${c[b.id]}</span><span>${zl(b.price * c[b.id])}</span></li>`).join('')}</ul>
+    ${sum < base ? `<p class="cart-pack"><span>Pakiet: ${packSplit(n).map(x => x === 1 ? '1 książka' : x + ' książki').join(' + ')}</span><span>−${zl(base - sum)}</span></p>` : ''}
+    <p class="cart-sum"><span>Razem za książki</span><strong>${zl(sum)}</strong></p><p class="xs faint" style="margin:0">Koszt wysyłki podamy w potwierdzeniu zamówienia.</p>`;
+}
+const BOOK_TECZKA = { diler: 'diler-gwiazd', dzd: 'dziewczyny-z-dubaju', dzd2: 'dziewczyny-z-dubaju-2', chzd: 'chlopaki-z-dubaju', wyspa: 'wyspa-slepcow', tomek: 'agent-tomek-spowiedz', gorniak: 'edyta-gorniak-bez-cenzury' };
+function ksiazki() {
+  const c = cart.get(), live = priced();
+  return page('Książki', 'Książki Piotra Krysiaka', 'Kup bezpośrednio u autora. Na życzenie z dedykacją.', `
+    ${live ? '' : '<div class="notice"><strong>Sprzedaż rusza wkrótce.</strong> Już teraz możesz zarezerwować egzemplarz. Rezerwacja jest bezpłatna i do niczego nie zobowiązuje: gdy sprzedaż ruszy, wyślemy cenę i link do płatności.</div>'}
+    <div class="packs card"><h2 style="margin:0 0 6px">Ceny</h2><div class="packs-row"><div><b>${zl(BOOK_PACKS[1])}</b><span>1 książka</span></div><div><b>${zl(BOOK_PACKS[2])}</b><span>pakiet 2 książek</span></div><div><b>${zl(BOOK_PACKS[3])}</b><span>pakiet 3 książek</span></div><div><b>${zl(BOOK_PACKS[4])}</b><span>pakiet 4 książek</span></div></div><p class="xs faint" style="margin:8px 0 0">Dowolne tytuły. Pakiet nalicza się w koszyku sam. Koszt wysyłki podamy w potwierdzeniu.</p></div>
+    <div class="books">${BOOKS.map(b => `<div class="card book">
+      <div class="book-cover" aria-hidden="true"><span>${esc(b.title)}</span><small>PIOTR KRYSIAK</small></div>
+      <div class="book-body"><h3>${esc(b.title)}</h3><p class="small muted" style="margin:0 0 8px">${b.year} · ${esc(b.pub)}${BOOK_TECZKA[b.id] ? ` · <a class="link" href="#/teczka/${BOOK_TECZKA[b.id]}">teczka</a>` : ''}</p>
+      ${b.desc ? `<p class="book-desc">${esc(b.desc)}</p>` : ''}
+      ${b.unavailable ? `<p class="small muted" style="margin:4px 0 0">${esc(b.unavailable)}</p>` : `<div class="book-buy"><p class="price" style="margin:0">${typeof b.price === 'number' ? zl(b.price) : '<span class="small muted">Cena wkrótce</span>'}</p>
+      <div class="qty" data-id="${b.id}"><button class="btn sm ghost" type="button" data-q="-1" aria-label="Mniej: ${esc(b.title)}">−</button><output aria-live="polite">${c[b.id] || 0}</output><button class="btn sm primary" type="button" data-q="1" aria-label="Dodaj: ${esc(b.title)}">${c[b.id] ? '+' : (typeof b.price === 'number' ? 'Do koszyka' : 'Zarezerwuj')}</button></div></div>`}</div>
+    </div>`).join('')}</div>
+    <div class="layout" style="margin-top:30px"><div>
+      <h2 id="zamowienie">${live ? 'Zamówienie' : 'Rezerwacja'}</h2>
+      <form class="order" novalidate>
+        <div class="fgrid">
+          <label>Imię i nazwisko<input name="imie" autocomplete="name" required></label>
+          <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+          <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+          <label>Dostawa<select name="dostawa"><option>Paczkomat InPost</option><option>Kurier</option><option>Odbiór osobisty w Warszawie</option></select></label>
+          <label class="full">Adres dostawy lub kod paczkomatu<input name="adres" autocomplete="street-address" required></label>
+          <label class="full">Dedykacja (opcjonalnie)<input name="dedykacja" placeholder="Dla kogo ma być dedykacja"></label>
+        </div>
+        <label class="check"><input type="checkbox" name="zgoda" required> <span>Akceptuję <a class="link" href="#/regulamin">regulamin sklepu</a> i <a class="link" href="#/informacje">zasady prywatności</a>.</span></label>
+        <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="err" hidden></p><p class="okmsg" hidden></p>
+        <button class="btn red" type="submit">${live ? 'Zamawiam i płacę' : 'Zarezerwuj egzemplarze'}</button>
+        <p class="xs faint">${PAYMENT.operator ? 'Płatność: ' + esc(PAYMENT.operator) + ' (BLIK, karta, szybki przelew).' : 'Płatność: link do bezpiecznej płatności (BLIK, karta, szybki przelew) wyślemy e-mailem razem z potwierdzeniem zamówienia.'}</p>
+      </form>
+    </div>
+    <aside class="aside"><div class="card"><h3>Twój koszyk</h3><div id="cart-sum">${cartSummary()}</div></div>
+      <div class="card"><h3>Jak to działa</h3><ol class="small" style="padding-left:18px;margin:0"><li>Wybierasz książki i wypełniasz formularz.</li><li>Dostajesz e-mail z potwierdzeniem, kosztem wysyłki i linkiem do płatności.</li><li>Po zaksięgowaniu płatności wysyłamy książki.</li></ol></div>
+    </aside></div>`);
+}
+function bumpQty(btn) {
+  const box = btn.closest('.qty'), id = box.dataset.id, c = cart.get();
+  c[id] = Math.max(0, Math.min(20, (c[id] || 0) + Number(btn.dataset.q))); if (!c[id]) delete c[id];
+  cart.set(c); $('output', box).textContent = c[id] || 0;
+  const b = BOOKS.find(x => x.id === id); $('[data-q="1"]', box).textContent = c[id] ? '+' : (typeof b.price === 'number' ? 'Do koszyka' : 'Zarezerwuj');
+  $('#cart-sum').innerHTML = cartSummary();
+}
+async function submitOrder(f) {
+  const err = $('.err', f), ok = $('.okmsg', f), c = cart.get(), rows = BOOKS.filter(b => c[b.id] > 0);
+  err.hidden = ok.hidden = true;
+  const fail = m => { err.textContent = m; err.hidden = false; };
+  if (!rows.length) return fail('Dodaj co najmniej jedną książkę.');
+  for (const n of ['imie', 'telefon', 'adres']) if (!f[n].value.trim()) return fail('Uzupełnij wszystkie wymagane pola.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) return fail('Wpisz poprawny adres e-mail.');
+  if (!f.zgoda.checked) return fail('Zaakceptuj regulamin sklepu.');
+  if (f._honey.value) return;
+  const live = priced(), n = rows.reduce((t, b) => t + c[b.id], 0), lista = rows.map(b => `${b.title} × ${c[b.id]}`).join('; ') + ` | razem ${n} szt., cena z pakietem: ${zl(packTotal(n))} (bez wysyłki)`;
+  if (!FORM_ENDPOINT) return fail('Formularz uruchomimy za chwilę. Spróbuj ponownie wkrótce.');
+  const btn = $('button[type=submit]', f), label = btn.textContent; btn.disabled = true; btn.textContent = 'Wysyłam…';
+  try {
+    const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ rodzaj: live ? 'ZAMÓWIENIE' : 'REZERWACJA', ksiazki: lista, imie: f.imie.value.trim(), email: f.email.value.trim(), telefon: f.telefon.value.trim(), dostawa: f.dostawa.value, adres: f.adres.value.trim(), dedykacja: f.dedykacja.value.trim() || '-', _replyto: f.email.value.trim(), _subject: (live ? 'Bez Maski: zamówienie książek — ' : 'Bez Maski: rezerwacja książek — ') + f.imie.value.trim(), _template: 'table', _captcha: 'false' }) });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok || j.success === 'false' || j.success === false) throw new Error();
+    cart.set({}); f.reset(); $('#cart-sum').innerHTML = cartSummary(); $$('.qty output').forEach(o => o.textContent = 0);
+    ok.textContent = live ? 'Dziękujemy. Zamówienie zostało przyjęte. Potwierdzenie i link do płatności wyślemy e-mailem.' : 'Dziękujemy. Rezerwacja została przyjęta. Gdy ruszy sprzedaż, wyślemy cenę i link do płatności.'; ok.hidden = false;
+  } catch (e) { fail('Nie udało się wysłać. Spróbuj ponownie za chwilę albo napisz na ' + C.contactEmail + '.'); }
+  btn.disabled = false; btn.textContent = label;
+}
+function regulamin() {
+  return page('Regulamin sklepu', 'Regulamin sklepu', 'Obowiązuje od 6 grudnia 2026 r.', `<div class="legal prose">
+    <h2>1. Sprzedawca</h2><p>Sprzedawcą jest Piotr Krysiak, prowadzący sprzedaż w ramach działalności nierejestrowanej (art. 5 ustawy Prawo przedsiębiorców). Adres do korespondencji sprzedawca podaje w e-mailu potwierdzającym zamówienie oraz na każde żądanie przesłane e-mailem. Kontakt: ${mail('link')}.</p>
+    <h2>2. Przedmiot sprzedaży</h2><p>Sklep sprzedaje książki papierowe autorstwa Piotra Krysiaka, wymienione w zakładce <a class="link" href="#/ksiazki">Książki</a>, wraz z opisem, rokiem wydania i wydawcą. Cena jednej książki wynosi 25 zł. Przy zakupie kilku książek obowiązują ceny pakietowe podane w zakładce Książki.</p>
+    <h2>3. Zamówienia</h2><p>Zamówienie składa się przez formularz w zakładce Książki, po zaakceptowaniu niniejszego regulaminu. Umowa zostaje zawarta z chwilą wysłania przez sprzedawcę e-maila z potwierdzeniem zamówienia, ceną łączną z kosztem dostawy i linkiem do płatności. Rezerwacja złożona przed uruchomieniem sprzedaży nie jest zamówieniem i nie rodzi obowiązku zapłaty.</p>
+    <h2>4. Ceny i płatności</h2><p>Ceny podane są w złotych polskich (PLN) i są cenami końcowymi. Całkowity koszt zamówienia, z kosztem dostawy, podawany jest w potwierdzeniu zamówienia przed zapłatą. Płatności przyjmowane są online (szybki przelew, BLIK). Rozliczenia transakcji e-przelewem przeprowadzane są za pośrednictwem HotPay, operatora płatności ePłatności sp. z o.o. sp. k., ul. 27 Stycznia 9, 34-120 Andrychów.</p>
+    <h2>5. Dostawa</h2><p>Wysyłka wyłącznie na terenie Polski: paczkomatem InPost lub kurierem, w ciągu maksymalnie 2 dni roboczych od zaksięgowania płatności, zwykle tego samego dnia. Możliwy bezpłatny odbiór osobisty w Warszawie po uzgodnieniu terminu. Koszt dostawy podawany jest w potwierdzeniu zamówienia, przed zapłatą.</p>
+    <h2>6. Odstąpienie od umowy i zwroty</h2><p>Konsument może odstąpić od umowy w terminie 14 dni od otrzymania książki, bez podania przyczyny, wysyłając oświadczenie na adres e-mail sprzedawcy. Zwrot płatności, z kosztem najtańszej oferowanej dostawy, następuje w ciągu 14 dni od otrzymania oświadczenia, tą samą metodą płatności, nie wcześniej niż po otrzymaniu zwróconej książki lub dowodu jej odesłania. Koszt odesłania książki ponosi konsument. Prawo odstąpienia nie przysługuje dla egzemplarza z dedykacją wykonaną na indywidualne zamówienie (art. 38 ust. 1 pkt 3 ustawy o prawach konsumenta).</p>
+    <h2>7. Reklamacje, rękojmia i gwarancja</h2><p>Sprzedawca odpowiada wobec konsumenta za zgodność książki z umową na zasadach ustawy o prawach konsumenta (dawna rękojmia). Reklamację można złożyć e-mailem, opisując wadę i żądanie (naprawa niemożliwa: wymiana, obniżenie ceny lub odstąpienie od umowy). Sprzedawca odpowiada na reklamację w ciągu 14 dni. Sprzedawca nie udziela odrębnej gwarancji.</p>
+    <h2>8. Usługi elektroniczne</h2><p>Na stronie bezmaski.me sprzedawca świadczy nieodpłatnie usługi: formularz zamówienia, formularze kontaktowe i newsletter. Do korzystania z nich wystarczy przeglądarka internetowa z włączonym JavaScript i adres e-mail. Zakazane jest przesyłanie treści bezprawnych. Umowa o usługę formularza zostaje zawarta z chwilą rozpoczęcia jego wypełniania i rozwiązuje się z chwilą wysłania lub porzucenia formularza; umowa o newsletter zostaje zawarta z chwilą zapisu i można ją rozwiązać w każdej chwili, wypisując się. Reklamacje dotyczące usług elektronicznych składa się e-mailem.</p>
+    <h2>9. Dane osobowe</h2><p>Dane z formularza zamówienia przetwarzamy w celu realizacji umowy (art. 6 ust. 1 lit. b RODO) oraz rozliczeń wymaganych prawem. Szczegóły w <a class="link" href="#/informacje">polityce prywatności</a>.</p>
+    <h2>10. Postanowienia końcowe</h2><p>W sprawach nieuregulowanych stosuje się przepisy prawa polskiego, w szczególności Kodeksu cywilnego i ustawy o prawach konsumenta. Konsument może skorzystać z pozasądowych sposobów rozpatrywania sporów, np. pomocy miejskiego rzecznika konsumentów.</p>
+  </div>`);
+}
+function warsztat() {
+  return page('Warsztat Bez Maski', 'Warsztat Bez Maski', 'Bezpłatny program dla studentów i pasjonatów dziennikarstwa śledczego, ze spotkaniami „Klinika reportażu”.', `
+    <div class="notice red"><strong>Nabór jeszcze się nie rozpoczął.</strong> Zapisz się na newsletter, żeby dostać informację o pierwszej edycji.</div>
+    <div class="grid g3"><div class="card"><h3>Klinika reportażu</h3><p class="small muted">Spotkania, na których rozbieramy na części konkretny materiał: źródła, dokumenty, konstrukcję.</p></div><div class="card"><h3>Praca na dokumentach</h3><p class="small muted">Rejestry, akta, archiwa i weryfikacja informacji.</p></div><div class="card"><h3>Bezpłatnie</h3><p class="small muted">Program edukacyjny, oddzielony od płatnego wsparcia.</p></div></div>
+    <div style="margin-top:24px;max-width:620px" class="nl-box"><h3>Daj znać o naborze</h3>${newsletterForm('warsztat')}</div>`);
+}
+
+/* ---------- wsparcie ---------- */
+function tierCards() {
+  return `<div class="grid g2">${TIERS.map(t => `<div class="card ${t.top ? 'vip-card' : ''}">
+    <p class="eyebrow" ${t.top ? 'style="color:var(--gold)"' : ''}>${esc(t.name)}</p>
+    <p class="price">${esc(t.price)} <span class="small muted">/ miesiąc</span></p>
+    <ul class="small" style="padding-left:18px;margin:0">${t.perks.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    ${PAY_ON ? `<div class="row" style="margin-top:14px"><a class="btn ${t.top ? 'gold' : 'primary'}" href="${YT_JOIN}" ${ext}>Dołącz na YouTube</a><a class="btn ghost" href="${PATRONITE}" ${ext}>Patronite</a></div>` : ''}
+  </div>`).join('')}</div>`;
+}
+function wesprzyj() {
+  return page('Wesprzyj', 'Wesprzyj', 'Większość treści Bez Maski jest i pozostanie bezpłatna. Wspierający dostają wybrane materiały wcześniej oraz dodatki, których nie ma na kanale.', `
+    <h2>Dwa progi wsparcia</h2>
+    ${tierCards()}
+    ${PAY_ON ? '<p class="small muted" style="margin-top:12px">Wsparcie obsługuje YouTube (członkostwo kanału) lub Patronite. Tam wybierasz próg, płacisz i w każdej chwili możesz zrezygnować. Bez Maski nie przetwarza Twoich danych płatniczych.</p>' : PAY_SOON}
+    <h2 style="margin-top:34px">Zasady</h2>
+    <ul class="prose"><li>Nie ma płatnych „wersji VIP” odcinków: odcinki trafiają do wszystkich, wspierający oglądają je wcześniej.</li><li>Komentarz autorski po odcinku jest oznaczony jako opinia autora.</li><li>Żaden próg nie obejmuje książek. Książki kupisz w zakładce <a class="link" href="#/ksiazki">Książki</a>.</li></ul>
+    <div class="row" style="margin-top:18px">${PAY_ON ? `<a class="btn gold" href="${YT_JOIN}" ${ext}>Dołącz na YouTube</a>` : ''}<a class="btn ghost" href="#/klubowicze">KLUBOWICZE</a><a class="btn ghost" href="#/vip">Co jest w Strefie VIP</a></div>`);
+}
+function klubowicze() {
+  const k = C.klubowicze || [];
+  return page('Klubowicze', 'KLUBOWICZE', 'Osoby, które wspierają Bez Maski. Dzięki nim powstają teczki, Radar i kolejne śledztwa.', `
+    ${k.length ? `<div class="grid g4">${k.map(x => `<div class="card"><h3 style="margin:0">${esc(x.name)}</h3><p class="xs faint" style="margin:4px 0 0">${esc(x.tier || '')}${x.since ? ' · od ' + esc(x.since) : ''}</p></div>`).join('')}</div>`
+      : '<div class="empty">Lista KLUBOWICZÓW powstaje. Pojawią się tu imiona lub nicki wspierających, którzy zgodzą się na ich publikację.</div>'}
+    <div class="grid g2" style="margin-top:26px">
+      <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Dołącz</p><h3>Zostań KLUBOWICZEM</h3><p class="small muted">Wybierz jeden z dwóch progów. Po dołączeniu napisz, jakim imieniem lub nickiem chcesz być podpisany na liście.</p><div class="row"><a class="btn gold" href="#/wesprzyj">Zobacz progi</a>${PAY_ON ? `<a class="btn ghost" href="${YT_JOIN}" ${ext}>Dołącz na YouTube</a>` : ''}</div></div>
+      <div class="card"><p class="eyebrow">Zasady listy</p><ul class="small" style="padding-left:18px;margin:0"><li>Na liście są tylko osoby, które wyraziły zgodę.</li><li>Możesz podpisać się nickiem zamiast nazwiska.</li><li>Usunięcie z listy: wystarczy e-mail na ${mail('link')}.</li></ul></div>
+    </div>`);
+}
+function vip() {
+  return `<section class="vip-hero"><div class="wrap"><nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / Strefa VIP</nav><h1>STREFA VIP</h1><p class="lead">Materiały dla wspierających. Tytuły i opisy widzi każdy, a pełny dostęp będą mieli Klubowicze.</p></div></section>
+    <section class="page"><div class="wrap">
+      <div class="grid g3">${C.vip.map(x => `<a class="card vip-card locked" href="#/wesprzyj"><div class="thumb-wrap"><div class="thumb">${esc(x.kind)}</div>${lockBadge()}</div><p class="eyebrow" style="color:var(--gold)">${esc(x.tier)}</p><h3>${esc(x.title)}</h3><p class="small muted">${esc(x.text)}</p></a>`).join('')}</div>
+      <div class="row" style="margin-top:22px">${PAY_ON ? `<a class="btn gold" href="${YT_JOIN}" ${ext}>Dołącz na YouTube</a>` : ''}<a class="btn ghost" href="#/wesprzyj">Porównaj progi</a></div>${PAY_ON ? '' : PAY_SOON}
+    </div></section>`;
+}
+
+/* ---------- newsletter (formularz wysyłany do skrzynki autora) ---------- */
+function newsletterForm(where, topic) {
+  return `<form class="nlf" data-where="${esc(where)}" data-topic="${esc(topic || '')}" novalidate>
+    <div class="row"><label class="sr" for="nl-${esc(where)}">E-mail</label><input id="nl-${esc(where)}" type="email" name="email" placeholder="Twój e-mail" autocomplete="email" required><button class="btn primary" type="submit">Zapisz się</button></div>
+    <label class="check"><input type="checkbox" name="zgoda" required> <span>Chcę dostawać newsletter Bez Maski. Mogę wypisać się w każdej chwili. <a class="link" href="#/informacje">Prywatność</a></span></label>
+    <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err" hidden></p><p class="okmsg" hidden></p>
+  </form>`;
+}
+function newsletter() {
+  return page('Newsletter', 'Newsletter Bez Maski', 'Bezpłatny. Nowe odcinki, aktualizacje teczek i wydania Radaru.', `
+    <div class="nl-box" style="max-width:620px">${newsletterForm('newsletter')}</div>
+    <ul class="prose" style="margin-top:22px"><li>Zapis nie wymaga konta.</li><li>Adres służy wyłącznie do wysyłki newslettera.</li><li>Każda wiadomość zawiera informację, jak się wypisać.</li></ul>`);
+}
+async function submitNl(f) {
+  const email = f.email.value.trim(), err = $('.err', f), ok = $('.okmsg', f);
+  err.hidden = ok.hidden = true;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Wpisz poprawny adres e-mail.'; err.hidden = false; return; }
+  if (!f.zgoda.checked) { err.textContent = 'Zaznacz zgodę na otrzymywanie newslettera.'; err.hidden = false; return; }
+  if (f._honey.value) return;
+  if (!FORM_ENDPOINT) { err.textContent = 'Zapisy uruchomimy za chwilę. Spróbuj ponownie wkrótce.'; err.hidden = false; return; }
+  const btn = $('button', f); btn.disabled = true; btn.textContent = 'Wysyłam…';
+  try {
+    const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, miejsce: f.dataset.where, teczka: f.dataset.topic || '-', _subject: 'Bez Maski: nowy zapis na newsletter', _template: 'table', _captcha: 'false' }) });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok || j.success === 'false' || j.success === false) throw new Error(j.message || 'Błąd');
+    ok.textContent = 'Dziękujemy. Adres został zapisany.'; ok.hidden = false; f.email.value = ''; f.zgoda.checked = false;
+  } catch (e) { err.textContent = 'Nie udało się zapisać. Spróbuj ponownie za chwilę.'; err.hidden = false; }
+  btn.disabled = false; btn.textContent = 'Zapisz się';
+}
+
+/* ---------- informator, kontakt, prawo ---------- */
+function informator() {
+  return page('Informator', 'INFORMATOR', 'Masz informację lub dokumenty w sprawie ważnej publicznie? Skontaktuj się bezpośrednio z autorem.', `
+    <div class="grid g2" style="align-items:start">
+      <div class="card"><p class="eyebrow">Kontakt</p><h2 style="margin:0 0 .4em">Napisz do autora</h2>
+        <p>${mail('btn red', 'INFORMATOR')}</p>
+        <p class="small muted">Wiadomości czyta wyłącznie Piotr Krysiak. Zgłoszenia nie trafiają do newslettera, statystyk ani Radaru.</p></div>
+      <div class="card"><p class="eyebrow">Zanim napiszesz</p><ul class="small" style="padding-left:18px;margin:0">
+        <li>Nie pisz ze służbowego komputera, telefonu ani skrzynki.</li>
+        <li>Jeśli zależy Ci na anonimowości, załóż nowy adres w szyfrowanej poczcie (np. Proton Mail) i nie podawaj w nim nazwiska.</li>
+        <li>Na początek opisz sprawę w kilku zdaniach. O przekazaniu dokumentów porozmawiamy w kolejnym kroku.</li>
+        <li>Ta strona nie zbiera żadnych danych i nie ma formularza zgłoszeń.</li></ul></div>
+    </div>`);
+}
+function kontakt() {
+  return page('Kontakt', 'Kontakt', null, `<div class="card" style="max-width:620px"><p>Sprawy redakcyjne, współpraca, media: ${mail('link')}</p><p class="small muted">Informacje w sprawach śledczych: dział <a class="link" href="#/informator">INFORMATOR</a>.</p></div>`);
+}
+function informacje() {
+  return page('Informacje prawne', 'Informacje prawne i prywatność', null, `<div class="legal prose">
+    <h2>Kto prowadzi serwis</h2><p>Serwis bezmaski.me prowadzi Piotr Krysiak. Kontakt: ${mail('link')}.</p>
+    <h2>Treści</h2><p>Treści serwisu są bezpłatne i nie wymagają konta. Ustalenia redakcji są oddzielone od stanowisk stron i od komentarza autora, który jest zawsze oznaczony jako komentarz.</p>
+    <h2>Wsparcie</h2><p>Płatne wsparcie odbywa się w serwisie Patronite, na zasadach jego regulaminu.</p><h2>Sklep z książkami</h2><p>Sprzedaż książek odbywa się na zasadach <a class="link" href="#/regulamin">regulaminu sklepu</a>. Dane z formularza zamówienia (imię i nazwisko, e-mail, telefon, adres dostawy) przetwarzamy w celu realizacji zamówienia i rozliczeń wymaganych prawem. Dane płatnicze obsługuje operator płatności; serwis ich nie przetwarza.</p>
+    <h2>Newsletter</h2><p>Jeśli zapiszesz się na newsletter, przetwarzamy Twój adres e-mail wyłącznie w celu wysyłki newslettera, na podstawie Twojej zgody, do czasu jej wycofania. Zgodę wycofasz, pisząc na adres kontaktowy albo korzystając z informacji w każdej wiadomości. Formularz przekazuje adres do skrzynki autora za pośrednictwem usługi FormSubmit. Masz prawo dostępu do danych, ich sprostowania, usunięcia i skargi do Prezesa UODO.</p>
+    <h2>Pliki cookie i filmy</h2><p>Serwis nie używa własnych plików cookie ani narzędzi analitycznych. Filmy są osadzane z YouTube w trybie ograniczonej prywatności (youtube-nocookie.com); po uruchomieniu filmu obowiązują zasady Google.</p>
+    <h2>INFORMATOR</h2><p>Strona INFORMATOR nie zbiera danych. Kontakt odbywa się bezpośrednio przez pocztę e-mail.</p>
+  </div>`);
+}
+function notFound() { return page('Nie znaleziono', 'Nie ma takiej strony', null, '<a class="btn" href="#/">Strona główna</a>'); }
+
+/* ---------- aplikacja na telefon ---------- */
+let INSTALL = null;
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); INSTALL = e; });
+window.addEventListener('appinstalled', () => { INSTALL = null; document.querySelectorAll('.app-btn').forEach(b => b.remove()); const m = document.querySelector('.app-msg'); if (m) m.textContent = 'Aplikacja jest zainstalowana. Ikona Bez Maski jest na ekranie telefonu.'; });
+const PHONE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v7m-3-3 3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function appBtn(cls) { return isStandalone() ? '' : `<a class="btn app-btn ${cls || ''}" href="#/aplikacja" data-install>${PHONE}<span><b>APLIKACJA NA TELEFON</b><small>Ściągnij</small></span></a>`; }
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-install]'); if (!b || !INSTALL) return;
+  e.preventDefault(); INSTALL.prompt(); const r = await INSTALL.userChoice.catch(() => null); if (r && r.outcome === 'accepted') INSTALL = null;
+});
+function aplikacja() {
+  const ios = isIOS();
+  const steps = (h, li) => `<div class="card app-step"><h3>${h}</h3><ol>${li.map(x => `<li>${x}</li>`).join('')}</ol></div>`;
+  const iphone = steps('iPhone i iPad (Safari)', ['Otwórz <b>bezmaski.me</b> w przeglądarce Safari.', 'Naciśnij przycisk <b>Udostępnij</b> (kwadrat ze strzałką w górę, na dole ekranu).', 'Przewiń listę i wybierz <b>Do ekranu początkowego</b>.', 'Naciśnij <b>Dodaj</b> w prawym górnym rogu.']);
+  const android = steps('Android (Chrome)', ['Otwórz <b>bezmaski.me</b> w przeglądarce Chrome.', 'Naciśnij przycisk <b>Zainstaluj</b> poniżej albo menu (trzy kropki w prawym górnym rogu).', 'Wybierz <b>Zainstaluj aplikację</b> lub <b>Dodaj do ekranu głównego</b>.', 'Potwierdź <b>Zainstaluj</b>.']);
+  const pc = steps('Komputer (Chrome lub Edge)', ['Otwórz <b>bezmaski.me</b>.', 'Naciśnij przycisk <b>Zainstaluj</b> poniżej albo ikonę instalacji na końcu paska adresu.', 'Potwierdź <b>Zainstaluj</b>. Ikona pojawi się na pulpicie.']);
+  const body = isStandalone() ? `<p class="app-msg card">Korzystasz już z aplikacji Bez Maski.</p>` : `
+    <div class="app-hero card"><div class="app-ico"><img src="icons/icon-192.png" width="96" height="96" alt=""></div>
+      <div><h2 style="margin:0 0 6px">Bez Maski na telefonie</h2><p class="muted small" style="margin:0 0 14px">Bezpłatna. Bez sklepu z aplikacjami. Ikona na ekranie, pełny ekran, treści aktualizują się same. Ostatnio otwarte strony działają też bez internetu.</p>
+      <button class="btn red" type="button" data-install-now>${PHONE} Zainstaluj</button><p class="app-msg small muted" aria-live="polite"></p></div></div>
+    <div class="app-steps">${ios ? iphone + android : android + iphone}${pc}</div>
+    <p class="small muted">Aplikacja nie prosi o dostęp do kontaktów, zdjęć ani lokalizacji. Usuwa się ją jak każdą inną: przytrzymaj ikonę i wybierz Usuń.</p>`;
+  return page('Aplikacja', 'Aplikacja na telefon', '', body);
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-install-now]'); if (!b) return;
+  const m = document.querySelector('.app-msg');
+  if (INSTALL) { INSTALL.prompt(); const r = await INSTALL.userChoice.catch(() => null); if (r && r.outcome === 'accepted') INSTALL = null; return; }
+  if (m) m.textContent = isIOS() ? 'Na iPhonie instalacja odbywa się przez przycisk Udostępnij w Safari. Kroki są poniżej.' : 'Przeglądarka nie pokazała okna instalacji. Użyj menu przeglądarki według kroków poniżej.';
+});
+/* ---------- BREAKING NEWS, TYLKO U NAS, NA ŻYWO (dane: data/news.json) ---------- */
+const NW = () => window.NEWS || { breaking: [], tylko: [], live: { on: false }, liveArchiwum: [] };
+const fmtT = s => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? esc(s) : d.toLocaleString('pl-PL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); };
+const NKIND = { breaking: ['breaking', 'BREAKING NEWS', 'Pilne informacje opublikowane między wydaniami Radaru. Krótko, z podanym źródłem. Rozwinięcie w teczce lub w kolejnym wydaniu.'], tylko: ['tylko-u-nas', 'TYLKO U NAS', 'Materiały i dokumenty, które Bez Maski publikuje jako pierwsze. Każdy wpis wskazuje, co jest ustaleniem redakcji, a co komentarzem.'] };
+function newsItem(kind, x, full) {
+  const tz = x.teczka && allT().find(t => t.id === x.teczka);
+  const href = `#/${NKIND[kind][0]}/${x.id}`;
+  return `<article class="card news-it ${kind}"><p class="eyebrow"><span class="tag red">${NKIND[kind][1]}</span> ${fmtT(x.at)}</p>
+    <h${full ? 2 : 3} class="news-h">${full ? esc(x.title) : `<a href="${href}">${esc(x.title)}</a>`}</h${full ? 2 : 3}>
+    ${x.film && full ? player(x.film) : ''}
+    <p class="${full ? '' : 'small'}" style="margin:0 0 8px">${esc(x.lead)}</p>
+    ${full && x.body ? x.body.split(/\n{2,}/).map(p => `<p>${esc(p)}</p>`).join('') : ''}
+    ${x.change ? `<p class="small" style="margin:0 0 8px"><strong>Co to zmienia?</strong> ${esc(x.change)}</p>` : ''}
+    ${x.comment && full ? `<p class="small temat-kom"><strong>Komentarz autora.</strong> ${esc(x.comment)}</p>` : ''}
+    ${(x.sources || []).length ? `<p class="xs faint" style="margin:8px 0 0">Źródła: ${x.sources.map(z => `<a class="link" href="${esc(z.url)}" ${ext}>${esc(z.title)}</a>${z.outlet ? ' · ' + esc(z.outlet) : ''}`).join('; ')}</p>` : ''}
+    <div class="row-btns" style="margin-top:12px">${full ? '' : `<a class="btn sm" href="${href}">Czytaj</a>`}${tz ? `<a class="btn sm" href="#/teczka/${tz.id}">Teczka: ${esc(tz.title)}</a>` : ''}${full ? `<button class="btn sm ghost" type="button" data-share="${esc('https://bezmaski.me/' + href)}" data-title="${esc(x.title)}">Udostępnij</button>` : ''}</div></article>`;
+}
+function newsPage(kind, id) {
+  const [slug, title, lead] = NKIND[kind], list = NW()[kind] || [];
+  if (id) { const x = list.find(n => n.id === id); return `<section class="page"><div class="wrap"><nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / <a href="#/${slug}">${title}</a></nav><div class="layout"><div>${x ? newsItem(kind, x, true) : '<div class="empty">Nie znaleziono wpisu. Mógł zostać przeniesiony.</div>'}</div><aside class="aside">${pushCard()}</aside></div></div></section>`; }
+  return page(title, title, lead, `<div class="layout"><div class="news-list">${list.length ? list.map(x => newsItem(kind, x)).join('') : `<div class="empty">Pierwsze wpisy pojawią się tutaj. Włącz powiadomienia, żeby dostać je od razu.</div>`}</div><aside class="aside">${pushCard()}</aside></div>`, kind === 'breaking' ? '<span class="live-dot" aria-hidden="true"></span>Pilne' : '');
+}
+const breaking = id => newsPage('breaking', id);
+const tylko = id => newsPage('tylko', id);
+function naZywo() {
+  const L = NW().live || {}, arch = NW().liveArchiwum || [];
+  const ytId = L.url && (L.url.match(/(?:v=|youtu\.be\/|live\/)([\w-]{11})/) || [])[1];
+  const src = ytId ? `https://www.youtube.com/embed/${ytId}?autoplay=1` : `https://www.youtube.com/embed/live_stream?channel=${YOUTUBE.channelId}`;
+  return page('NA ŻYWO', 'NA ŻYWO', 'Transmisje i relacje na żywo: RENTGEN LIVE, konferencje, rozprawy, studio. Komentarz w trakcie relacji jest komentarzem autora.', `
+    <div class="layout"><div>
+      ${L.on ? `<div class="live-now"><span class="live-dot" aria-hidden="true"></span><b>Teraz na żywo</b>${L.since ? ` · od ${fmtT(L.since)}` : ''}</div><h2 style="margin:10px 0 6px">${esc(L.title || 'Transmisja Bez Maski')}</h2>${L.lead ? `<p>${esc(L.lead)}</p>` : ''}`
+        : `<p class="eyebrow">Teraz</p><p class="small muted" style="margin-top:0">W tej chwili nie nadajemy. Poniżej zapowiedź lub ostatnia transmisja z kanału. Włącz powiadomienia, a dostaniesz sygnał w chwili startu.</p>`}
+      <div class="yt"><iframe src="${src}" title="Bez Maski — na żywo" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <h2 style="margin-top:30px">Poprzednie relacje</h2>
+      ${arch.length ? `<ul class="srcs">${arch.slice(0, 40).map(a => `<li><span class="xs faint">${fmtT(a.at)}</span> · ${a.url ? `<a class="link" href="${esc(a.url)}" ${ext}>${esc(a.title)}</a>` : esc(a.title)}</li>`).join('')}</ul>` : '<div class="empty">Archiwum relacji pojawi się tutaj. Wydania programu są w zakładce <a class="link" href="#/rentgen">RENTGEN LIVE</a>.</div>'}
+    </div><aside class="aside">${pushCard()}<div class="card"><h3>RENTGEN LIVE</h3><p class="small muted">Niedzielny program na żywo z gośćmi.</p><a class="btn red sm" href="#/rentgen">Przejdź do programu</a></div></aside></div>`, '<span class="live-dot" aria-hidden="true"></span>Na żywo');
+}
+function newsBar() {
+  const L = NW().live || {}, b = (NW().breaking || [])[0];
+  if (L.on) return `<a class="news-bar live" href="#/na-zywo"><span class="nb-tag"><span class="live-dot" aria-hidden="true"></span>NA ŻYWO</span><span class="nb-t">${esc(L.title || 'Transmisja Bez Maski')}</span></a>`;
+  if (b && Date.now() - new Date(b.at) < 24 * 3600e3) return `<a class="news-bar" href="#/breaking/${b.id}"><span class="nb-tag">BREAKING NEWS</span><span class="nb-t">${esc(b.title)}</span><span class="nb-d xs">${fmtT(b.at)}</span></a>`;
+  return '';
+}
+function newsTrio() {
+  const b = (NW().breaking || [])[0], t = (NW().tylko || [])[0], L = NW().live || {};
+  const cell = (href, tag, h, p) => `<a class="card news-cell" href="${href}"><p class="eyebrow"><span class="tag red">${tag}</span></p><h3>${h}</h3><p class="small muted">${p}</p></a>`;
+  return `<div class="grid g3 news-trio">
+    ${cell(b ? `#/breaking/${b.id}` : '#/breaking', 'BREAKING NEWS', b ? esc(b.title) : 'Pilne informacje', b ? fmtT(b.at) : 'Krótkie noty między wydaniami Radaru, ze źródłem.')}
+    ${cell(t ? `#/tylko-u-nas/${t.id}` : '#/tylko-u-nas', 'TYLKO U NAS', t ? esc(t.title) : 'Materiały Bez Maski', t ? fmtT(t.at) : 'Dokumenty i ustalenia publikowane najpierw tutaj.')}
+    ${cell('#/na-zywo', L.on ? '<span class="live-dot" aria-hidden="true"></span>NA ŻYWO TERAZ' : 'NA ŻYWO', L.on ? esc(L.title || 'Transmisja') : 'Transmisje i relacje', L.on ? 'Oglądaj teraz' : 'RENTGEN LIVE, konferencje, rozprawy.')}
+  </div>`;
+}
+
+/* ---------- powiadomienia push (OneSignal) ---------- */
+let OS_READY = null;
+const pushOn = () => !!(window.PUSH && PUSH.appId);
+function osLoad() {
+  if (OS_READY) return OS_READY;
+  OS_READY = new Promise((res, rej) => {
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async OS => { try { await OS.init({ appId: PUSH.appId, serviceWorkerPath: 'sw.js', serviceWorkerParam: { scope: '/' }, notifyButton: { enable: false }, allowLocalhostAsSecureOrigin: true }); res(OS); } catch (e) { rej(e); } });
+    const s = document.createElement('script'); s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; s.defer = true; s.onerror = () => rej(new Error('Nie udało się załadować usługi powiadomień.')); document.head.appendChild(s);
+  });
+  return OS_READY;
+}
+function pushCard() {
+  const tags = (window.PUSH_TAGS || []);
+  const saved = JSON.parse(localStorage.getItem('bm_push_tags') || 'null') || tags.map(t => t[0]);
+  const on = localStorage.getItem('bm_push') === '1' && typeof Notification !== 'undefined' && Notification.permission === 'granted';
+  if (!pushOn()) return `<div class="card push-card"><h3>Powiadomienia</h3><p class="small muted">Powiadomienia o BREAKING NEWS, materiałach TYLKO U NAS, transmisjach NA ŻYWO, Radarze i nowych filmach uruchamiamy wkrótce. Do tego czasu: <a class="link" href="#/newsletter">newsletter</a>.</p></div>`;
+  return `<div class="card push-card"><h3>Powiadomienia</h3><p class="small muted">Dostaniesz sygnał na telefon lub komputer, gdy pojawi się coś nowego. Wybierz, o czym:</p>
+    <div class="push-tags">${tags.map(([k, l]) => `<label class="small"><input type="checkbox" value="${k}" ${saved.includes(k) ? 'checked' : ''}> ${l}</label>`).join('')}</div>
+    <div class="row" style="margin-top:10px"><button class="btn red" type="button" data-push="on">${on ? 'Zapisz wybór' : 'Włącz powiadomienia'}</button>${on ? '<button class="btn ghost sm" type="button" data-push="off">Wyłącz</button>' : ''}</div>
+    <p class="push-msg xs muted" aria-live="polite">${isIOS() && !isStandalone() ? 'Na iPhonie powiadomienia działają w zainstalowanej aplikacji (iOS 16.4 lub nowszy): najpierw <a class="link" href="#/aplikacja">zainstaluj aplikację</a>, potem włącz powiadomienia w niej.' : on ? 'Powiadomienia są włączone.' : ''}</p></div>`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-push]'); if (!b) return;
+  const card = b.closest('.push-card'), msg = card.querySelector('.push-msg');
+  const say = t => { if (msg) msg.innerHTML = t; };
+  if (isIOS() && !isStandalone()) return say('Na iPhonie najpierw <a class="link" href="#/aplikacja">zainstaluj aplikację</a>, otwórz ją z ikony i tam włącz powiadomienia.');
+  if (typeof Notification === 'undefined') return say('Ta przeglądarka nie obsługuje powiadomień.');
+  try {
+    b.disabled = true; say('Chwila…');
+    const OS = await osLoad();
+    if (b.dataset.push === 'off') { await OS.User.PushSubscription.optOut(); localStorage.setItem('bm_push', '0'); say('Powiadomienia wyłączone.'); setTimeout(render, 900); return; }
+    const sel = [...card.querySelectorAll('.push-tags input:checked')].map(i => i.value);
+    if (!sel.length) return say('Zaznacz co najmniej jedną kategorię.');
+    if (Notification.permission !== 'granted') await OS.Notifications.requestPermission();
+    if (Notification.permission !== 'granted') return say(Notification.permission === 'denied' ? 'Powiadomienia są zablokowane w ustawieniach przeglądarki dla bezmaski.me. Odblokuj je tam (ikona kłódki przy adresie, potem Powiadomienia) i spróbuj ponownie.' : 'Nie udzielono zgody na powiadomienia.');
+    await OS.User.PushSubscription.optIn();
+    await OS.User.addTags(Object.fromEntries((window.PUSH_TAGS || []).map(([k]) => [k, sel.includes(k) ? '1' : '0'])));
+    localStorage.setItem('bm_push', '1'); localStorage.setItem('bm_push_tags', JSON.stringify(sel));
+    say('Gotowe. Powiadomienia są włączone.'); setTimeout(render, 900);
+  } catch (err) { say('Nie udało się włączyć powiadomień: ' + esc(err.message || err)); } finally { b.disabled = false; }
+});
+document.addEventListener('click', async e => {
+  const s = e.target.closest('[data-share]'); if (!s) return;
+  const url = s.dataset.share, title = s.dataset.title;
+  if (navigator.share) { navigator.share({ title, url }).catch(() => {}); return; }
+  try { await navigator.clipboard.writeText(url); s.textContent = 'Skopiowano adres'; } catch { prompt('Adres do skopiowania', url); }
+});
+if (pushOn() && localStorage.getItem('bm_push') === '1') osLoad().catch(() => {});
+/* ---------- router ---------- */
+function route() { return (location.hash.replace(/^#\/?/, '') || '').split('?')[0]; }
+function render() {
+  const p = route().split('/');
+  const views = { aplikacja, kim, '': home, rentgen, radar, teczki, wideo, procesy, poznaj, ksiazki, regulamin, warsztat, newsletter, wesprzyj, klubowicze, vip, informator, kontakt, informacje };
+  let html;
+  if (p[0] === 'teczka') html = teczka(p[1], p[2], p[3]);
+  else if (p[0] === 'film') html = film(p[1]);
+  else if (p[0] === 'breaking') html = breaking(p[1]);
+  else if (p[0] === 'tylko-u-nas') html = tylko(p[1]);
+  else if (p[0] === 'na-zywo') html = naZywo();
+  else html = (views[p[0]] || notFound)();
+  $('#app').innerHTML = header(p[0]) + `<main id="main">${html}</main>` + footer();
+  const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — Piotr Krysiak', rentgen: 'RENTGEN LIVE', radar: 'Radar', teczki: 'Teczki spraw', wideo: 'Wideo', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu' };
+  if (p[0] === 'teczka') { const t = allT().find(x => x.id === p[1]); document.title = (t ? t.title : 'Teczka') + ' · Bez Maski'; return; }
+  document.title = p[0] === '' ? titles[''] : (titles[p[0]] || 'Bez Maski') + ' · Bez Maski';
+}
+document.addEventListener('submit', e => { const f = e.target.closest('.nlf'); if (f) { e.preventDefault(); submitNl(f); } const o = e.target.closest('.order'); if (o) { e.preventDefault(); submitOrder(o); } });
+document.addEventListener('click', e => { const q = e.target.closest('.qty [data-q]'); if (q) bumpQty(q); });
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+const getJ = u => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+async function refreshStats() {
+  const s = await getJ('data/stats.json'); if (!s || !s.videos) return;
+  const changed = JSON.stringify(s) !== JSON.stringify(window.STATS); window.STATS = s;
+  if (changed && route().startsWith('teczka/') && !document.querySelector('.cover-film iframe:focus')) { const y = window.scrollY; const c = document.querySelector('.cover-main'); if (c) { const t = allT().find(x => x.id === route().split('/')[1]); const old = c.querySelector('.counters'); const n = t ? counters(t) : ''; if (old) old.outerHTML = n || ''; else if (n) c.querySelector('p:nth-of-type(2)').insertAdjacentHTML('afterend', n); } window.scrollTo(0, y); }
+}
+Promise.all([getJ('data/teczki.json'), getJ('data/stats.json'), getJ('data/radar.json'), getJ('data/news.json')]).then(([t, s, r, n]) => { if (t) window.TECZKI = t; if (s) window.STATS = s; if (r) window.RADAR = r; if (n) window.NEWS = n; render(); });
+setInterval(async () => { const n = await getJ('data/news.json'); if (n && JSON.stringify(n) !== JSON.stringify(window.NEWS)) { window.NEWS = n; if (!document.querySelector('iframe:focus, input:focus')) { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 2 * 60 * 1000);
+setInterval(async () => { const r = await getJ('data/radar.json'); if (r && JSON.stringify(r) !== JSON.stringify(window.RADAR)) { window.RADAR = r; if (route() === '' || route() === 'radar') { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 5 * 60 * 1000);
+setInterval(refreshStats, 10 * 60 * 1000);
+render();
+})();

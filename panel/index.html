@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Panel teczek · Bez Maski</title>
+<style>
+:root{--bg:#0b0b0c;--s:#17171a;--s2:#1e1e22;--l:#2a2a2f;--t:#eeeae3;--m:#a29d95;--r:#e0182d;--g:#d4ad55;--ok:#5fb37a;--w:#d99a3a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 system-ui,sans-serif}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--l);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
+h1{font-size:18px;margin:0}h2{font-size:17px;margin:22px 0 8px}h3{font-size:15px;margin:0 0 6px}
+main{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 60px)}@media(max-width:860px){main{grid-template-columns:1fr}}
+aside{border-right:1px solid var(--l);padding:12px;overflow:auto}section{padding:16px 22px;max-width:980px}
+button,.b{background:var(--s2);color:var(--t);border:1px solid var(--l);border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer}
+button.p{background:var(--g);color:#111;border-color:var(--g);font-weight:600}button.r{background:transparent;color:#ff8a95;border-color:#5a2028}
+input,textarea,select{width:100%;background:var(--s);color:var(--t);border:1px solid var(--l);border-radius:6px;padding:7px 9px;font:inherit}textarea{min-height:70px}
+label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
+.it{display:block;width:100%;text-align:left;margin:0 0 6px;padding:8px 10px}.it.on{border-color:var(--g)}
+.grp{font-size:12px;color:var(--m);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.05em}
+.box{background:var(--s);border:1px solid var(--l);border-radius:8px;padding:12px;margin:8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--l);color:var(--m)}
+.tag.todo{color:var(--w);border-color:#6b4c1c}.tag.ok{color:var(--ok);border-color:#24503a}.tag.wait{color:#ff8a95;border-color:#5a2028}
+.muted{color:var(--m)}.small{font-size:13px}#msg{font-size:13px}
+.login{max-width:560px;margin:40px auto;padding:0 18px}
+</style></head><body>
+<div id="app"></div>
+<script>
+'use strict';
+const OWNER='piotrkrysiakoficjalny-wq', PUB={repo:'bezmaski',path:'data/teczki.json'}, PRIV={repo:'bezmaski-redakcja',path:'robocze/teczki.json'}, RAD={repo:'bezmaski',path:'data/radar.json'}, NEWSF={repo:'bezmaski',path:'data/news.json'};
+let N={breaking:[],tylko:[],live:{on:false},liveArchiwum:[]};
+let R={temat:null,archiwum:[]};
+const STATUSY=['W toku','Sprawdzona','Zamknięta'];
+let TOKEN=localStorage.getItem('bm_token')||'', W=null, SHA={}, cur=null, dirty=false;
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slugify=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70);
+const b64e=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))), b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+async function gh(m,repo,path,body){const r=await fetch(`https://api.github.com/repos/${OWNER}/${repo}/contents/${path}`,{method:m,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json'},body:body?JSON.stringify(body):undefined});if(m==='GET'&&r.status===404)return null;if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));return r.json();}
+async function load(where){const r=await gh('GET',where.repo,where.path);if(!r)return null;SHA[where.repo+':'+where.path]=r.sha;return JSON.parse(b64d(r.content));}
+async function save(where,obj,msg){const r=await gh('PUT',where.repo,where.path,{message:msg,content:b64e(JSON.stringify(obj,null,1)+'\n'),sha:SHA[where.repo+':'+where.path]});SHA[where.repo+':'+where.path]=r.content.sha;}
+let LAST='';function say(t,bad){LAST=t;const m=$('#msg');if(m){m.textContent=t;m.style.color=bad?'#ff8a95':'var(--m)';}}
+function login(err){$('#app').innerHTML=`<div class="login"><h1>Panel teczek Bez Maski</h1><p class="muted">Wklej token dostępu z GitHuba (uprawnienie Contents: odczyt i zapis do repozytoriów bezmaski i bezmaski-redakcja). Token zostaje tylko w tej przeglądarce.</p>${err?`<p style="color:#ff8a95">${esc(err)}</p>`:''}<label>Token</label><input id="tok" type="password" autocomplete="off"><p><button class="p" id="go">Zaloguj</button></p></div>`;$('#go').onclick=()=>{TOKEN=$('#tok').value.trim();localStorage.setItem('bm_token',TOKEN);start();};}
+async function start(){if(!TOKEN)return login();try{const pub=await load(PUB);W=await load(PRIV);R=(await load(RAD))||{temat:null,archiwum:[]};R.archiwum=R.archiwum||[];N=(await load(NEWSF))||N;N.breaking=N.breaking||[];N.tylko=N.tylko||[];N.live=N.live||{on:false};N.liveArchiwum=N.liveArchiwum||[];if(!W){W=JSON.parse(JSON.stringify(pub));W.teczki.forEach(t=>t.published=true);}
+  // nowe pola na wypadek zmian struktury
+  W.teczki.forEach(t=>{t.rozdzialy=t.rozdzialy||[];t.external=t.external||[];t.notatki=t.notatki||'';W.przekladki.forEach(([k])=>t.sekcje[k]=t.sekcje[k]||[]);});
+  cur=cur||W.teczki[0].id;ui();}catch(e){localStorage.removeItem('bm_token');TOKEN='';login('Nie udało się wczytać danych: '+e.message);}}
+const T=()=>W.teczki.find(t=>t.id===cur);
+const todo=t=>W.przekladki.filter(([k])=>!t.sekcje[k].length).length;
+function ui(){const groups=[...new Set(W.teczki.map(t=>t.group||'Pozostałe teczki'))];
+  $('#app').innerHTML=`<header><h1>Panel teczek</h1><span id="msg" class="muted"></span><div class="row" style="flex:0 0 auto"><button id="nw">BREAKING · TYLKO U NAS · NA ŻYWO</button><button id="td">Temat dnia</button><button id="sv">Zapisz roboczo</button><button class="p" id="pub">Opublikuj na stronie</button><button id="out">Wyloguj</button></div></header>
+  <main><aside>${groups.map(g=>`<div class="grp">${esc(g)}</div>${W.teczki.filter(t=>(t.group||'Pozostałe teczki')===g).map(t=>`<button class="it ${t.id===cur?'on':''}" data-id="${t.id}">${esc(t.title)}<br><span class="tag ${t.published===false?'wait':''}">${t.published===false?'ukryta':'na stronie'}</span> ${todo(t)?`<span class="tag todo">Do uzupełnienia: ${todo(t)}</span>`:''}</button>`).join('')}`).join('')}<p><button id="newt">+ Nowa teczka</button></p><p class="small muted">${esc((W.propozycje||[]).length?'Propozycje dopasowań: '+W.propozycje.length+' (na dole każdej teczki)':'')}</p></aside><section id="ed"></section></main>`;
+  document.querySelectorAll('.it').forEach(b=>b.onclick=()=>{collect();cur=b.dataset.id;ui();});
+  $('#sv').onclick=()=>run(async()=>{collect();await save(PRIV,W,'Panel: zapis roboczy');dirty=false;say('Zapisano roboczo (prywatne repozytorium).');});
+  $('#pub').onclick=()=>run(async()=>{collect();await save(PRIV,W,'Panel: zapis przed publikacją');await save(PUB,publicView(),'Teczki: publikacja z panelu');dirty=false;say('Opublikowano. Strona odświeży się w ciągu 1–2 minut.');});
+  $('#out').onclick=()=>{localStorage.removeItem('bm_token');TOKEN='';login();};
+  $('#newt').onclick=()=>{collect();const title=prompt('Tytuł nowej teczki');if(!title)return;const id=slugify(title);if(W.teczki.some(t=>t.id===id))return alert('Taka teczka już istnieje.');W.teczki.push({id,title,group:null,status:'W toku',lead:'',videos:[],external:[],sekcje:Object.fromEntries(W.przekladki.map(([k])=>[k,[]])),rozdzialy:[],updated:new Date().toISOString().slice(0,10),published:false,notatki:''});cur=id;ui();};
+  $('#td').onclick=()=>{collect();cur='__temat';ui();};
+  $('#nw').onclick=()=>{collect();cur='__news';ui();};
+  if(cur==='__temat'){$('#td').classList.add('p');temat();}else if(cur==='__news'){$('#nw').classList.add('p');news();}else editor();}
+async function run(f){try{say('Trwa zapis…');await f();const t=LAST;ui();say(t);}catch(e){say('Błąd: '+e.message,true);}}
+function publicView(){const o={przekladki:W.przekladki,teczki:[]};for(const t of W.teczki){if(t.published===false)continue;const c=JSON.parse(JSON.stringify(t));delete c.published;delete c.notatki;
+  for(const k in c.sekcje)c.sekcje[k]=c.sekcje[k].filter(e=>e.text&&e.text.trim()).map(e=>({...e,zrodla:(e.zrodla||[]).filter(z=>z.status==='sprawdzone'&&z.url).map(({status,...z})=>z)})).map(e=>{if(!e.zrodla.length)delete e.zrodla;return e;});
+  c.rozdzialy=c.rozdzialy.filter(r=>r.status==='opublikowany').map(r=>({slug:r.slug,title:r.title,date:r.date,paid:!!r.paid,...(r.paid?{}:{body:r.body})}));o.teczki.push(c);}return o;}
+const SRC_ST=[['sprawdzone','Sprawdzone'],['do-potwierdzenia','Do potwierdzenia']];
+
+const NF=['title','lead','body','change','comment','film','teczka'];
+function news(){const L=N.live||{on:false};const now=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16);
+ const list=k=>(N[k]||[]).slice(0,15).map(x=>`<div class="box small row"><span>${esc((x.at||'').replace('T',' '))} · ${esc(x.title)}</span><button class="r" data-del="${k}:${esc(x.id)}">Usuń</button></div>`).join('')||'<p class="small muted">Pusto.</p>';
+ $('#ed').innerHTML=`<h2 style="margin-top:0">Nowy wpis: BREAKING NEWS lub TYLKO U NAS</h2><p class="small muted">Fakty i źródło; własna ocena tylko w polu „Komentarz autora”. Publikacja zapisuje od razu na stronie i wysyła powiadomienie do osób, które je włączyły (gdy powiadomienia są aktywne).</p>
+ <div class="row"><div style="flex:0 0 200px"><label>Dział</label><select id="nk"><option value="breaking">BREAKING NEWS</option><option value="tylko">TYLKO U NAS</option></select></div><div style="flex:0 0 210px"><label>Data i godzina</label><input id="nat" type="datetime-local" value="${now}"></div><div style="flex:3"><label>Tytuł</label><input data-n="title"></div></div>
+ <label>Lead: co się stało (fakty, 1–3 zdania)</label><textarea data-n="lead"></textarea>
+ <label>Treść (opcjonalnie; akapity oddzielone pustą linią)</label><textarea data-n="body" style="min-height:120px"></textarea>
+ <label>Co to zmienia?</label><textarea data-n="change"></textarea>
+ <label>Komentarz autora (opcjonalnie, oznaczony na stronie)</label><textarea data-n="comment"></textarea>
+ <div class="row"><div><label>Film YouTube (ID lub link, opcjonalnie)</label><input data-n="film"></div><div><label>Powiązana teczka</label><select data-n="teczka"><option value="">— brak —</option>${W.teczki.filter(x=>x.published!==false).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></div></div>
+ <label>Źródła (jedno na linię: tytuł | redakcja | adres)</label><textarea id="nsrc"></textarea>
+ <label class="small"><input type="checkbox" id="ncicho" style="width:auto"> Opublikuj bez powiadomienia</label>
+ <div class="row" style="margin-top:14px"><button class="p" id="npub">Opublikuj wpis</button></div>
+ <h2>NA ŻYWO</h2><div class="box"><p class="small" style="margin-top:0">Stan: <b>${L.on?'NADAJEMY':'nie nadajemy'}</b>${L.on&&L.title?' · '+esc(L.title):''}</p>
+ <div class="row"><div style="flex:3"><label>Tytuł transmisji</label><input id="ltitle" value="${esc(L.title||'')}"></div><div style="flex:2"><label>Link do transmisji (YouTube; puste = kanał na żywo)</label><input id="lurl" value="${esc(L.url||'')}"></div></div>
+ <label>Krótki opis (opcjonalnie)</label><input id="llead" value="${esc(L.lead||'')}">
+ <div class="row" style="margin-top:10px"><button class="p" id="lon">${L.on?'Zaktualizuj':'Start: jesteśmy na żywo'}</button>${L.on?'<button class="r" id="loff">Koniec transmisji</button>':''}</div></div>
+ <h2>BREAKING NEWS (${N.breaking.length})</h2>${list('breaking')}<h2>TYLKO U NAS (${N.tylko.length})</h2>${list('tylko')}`;
+ $('#npub').onclick=()=>run(async()=>{const o={};NF.forEach(k=>{const v=$(`[data-n="${k}"]`).value.trim();if(v)o[k]=v;});if(!o.title||!o.lead)throw new Error('Uzupełnij tytuł i lead.');if(o.film)o.film=o.film.replace(/.*(?:v=|youtu\.be\/|shorts\/|live\/)/,'').slice(0,11);
+  o.at=$('#nat').value||now;o.sources=$('#nsrc').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[0]&&a[2]).map(([title,outlet,url])=>({title,outlet,url}));if(!o.sources.length)delete o.sources;if($('#ncicho').checked)o.cicho=true;
+  const k=$('#nk').value;let id=o.at.slice(0,10)+'-'+slugify(o.title).slice(0,50);while(N[k].some(x=>x.id===id))id+='-2';o.id=id;N[k].unshift(o);N[k]=N[k].slice(0,300);
+  await save(NEWSF,N,(k==='breaking'?'BREAKING NEWS: ':'TYLKO U NAS: ')+o.title);say('Opublikowano. Strona odświeży się w ciągu 1–2 minut.');});
+ $('#lon').onclick=()=>run(async()=>{const was=N.live&&N.live.on;N.live={on:true,title:$('#ltitle').value.trim(),lead:$('#llead').value.trim(),url:$('#lurl').value.trim(),since:was&&N.live.since?N.live.since:new Date().toISOString()};await save(NEWSF,N,'NA ŻYWO: '+(N.live.title||'start'));say(was?'Zaktualizowano transmisję.':'Start transmisji opublikowany.');});
+ if($('#loff'))$('#loff').onclick=()=>run(async()=>{const L=N.live;N.liveArchiwum.unshift({at:L.since,title:L.title||'Transmisja',url:L.url||''});N.liveArchiwum=N.liveArchiwum.slice(0,200);N.live={on:false,title:'',lead:'',url:'',since:''};await save(NEWSF,N,'NA ŻYWO: koniec transmisji');say('Transmisja zakończona i dodana do archiwum.');});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const[k,id]=b.dataset.del.split(':');if(!confirm('Usunąć wpis ze strony?'))return;run(async()=>{N[k]=N[k].filter(x=>x.id!==id);await save(NEWSF,N,'Usunięto wpis '+id);say('Usunięto.');});});}
+
+const TF=['date','title','lead','change','comment','film','audio','teczka'];
+function temat(){const t=R.temat||{date:new Date().toISOString().slice(0,10),title:'',lead:'',change:'',comment:'',film:'',audio:'',teczka:'',sources:[]};
+ $('#ed').innerHTML=`<h2 style="margin-top:0">Temat dnia w Radarze</h2><p class="small muted">Jeden temat dziennie, na górze Radaru i na stronie głównej. Fakty i źródła; własna ocena tylko w polu „Komentarz autora”, które na stronie jest oznaczone jako komentarz. Przycisk „Opublikuj” zapisuje od razu na stronie. Poprzedni temat z innego dnia trafia do archiwum.</p>
+ <div class="row"><div style="flex:0 0 180px"><label>Data</label><input data-t="date" type="date" value="${esc(t.date)}"></div><div style="flex:3"><label>Tytuł</label><input data-t="title" value="${esc(t.title)}"></div></div>
+ <label>Lead: co się stało (fakty)</label><textarea data-t="lead">${esc(t.lead)}</textarea>
+ <label>Co to zmienia?</label><textarea data-t="change">${esc(t.change||'')}</textarea>
+ <label>Komentarz autora (opcjonalnie, oznaczony na stronie)</label><textarea data-t="comment">${esc(t.comment||'')}</textarea>
+ <div class="row"><div><label>Film YouTube (ID lub link, opcjonalnie)</label><input data-t="film" value="${esc(t.film||'')}"></div><div><label>Nagranie audio (adres pliku, opcjonalnie)</label><input data-t="audio" value="${esc(t.audio||'')}"></div><div><label>Powiązana teczka</label><select data-t="teczka"><option value="">— brak —</option>${W.teczki.filter(x=>x.published!==false).map(x=>`<option value="${x.id}" ${x.id===t.teczka?'selected':''}>${esc(x.title)}</option>`).join('')}</select></div></div>
+ <label>Źródła (jedno na linię: tytuł | redakcja | adres)</label><textarea data-t="sources">${esc((t.sources||[]).map(z=>[z.title,z.outlet,z.url].join(' | ')).join('\n'))}</textarea>
+ <div class="row" style="margin-top:14px"><button class="p" id="tpub">Opublikuj Temat dnia</button><button class="r" id="toff">Zdejmij z Radaru (do archiwum)</button></div>
+ <h2>Archiwum (${R.archiwum.length})</h2>${R.archiwum.slice(0,30).map(a=>`<div class="box small">${esc(a.date)} · ${esc(a.title)}</div>`).join('')||'<p class="small muted">Pusto.</p>'}`;
+ const val=()=>{const o={};TF.forEach(k=>{const v=$(`[data-t="${k}"]`).value.trim();if(v)o[k]=v;});if(o.film)o.film=o.film.replace(/.*(?:v=|youtu\.be\/|shorts\/)/,'').slice(0,11);o.sources=$('[data-t="sources"]').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[0]&&a[2]).map(([title,outlet,url])=>({title,outlet,url}));return o;};
+ const arch=o=>{if(o&&o.title)R.archiwum.unshift({date:o.date,title:o.title,teczka:o.teczka||null});R.archiwum=R.archiwum.slice(0,200);};
+ $('#tpub').onclick=()=>run(async()=>{const o=val();if(!o.title||!o.lead||!o.date)throw new Error('Uzupełnij datę, tytuł i lead.');if(R.temat&&R.temat.date!==o.date)arch(R.temat);R.temat=o;await save(RAD,R,'Radar: Temat dnia '+o.date);say('Temat dnia opublikowany. Strona odświeży się w ciągu 1–2 minut.');});
+ $('#toff').onclick=()=>run(async()=>{if(!R.temat)throw new Error('Brak opublikowanego tematu.');arch(R.temat);R.temat=null;await save(RAD,R,'Radar: Temat dnia zdjęty');say('Temat zdjęty i przeniesiony do archiwum.');});}
+function editor(){const t=T();if(!t)return;const pr=(W.propozycje||[]).filter(p=>p.teczka===t.id);
+ $('#ed').innerHTML=`<h2 style="margin-top:0">${esc(t.title)}</h2>
+ <div class="row"><div><label>Tytuł</label><input data-f="title" value="${esc(t.title)}"></div><div><label>Grupa w katalogu</label><input data-f="group" value="${esc(t.group||'')}" placeholder="np. Collegium Humanum"></div></div>
+ <div class="row"><div><label>Status</label><select data-f="status">${STATUSY.map(s=>`<option ${s===t.status?'selected':''}>${s}</option>`).join('')}</select></div><div><label>Widoczność</label><select data-f="published"><option value="1" ${t.published!==false?'selected':''}>Na stronie</option><option value="0" ${t.published===false?'selected':''}>Ukryta</option></select></div><div><label>Data ostatniej zmiany</label><input data-f="updated" type="date" value="${esc(t.updated)}"></div></div>
+ <label>Lead na okładce</label><textarea data-f="lead">${esc(t.lead)}</textarea>
+ <label>Filmy YouTube (jeden na linię: ID | tytuł). Pierwszy to film główny z licznikami na okładce.</label><textarea data-f="videos" style="min-height:90px">${esc(t.videos.map(v=>v.id+' | '+v.title).join('\n'))}</textarea>
+ <label>Materiały innych redakcji (jeden na linię: tytuł | redakcja | adres)</label><textarea data-f="external">${esc(t.external.map(e=>[e.title,e.outlet,e.url].join(' | ')).join('\n'))}</textarea>
+ ${W.przekladki.map(([k,l])=>`<h2>${esc(l)} ${t.sekcje[k].length?`<span class="tag ok">${t.sekcje[k].length}</span>`:'<span class="tag todo">Do uzupełnienia</span>'}</h2>
+  <div data-sek="${k}">${t.sekcje[k].map((e,i)=>entry(k,e,i)).join('')}</div><button data-add="${k}">+ Dodaj wpis</button>`).join('')}
+ <h2>Dodatkowe rozdziały</h2><p class="small muted">Opublikowany rozdział sam pojawia się w spisie treści teczki. Rozdział „dla Klubowiczów” pokazuje na stronie tylko tytuł; treść zostaje w wersji roboczej do czasu uruchomienia płatności.</p>
+ <div id="rozd">${t.rozdzialy.map(rozdz).join('')}</div><button id="addr">+ Dodaj rozdział</button>
+ <h2>Notatki redakcji (niewidoczne na stronie)</h2><textarea data-f="notatki">${esc(t.notatki||'')}</textarea>
+ ${pr.length?`<h2>Propozycje do sprawdzenia</h2>${pr.map(p=>`<div class="box small"><span class="tag wait">Do potwierdzenia</span> ${esc(p.opis)}</div>`).join('')}`:''}
+ <p class="small muted" style="margin-top:24px">Adres na stronie: <a style="color:var(--g)" href="../#/teczka/${t.id}" target="_blank" rel="noopener">bezmaski.me/#/teczka/${t.id}</a></p>`;
+ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{collect();T().sekcje[b.dataset.add].push({text:'',zrodla:[]});editor();});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{collect();const[k,i]=b.dataset.del.split(':');T().sekcje[k].splice(+i,1);editor();});
+ document.querySelectorAll('[data-addz]').forEach(b=>b.onclick=()=>{collect();const[k,i]=b.dataset.addz.split(':');(T().sekcje[k][+i].zrodla=T().sekcje[k][+i].zrodla||[]).push({title:'',outlet:'',url:'',status:'do-potwierdzenia'});editor();});
+ document.querySelectorAll('[data-delr]').forEach(b=>b.onclick=()=>{collect();T().rozdzialy.splice(+b.dataset.delr,1);editor();});
+ $('#addr').onclick=()=>{collect();T().rozdzialy.push({slug:'',title:'',body:'',status:'szkic',paid:false,date:new Date().toISOString().slice(0,10)});editor();};
+ document.querySelectorAll('#ed input,#ed textarea,#ed select').forEach(x=>x.oninput=()=>{dirty=true;});}
+function entry(k,e,i){return `<div class="box" data-e="${k}:${i}"><div class="row"><div style="flex:3"><label>Treść</label><textarea data-x="text">${esc(e.text)}</textarea></div></div>
+ <div class="row"><div><label>Kiedy (opcjonalnie)</label><input data-x="when" value="${esc(e.when||'')}" placeholder="np. 9 marca 2023"></div><div><label>Film-źródło (ID YouTube)</label><input data-x="film" value="${esc(e.film||'')}"></div><div><label>Data filmu</label><input data-x="date" type="date" value="${esc(e.date||'')}"></div></div>
+ ${(e.zrodla||[]).map((z,j)=>`<div class="row" data-z="${j}"><div><label>Publikacja</label><input data-zx="title" value="${esc(z.title)}"></div><div><label>Redakcja</label><input data-zx="outlet" value="${esc(z.outlet||'')}"></div><div><label>Adres</label><input data-zx="url" value="${esc(z.url)}"></div><div style="flex:0 0 170px"><label>Status</label><select data-zx="status">${SRC_ST.map(([v,l])=>`<option value="${v}" ${z.status===v?'selected':''}>${l}</option>`).join('')}</select></div></div>`).join('')}
+ <div class="row" style="margin-top:8px"><button data-addz="${k}:${i}">+ Link do publikacji</button><button class="r" data-del="${k}:${i}">Usuń wpis</button></div></div>`;}
+function rozdz(r,i){return `<div class="box" data-r="${i}"><div class="row"><div style="flex:3"><label>Tytuł rozdziału</label><input data-y="title" value="${esc(r.title)}"></div><div><label>Status</label><select data-y="status"><option value="szkic" ${r.status!=='opublikowany'?'selected':''}>Szkic</option><option value="opublikowany" ${r.status==='opublikowany'?'selected':''}>Opublikowany</option></select></div><div><label>Dostęp</label><select data-y="paid"><option value="0">Bezpłatny</option><option value="1" ${r.paid?'selected':''}>Dla Klubowiczów</option></select></div><div><label>Data</label><input data-y="date" type="date" value="${esc(r.date||'')}"></div></div>
+ <label>Treść (akapity oddziel pustą linią)</label><textarea data-y="body" style="min-height:140px">${esc(r.body)}</textarea>
+ <p class="small muted">Adres: #/teczka/${esc(cur)}/r/${esc(r.slug||'(nada się po zapisie)')}</p><button class="r" data-delr="${i}">Usuń rozdział</button></div>`;}
+function collect(){const t=T();if(!t||!$('#ed'))return;const f=n=>$(`#ed [data-f="${n}"]`);if(!f('title'))return;
+ t.title=f('title').value.trim();t.group=f('group').value.trim()||null;t.status=f('status').value;t.published=f('published').value==='1';t.updated=f('updated').value;t.lead=f('lead').value.trim();t.notatki=f('notatki').value;
+ t.videos=f('videos').value.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(a=>a[0]).map(([id,title])=>({id:id.replace(/.*(?:v=|youtu\.be\/)/,'').slice(0,11),title:title||'',date:(t.videos.find(v=>v.id===id)||{}).date||null}));
+ t.external=f('external').value.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(a=>a[0]&&a[2]).map(([title,outlet,url])=>({title,outlet,url}));
+ document.querySelectorAll('#ed [data-e]').forEach(b=>{const[k,i]=b.dataset.e.split(':');const e=t.sekcje[k][+i];['text','when','film','date'].forEach(x=>{const v=b.querySelector(`[data-x="${x}"]`).value.trim();if(v)e[x]=v;else delete e[x];});
+  e.zrodla=[...b.querySelectorAll('[data-z]')].map(z=>({title:z.querySelector('[data-zx="title"]').value.trim(),outlet:z.querySelector('[data-zx="outlet"]').value.trim(),url:z.querySelector('[data-zx="url"]').value.trim(),status:z.querySelector('[data-zx="status"]').value}));});
+ document.querySelectorAll('#ed [data-r]').forEach(b=>{const r=t.rozdzialy[+b.dataset.r];['title','status','date','body'].forEach(x=>r[x]=b.querySelector(`[data-y="${x}"]`).value);r.paid=b.querySelector('[data-y="paid"]').value==='1';
+  if(!r.slug&&r.title)r.slug=slugify(r.title);let n=2;while(r.slug&&t.rozdzialy.filter(x=>x.slug===r.slug).length>1)r.slug=slugify(r.title)+'-'+n++;});}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+start();
+</script></body></html>
