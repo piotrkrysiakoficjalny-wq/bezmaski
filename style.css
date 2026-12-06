@@ -490,3 +490,4 @@ html.font-press .bm-logo{font-family:'Montserrat','Archivo',sans-serif}
 @media (min-width:360px) and (max-width:430px){.nav a{font-size:13.5px;letter-spacing:0}}
 .wyd-card h3{font-size:1.25rem}
 .wyd-sub{margin:0;font-family:var(--display);font-weight:700;font-size:var(--t-sm);letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
+.hero .official{margin:18px auto 16px}

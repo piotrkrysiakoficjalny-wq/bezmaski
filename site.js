@@ -115,8 +115,8 @@ function film(id) {
 function home() {
   const latest = VIDEOS.slice(0, 6);
   return `${newsBar() ? `<div class="wrap" style="padding-top:14px">${newsBar()}</div>` : ''}<section class="hero"><div class="wrap">
-      <p class="official"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Jedyny oficjalny serwis Piotra Krysiaka</p>
       <div class="logo-big">${BMLogo({ sub: true })}</div>
+      <p class="official"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Jedyna oficjalna strona</p>
       <p class="hero-sub">${esc(C.slogan)}</p>
       <div class="hero-actions"><a class="btn primary" href="#/teczki">Teczki spraw</a><a class="btn" href="#/wideo">Najnowsze odcinki</a><a class="btn red" href="#/informator">Masz informację? INFORMATOR</a></div>
       <div class="hero-social">${ytBtn('big')}${socialsHtml('socials-h')}</div>
