@@ -1,11 +1,6 @@
 // Najnowsze filmy z kanału YouTube (aktualizowane automatycznie skryptem tools/update-videos.py).
 window.VIDEOS = [
  {
-  "id": "lFMXwYQ0j7M",
-  "title": "CZY HOŁOWNIA I KOBOSKO PODPISALI UMOWY Z DATĄ WSTECZNĄ?",
-  "at": "2026-12-05T15:50:59+00:00"
- },
- {
   "id": "TSSf8OBXykA",
   "title": "Co naprawdę zrobiła Julie K. Brown w sprawie Epsteina?",
   "at": "2026-11-22T19:15:26+00:00"

@@ -113,14 +113,11 @@ function film(id) {
 
 /* ---------- strona główna ---------- */
 function home() {
-  const latest = VIDEOS.slice(0, 6);
-  return `${newsBar() ? `<div class="wrap" style="padding-top:14px">${newsBar()}</div>` : ''}<section class="hero"><div class="wrap">
-      <div class="logo-big">${BMLogo({ sub: true })}</div>
-      <p class="official"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Jedyna oficjalna strona</p>
-      <p class="hero-sub">${esc(C.slogan)}</p>
-    </div></section>
+  const latest = VIDEOS.slice(1, 7);
+  return `${newsBar() ? `<div class="wrap" style="padding-top:14px">${newsBar()}</div>` : ''}<section class="section first-film"><div class="wrap">${VIDEOS[0] ? `<a class="card ff-card" href="#/film/${VIDEOS[0].id}"><div class="thumb-wrap"><img class="thumb-img" src="https://i.ytimg.com/vi/${VIDEOS[0].id}/hqdefault.jpg" alt="" width="480" height="360"></div><div class="ff-body"><p class="eyebrow"><span class="tag red">Najnowszy materiał</span> ${fmtD(VIDEOS[0].at)}</p><h2 class="ff-h">${esc(VIDEOS[0].title)}</h2><span class="btn sm primary">Oglądaj</span></div></a>` : ''}</div></section>
 
-    <section class="section radar-sec"><div class="wrap">${radarBox()}<div class="push-home">${pushCard()}</div></div></section>
+    <section class="section radar-sec"><div class="wrap"><div class="radar-box"><div class="rb-head"><div><p class="eyebrow">Info dnia</p><h2>Trzy wydania dnia</h2></div><a class="btn sm" href="#/info-dnia">Całe Info dnia</a></div>${liveBanner()}${radarSlots()}</div><div class="push-home">${pushCard()}</div></div></section>
+
 
     <section class="section"><div class="wrap">
       <div class="hero-social yt-top">${ytBtn('big')}${socialsHtml('socials-h')}</div>
@@ -132,6 +129,12 @@ function home() {
       <div class="sect-head"><h2>Teczki spraw</h2><a class="link small" href="#/teczki">Wszystkie teczki</a></div>
       <p class="muted small" style="margin-top:-10px">Materiał się kończy. Sprawa trwa.</p>
       <div class="grid g4">${allT().filter(t => t.group !== 'Moje sprawy sądowe').slice(0, 8).map(teczkaCard).join('')}</div>
+    </div></section>
+
+    <section class="hero"><div class="wrap">
+      <div class="logo-big">${BMLogo({ sub: true })}</div>
+      <p class="official"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Jedyna oficjalna strona</p>
+      <p class="hero-sub">${esc(C.slogan)}</p>
     </div></section>
 
     <section class="section"><div class="wrap"><a class="card rentgen-band" href="#/rentgen"><div><p class="eyebrow">${NW().live && NW().live.on ? '<span class="live-dot" aria-hidden="true"></span>TERAZ NA ŻYWO' : 'Program na żywo'}</p><h2 style="margin:0">RTG LIVE — Rentgen na żywo</h2><p class="small muted" style="margin:4px 0 0">Transmisja „Rentgenu”, a po jej zakończeniu wcześniejsze odcinki.</p></div><span class="btn red">${NW().live && NW().live.on ? 'Oglądaj teraz' : 'Przejdź'}</span></a></div></section>
