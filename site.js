@@ -118,16 +118,12 @@ function home() {
       <div class="logo-big">${BMLogo({ sub: true })}</div>
       <p class="official"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Jedyna oficjalna strona</p>
       <p class="hero-sub">${esc(C.slogan)}</p>
-      <div class="hero-actions"><a class="btn primary" href="#/teczki">Teczki spraw</a><a class="btn" href="#/wideo">Najnowsze odcinki</a><a class="btn red" href="#/informator">Masz informację? INFORMATOR</a></div>
-      <div class="hero-social">${ytBtn('big')}${socialsHtml('socials-h')}</div>
-      <div class="hero-app">${appBtn('big')}</div>
     </div></section>
 
     <section class="section radar-sec"><div class="wrap">${radarBox()}<div class="push-home">${pushCard()}</div></div></section>
 
-    <section class="section"><div class="wrap"><a class="card rentgen-band" href="#/rentgen"><div><p class="eyebrow">${NW().live && NW().live.on ? '<span class="live-dot" aria-hidden="true"></span>TERAZ NA ŻYWO' : 'Program na żywo'}</p><h2 style="margin:0">RTG LIVE — Rentgen na żywo</h2><p class="small muted" style="margin:4px 0 0">Transmisja „Rentgenu”, a po jej zakończeniu wcześniejsze odcinki.</p></div><span class="btn red">${NW().live && NW().live.on ? 'Oglądaj teraz' : 'Przejdź'}</span></a></div></section>
-
     <section class="section"><div class="wrap">
+      <div class="hero-social yt-top">${ytBtn('big')}${socialsHtml('socials-h')}</div>
       <div class="sect-head"><h2>Najnowsze odcinki</h2><a class="link small" href="#/wideo">Wszystkie filmy</a></div>
       <div class="grid g3">${latest.map(videoCard).join('')}</div>
     </div></section>
@@ -136,6 +132,13 @@ function home() {
       <div class="sect-head"><h2>Teczki spraw</h2><a class="link small" href="#/teczki">Wszystkie teczki</a></div>
       <p class="muted small" style="margin-top:-10px">Materiał się kończy. Sprawa trwa.</p>
       <div class="grid g4">${allT().filter(t => t.group !== 'Moje sprawy sądowe').slice(0, 8).map(teczkaCard).join('')}</div>
+    </div></section>
+
+    <section class="section"><div class="wrap"><a class="card rentgen-band" href="#/rentgen"><div><p class="eyebrow">${NW().live && NW().live.on ? '<span class="live-dot" aria-hidden="true"></span>TERAZ NA ŻYWO' : 'Program na żywo'}</p><h2 style="margin:0">RTG LIVE — Rentgen na żywo</h2><p class="small muted" style="margin:4px 0 0">Transmisja „Rentgenu”, a po jej zakończeniu wcześniejsze odcinki.</p></div><span class="btn red">${NW().live && NW().live.on ? 'Oglądaj teraz' : 'Przejdź'}</span></a></div></section>
+
+    <section class="section hero-links"><div class="wrap">
+      <div class="hero-actions"><a class="btn red" href="#/informator">Masz informację? INFORMATOR</a></div>
+      <div class="hero-app">${appBtn('big')}</div>
     </div></section>
 
     <section class="section"><div class="wrap grid g2" style="align-items:start">

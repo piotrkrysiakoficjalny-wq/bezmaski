@@ -491,3 +491,8 @@ html.font-press .bm-logo{font-family:'Montserrat','Archivo',sans-serif}
 .wyd-card h3{font-size:1.25rem}
 .wyd-sub{margin:0;font-family:var(--display);font-weight:700;font-size:var(--t-sm);letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
 .hero .official{margin:18px auto 16px}
+.hero{padding-bottom:20px}
+.hero-links .wrap{text-align:center}
+.hero-links .hero-actions,.hero-links .hero-social,.hero-links .hero-app{justify-content:center}
+.yt-top{justify-content:center;margin:0 0 22px}
+.hero-links .hero-actions{margin-top:0}
