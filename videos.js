@@ -69,5 +69,10 @@ window.VIDEOS = [
   "id": "olKNXrXzvls",
   "title": "KONFEDERACI I ICH PROBLEM Z KOBIETAMI | Bez maski",
   "at": "2026-10-11T21:58:13+00:00"
+ },
+ {
+  "id": "L1xSXlq9ZJE",
+  "title": "Ziobro jest obieżyświatem” – były wiceminister bez ogródek #bezmaski #podcast #dc",
+  "at": "2026-10-11T20:24:33+00:00"
  }
 ];
