@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /panel/
+Disallow: /tools/
+
+Sitemap: https://bezmaski.me/sitemap.xml
