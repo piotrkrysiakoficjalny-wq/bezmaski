@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Buduje osobne strony teczek pod zwykłymi adresami (bezmaski.me/teczki/<id>/)
+oraz sitemap.xml. Uruchamiane automatycznie przy każdej zmianie data/teczki.json."""
+import json, html, os, re, shutil, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = 'https://bezmaski.me'
+E = lambda s: html.escape(str(s or ''), quote=True)
+
+def short(s, n=158):
+    s = re.sub(r'\s+', ' ', str(s or '')).strip()
+    return s if len(s) <= n else s[:n].rsplit(' ', 1)[0].rstrip(',;:—-') + '…'
+
+src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+data = json.load(open(os.path.join(ROOT, 'data', 'teczki.json'), encoding='utf-8'))
+teczki = data['teczki']
+
+out = os.path.join(ROOT, 'teczki')
+if os.path.isdir(out): shutil.rmtree(out)
+os.makedirs(out)
+
+def page(t):
+    url = f"{BASE}/teczki/{t['id']}/"
+    grp = t.get('group') or ''
+    title = f"{t['title']} — teczka sprawy · Bez Maski"
+    desc = short(t.get('lead')) or f"Teczka sprawy {t['title']} w serwisie Bez Maski Piotra Krysiaka."
+    vids = t.get('videos') or []
+    img = f"https://i.ytimg.com/vi/{vids[0]['id']}/hqdefault.jpg" if vids else f"{BASE}/icons/icon-512.png"
+    h = src
+    h = h.replace('<head>', '<head>\n<base href="/">', 1)
+    h = re.sub(r'<title>.*?</title>', f'<title>{E(title)}</title>', h, count=1, flags=re.S)
+    h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(desc)}">', h, count=1)
+    h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', h, count=1)
+    h = re.sub(r'<meta property="og:type" content="[^"]*">', '<meta property="og:type" content="article">', h, count=1)
+    h = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{E(t["title"])} — teczka sprawy">', h, count=1)
+    h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{E(desc)}">', h, count=1)
+    h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{img}">', h, count=1)
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": t['title'], "description": desc, "url": url,
+          "inLanguage": "pl", "dateModified": t.get('updated'), "isPartOf": {"@type": "WebSite", "name": "Bez Maski", "url": BASE + "/"},
+          "author": {"@type": "Person", "name": "Piotr Krysiak"}}
+    h = h.replace('</head>', f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>', 1)
+    # treść widoczna bez JavaScript; aplikacja zastępuje ją pełnym widokiem teczki
+    items = [x.get('text') for x in (t.get('sekcje') or {}).get('ustalenia', [])[:8] if x.get('text')]
+    body = [f'<main id="main" style="max-width:780px;margin:0 auto;padding:24px 18px">',
+            f'<p><a href="/">Bez Maski</a> / <a href="/#/teczki">Teczki spraw</a>{(" / " + E(grp)) if grp else ""}</p>',
+            f'<h1>{E(t["title"])}</h1>', f'<p>{E(t.get("lead"))}</p>']
+    if items: body.append('<h2>Ustalenia</h2><ul>' + ''.join(f'<li>{E(i)}</li>' for i in items) + '</ul>')
+    if vids: body.append('<h2>Filmy</h2><ul>' + ''.join(f'<li><a href="https://www.youtube.com/watch?v={E(v["id"])}">{E(v.get("title"))}</a></li>' for v in vids) + '</ul>')
+    body.append(f'<p><a href="/#/teczka/{E(t["id"])}">Otwórz pełną teczkę</a></p></main>')
+    h = h.replace('<div id="app"></div>', '<div id="app">' + ''.join(body) + '</div>', 1)
+    h = h.replace('<script src="logo.js"></script>', f'<script>window.BM_ROUTE="teczka/{t["id"]}";</script>\n<script src="logo.js"></script>', 1)
+    d = os.path.join(out, t['id']); os.makedirs(d)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(h)
+    return url, t.get('updated')
+
+urls = [(BASE + '/', datetime.date.today().isoformat())] + [page(t) for t in teczki]
+
+def index():
+    h = src.replace('<head>', '<head>\n<base href="/">', 1)
+    h = re.sub(r'<title>.*?</title>', '<title>Teczki spraw · Bez Maski</title>', h, count=1, flags=re.S)
+    h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{BASE}/teczki/">', h, count=1)
+    h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{BASE}/teczki/">', h, count=1)
+    groups = {}
+    for t in teczki: groups.setdefault(t.get('group') or 'Inne sprawy', []).append(t)
+    body = '<main id="main" style="max-width:780px;margin:0 auto;padding:24px 18px"><p><a href="/">Bez Maski</a></p><h1>Teczki spraw</h1>'
+    for g, ts in groups.items():
+        body += f'<h2>{E(g)}</h2><ul>' + ''.join(f'<li><a href="/teczki/{E(t["id"])}/">{E(t["title"])}</a></li>' for t in ts) + '</ul>'
+    body += '</main>'
+    h = h.replace('<div id="app"></div>', '<div id="app">' + body + '</div>', 1)
+    h = h.replace('<script src="logo.js"></script>', '<script>window.BM_ROUTE="teczki";</script>\n<script src="logo.js"></script>', 1)
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(h)
+    return BASE + '/teczki/', None
+urls.insert(1, index())
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for u, d in urls: sm.append(f'  <url><loc>{u}</loc>' + (f'<lastmod>{d}</lastmod>' if d else '') + '</url>')
+sm.append('</urlset>')
+open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
+print(f'Strony teczek: {len(teczki)}')

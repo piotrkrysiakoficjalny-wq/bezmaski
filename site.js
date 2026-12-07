@@ -773,7 +773,7 @@ document.addEventListener('click', async e => {
 });
 if (pushOn() && localStorage.getItem('bm_push') === '1') osLoad().catch(() => {});
 /* ---------- router ---------- */
-function route() { return (location.hash.replace(/^#\/?/, '') || '').split('?')[0]; }
+function route() { return (location.hash.replace(/^#\/?/, '') || window.BM_ROUTE || '').split('?')[0]; }
 function render() {
   const p = route().split('/');
   if (p[0] === 'poznaj-mnie' || p[0] === 'o-mnie') { location.replace('#/poznaj'); return; }
@@ -791,7 +791,7 @@ function render() {
   $('#app').innerHTML = header(p[0]) + `<div class="with-side"><aside class="side" aria-label="Menu i wiadomości">${sideMenu(p[0])}${PASEK || newsList(1).length ? sideFeed() : ''}</aside><main id="main">${html}</main></div>` + footer() + fontPill();
   { const m = document.querySelector('.mast'); if (m) document.documentElement.style.setProperty('--mast-h', m.offsetHeight + 'px'); }
   const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-biezaco': 'NA BIEŻĄCO', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — jedyny oficjalny serwis Piotra Krysiaka', rentgen: 'RTG LIVE — Rentgen na żywo', 'info-dnia': 'Info dnia', teczki: 'Teczki spraw', wideo: 'Bez Maski — odcinki', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu' };
-  if (p[0] === 'teczka') { const t = allT().find(x => x.id === p[1]); document.title = (t ? t.title : 'Teczka') + ' · Bez Maski'; return; }
+  if (p[0] === 'teczka') { const t = allT().find(x => x.id === p[1]); document.title = (t ? t.title + ' — teczka sprawy' : 'Teczka') + ' · Bez Maski'; return; }
   document.title = p[0] === '' ? titles[''] : (titles[p[0]] || 'Bez Maski') + ' · Bez Maski';
 }
 document.addEventListener('submit', e => { const f = e.target.closest('.nlf'); if (f) { e.preventDefault(); submitNl(f); } const o = e.target.closest('.order'); if (o) { e.preventDefault(); submitOrder(o); } });

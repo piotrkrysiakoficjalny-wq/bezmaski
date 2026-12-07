@@ -1,0 +1,16 @@
+name: Strony teczek i mapa witryny
+on:
+  push: { branches: [main], paths: ['data/teczki.json', 'index.html', 'tools/build-pages.py'] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: pages-build, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build-pages.py
+      - run: |
+          git config user.name "bezmaski-bot"; git config user.email "bezmaski-bot@users.noreply.github.com"
+          git add -A teczki sitemap.xml
+          git diff --cached --quiet || (git commit -m "Strony teczek: odświeżenie" && git pull --rebase && git push)
