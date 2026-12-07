@@ -519,13 +519,43 @@ function klubowicze() {
       <div class="card"><p class="eyebrow">Zasady listy</p><ul class="small" style="padding-left:18px;margin:0"><li>Na liście są tylko osoby, które wyraziły zgodę.</li><li>Możesz podpisać się nickiem zamiast nazwiska.</li><li>Usunięcie z listy: wystarczy e-mail na ${mail('link')}.</li></ul></div>
     </div>`);
 }
+const VA = window.VIP_ACCESS || { hashes: [] };
+const vipOn = () => { try { const h = localStorage.getItem('bm_vip'); return !!h && (VA.hashes || []).includes(h); } catch (e) { return false; } };
+async function vipHash(code) {
+  const n = 'bezmaski:' + String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(n));
+  return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+function vipHero(lead) { return `<section class="vip-hero"><div class="wrap"><nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / Strefa VIP</nav><h1>STREFA VIP</h1><p class="lead">${lead}</p></div></section>`; }
 function vip() {
-  return `<section class="vip-hero"><div class="wrap"><nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / Strefa VIP</nav><h1>STREFA VIP</h1><p class="lead">Materiały dla wspierających. Dostęp mają wspierający z każdego progu, na stronie i w aplikacji.</p></div></section>
+  if (vipOn()) return vipHero('Witaj w Strefie VIP. Masz dostęp na tym urządzeniu: na stronie i w aplikacji.') + `
     <section class="page"><div class="wrap">
-      <div class="grid g2"><div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Dostęp</p><h3>Każdy próg wsparcia</h3><p class="small muted">Informator, Śledczy i Mecenas: Strefa VIP na stronie i w aplikacji. Newsletter od pierwszego progu.</p><a class="btn gold sm" href="#/wesprzyj">Zobacz progi</a></div><div class="card"><p class="eyebrow">Zawartość</p><h3>W przygotowaniu</h3><p class="small muted">Lista materiałów Strefy VIP pojawi się tutaj po zatwierdzeniu.</p></div></div>
+      <div class="grid g2">
+        <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Dostęp aktywny</p><h3>Dziękuję za wsparcie</h3><p class="small muted">Dostęp do Strefy VIP masz z każdego progu: Informator, Śledczy i Mecenas. Newsletter od pierwszego progu.</p><div class="row"><a class="btn gold sm" href="${esc(VA.ytMembers || YT)}" ${ext}>Materiały dla członków na YouTube</a><a class="btn ghost sm" href="#/newsletter">Newsletter</a></div></div>
+        <div class="card"><p class="eyebrow">Zawartość</p><h3>Nowe materiały VIP</h3><p class="small muted">Kolejne materiały Strefy VIP pojawią się tutaj. O nowościach informuje newsletter i post dla członków kanału.</p><div class="row"><a class="btn ghost sm" href="#/klubowicze">Lista KLUBOWICZÓW</a></div></div>
+      </div>
+      <p class="xs faint" style="margin-top:18px">Korzystasz z innego telefonu lub komputera? Wpisz tam ten sam kod dostępu. <button class="link" type="button" data-vip-out style="background:none;border:0;padding:0;cursor:pointer;color:inherit;text-decoration:underline">Wyloguj ze Strefy VIP na tym urządzeniu</button></p>
+    </div></section>`;
+  return vipHero('Materiały dla wspierających. Dostęp mają wspierający z każdego progu, na stronie i w aplikacji.') + `
+    <section class="page"><div class="wrap">
+      <div class="card vip-card" id="vip-wejscie"><p class="eyebrow" style="color:var(--gold)">Już wspierasz?</p><h2 style="margin-top:4px">Wejdź do Strefy VIP od razu</h2>
+        <div class="grid g2" style="margin-top:12px">
+          <div><h3>Członkowie kanału na YouTube</h3><p class="small muted">YouTube sam sprawdza członkostwo. Wejdź do zakładki Członkostwo na kanale Bez Maski. Tam w poście dla członków znajdziesz też kod dostępu do Strefy VIP na tej stronie i w aplikacji.</p><a class="btn gold" href="${esc(VA.ytMembers || YT)}" ${ext}>Wejdź jako członek kanału</a></div>
+          <div><h3>Kod dostępu</h3><p class="small muted">Kod dostają wszyscy wspierający: członkowie kanału w poście dla członków, wspierający na Patronite w wiadomości od autora.</p>
+            <form class="vipf" autocomplete="off"><label class="small" for="vipcode">Wpisz kod dostępu</label><div class="row" style="margin-top:6px"><input id="vipcode" name="code" required placeholder="VIP-XXXX-XXXX" style="flex:1;min-width:170px;padding:12px;font-size:1rem;text-transform:uppercase"><button class="btn gold" type="submit">Wejdź</button></div><p class="xs faint vipmsg" role="status" style="margin:8px 0 0"></p></form>
+            <p class="xs faint">Nie masz kodu, choć wspierasz? Napisz: ${mail('link')}.</p></div>
+        </div></div>
+      <div class="grid g2" style="margin-top:22px"><div class="card"><p class="eyebrow">Dostęp</p><h3>Każdy próg wsparcia</h3><p class="small muted">Informator, Śledczy i Mecenas: Strefa VIP na stronie i w aplikacji. Newsletter od pierwszego progu.</p><a class="btn ghost sm" href="#/wesprzyj">Zobacz progi</a></div><div class="card"><p class="eyebrow">Zawartość</p><h3>W przygotowaniu</h3><p class="small muted">Lista materiałów Strefy VIP pojawi się tutaj po zatwierdzeniu.</p></div></div>
       <div class="row" style="margin-top:22px">${PAY_ON ? `<a class="btn gold" href="${YT_JOIN}" ${ext}>Dołącz na YouTube</a>` : ''}<a class="btn ghost" href="#/wesprzyj">Porównaj progi</a></div>${PAY_ON ? '' : PAY_SOON}
     </div></section>`;
 }
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('.vipf'); if (!f) return; e.preventDefault();
+  const msg = f.querySelector('.vipmsg');
+  try { const h = await vipHash(f.code.value); if ((VA.hashes || []).includes(h)) { localStorage.setItem('bm_vip', h); render(); window.scrollTo(0, 0); toast('Witaj w Strefie VIP'); } else msg.textContent = 'Ten kod nie pasuje. Sprawdź, czy jest wpisany w całości, albo napisz do redakcji.'; }
+  catch (err) { msg.textContent = 'Nie udało się sprawdzić kodu w tej przeglądarce. Spróbuj w innej albo napisz do redakcji.'; }
+});
+document.addEventListener('click', e => { if (e.target.closest('[data-vip-out]')) { try { localStorage.removeItem('bm_vip'); } catch (err) {} render(); } });
 
 /* ---------- newsletter (formularz wysyłany do skrzynki autora) ---------- */
 function newsletterForm(where, topic) {

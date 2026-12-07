@@ -34,6 +34,14 @@ window.RTG_ARCHIWUM = [
 ];
 window.YT_JOIN = 'https://www.youtube.com/@Piotr_Krysiak/join';
 window.PATRONITE = 'https://patronite.pl/krysiak';
+// Wejście do Strefy VIP dla obecnych wspierających (od 7.12.2026).
+// YouTube: członkowie kanału wchodzą od razu przez zakładkę Członkostwo (YouTube sam sprawdza członkostwo).
+// Kod dostępu: przekazywany w poście tylko dla członków i na Patronite. Tu jest wyłącznie skrót SHA-256 kodu, nie sam kod.
+// Zmiana kodu: dopisz nowy skrót do listy (stary usuń, gdy chcesz go unieważnić).
+window.VIP_ACCESS = {
+  ytMembers: 'https://www.youtube.com/@Piotr_Krysiak/membership',
+  hashes: ['5590951bcb84e6340830157020a9ad4ba8dea466f4348bbfb25d273a253d7ee9']
+};
 // Linki płatności Stripe (Payment Links) dla progów: wkleja właściciel z panelu Stripe. Puste = przycisk nieaktywny.
 
 // Książki autora: lista na podstawie katalogu lubimyczytac.pl i wydawnictwa (stan 1.12.2026), do potwierdzenia przez autora.
