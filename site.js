@@ -241,6 +241,67 @@ const vids = t => (t.videos || []).map(v => VIDEOS.find(x => x.id === v.id) ? { 
 const filled = t => PRZ().filter(([k]) => (t.sekcje[k] || []).length);
 const chapters = t => (t.rozdzialy || []).filter(r => r.published !== false);
 const nf = n => Number(n).toLocaleString('pl-PL');
+/* ---------- akta: sygnatura i zbiór informacji zastrzeżonych ---------- */
+const GRP_SYG = { 'Collegium Humanum': 'CH', 'Polskie wątki Epsteina': 'EPS', 'Książki': 'KS', 'Moje sprawy sądowe': 'MS' };
+function sygn(t) {
+  if (t.sygn) return t.sygn;
+  const g = GRP_SYG[t.group] || 'OG', same = allT().filter(x => (GRP_SYG[x.group] || 'OG') === g);
+  return `BM/${g}/${String(same.indexOf(t) + 1).padStart(3, '0')}`;
+}
+const ZB = () => window.ZASTRZEZONE || { meta: {} };
+const zbMeta = t => (ZB().meta || {})[t.id] || null;
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const b64e = u => btoa(String.fromCharCode(...new Uint8Array(u)));
+let ZB_OPEN = null;
+async function zbDecrypt(raw) {
+  const z = ZB(); if (!z.ct) return null;
+  const k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(z.iv) }, k, b64d(z.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function zbUnlock(code) {
+  const z = ZB(); if (!z.ct || !z.keys) return false;
+  const n = 'bezmaski:' + String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(n), 'PBKDF2', false, ['deriveKey']);
+  const kek = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64d(z.salt), iterations: z.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  for (const w of z.keys) {
+    try {
+      const raw = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(w.iv) }, kek, b64d(w.wk));
+      ZB_OPEN = await zbDecrypt(raw);
+      try { localStorage.setItem('bm_zk', b64e(raw)); } catch (e) {}
+      return true;
+    } catch (e) {}
+  }
+  return false;
+}
+async function zbRestore() {
+  try { const k = localStorage.getItem('bm_zk'); if (k && ZB().ct) { ZB_OPEN = await zbDecrypt(b64d(k)); return true; } } catch (e) { try { localStorage.removeItem('bm_zk'); } catch (x) {} }
+  return false;
+}
+const REDACT = [78, 54, 66, 40, 72, 58];
+function zbLockedRows(m) {
+  const n = Math.max(3, Math.min(6, (m && m.n) || 3)), typy = (m && m.typy) || [];
+  return `<ol class="zb-list">${Array.from({ length: n }, (_, i) => `<li><span class="zb-n">DOK. ${String(i + 1).padStart(2, '0')}</span><span class="zb-t">${esc(typy[i] || 'materiał')}</span><span class="redact" style="width:${REDACT[i % REDACT.length]}%" aria-hidden="true"></span></li>`).join('')}</ol>`;
+}
+function zbForm() {
+  return `<form class="vipf zbf" autocomplete="off"><label class="small" for="zbcode">Masz kod dostępu ze Strefy VIP? Wpisz go tutaj.</label><div class="row" style="margin-top:6px"><input id="zbcode" name="code" required placeholder="VIP-XXXX-XXXX" style="flex:1;min-width:170px;padding:12px;font-size:1rem;text-transform:uppercase"><button class="btn gold" type="submit">Otwórz zbiór</button></div><p class="xs faint vipmsg" role="status" style="margin:8px 0 0"></p></form>`;
+}
+function zbHead(t, open) {
+  return `<header class="zb-head"><div><p class="zb-klauzula">KLAUZULA: ZASTRZEŻONE · DOSTĘP: PATRONI I WSPIERAJĄCY</p><h2>Zbiór informacji zastrzeżonych</h2><p class="small muted" style="margin:0">Teczka ${esc(sygn(t))} · ${open ? 'dostęp otwarty na tym urządzeniu' : 'materiały udostępniane tylko wspierającym'}</p></div><span class="stamp ${open ? 'stamp-open' : ''}" aria-hidden="true">${open ? 'UDOSTĘPNIONO' : 'ZASTRZEŻONE'}</span></header>`;
+}
+function zbEntries(list) {
+  if (!list || !list.length) return '<div class="empty">W tej teczce nie ma jeszcze materiałów zastrzeżonych. Pojawią się tutaj, gdy zostaną dodane.</div>';
+  return `<ol class="zb-list zb-open">${list.map((e, i) => `<li><span class="zb-n">DOK. ${String(i + 1).padStart(2, '0')}</span><span class="zb-t">${esc(e.typ || 'materiał')}</span><div class="zb-body"><h3>${esc(e.title)}</h3>${e.when ? `<p class="xs faint" style="margin:0 0 6px">${esc(e.when)}</p>` : ''}${e.text ? String(e.text).split(/\n\s*\n/).map(x => `<p>${esc(x)}</p>`).join('') : ''}${e.url ? `<p style="margin:0"><a class="link" href="${esc(e.url)}" ${ext}>${esc(e.urlTitle || 'Otwórz materiał')}</a></p>` : ''}</div></li>`).join('')}</ol>`;
+}
+function zbSection(t, full) {
+  const m = zbMeta(t), open = !!ZB_OPEN;
+  if (!m && !open && !full) return '';
+  const body = open ? zbEntries((ZB_OPEN || {})[t.id]) : `${zbLockedRows(m)}<div class="zb-gate"><p class="small" style="margin:0 0 12px">${m ? `W zbiorze: ${m.n} ${m.n === 1 ? 'materiał' : m.n < 5 ? 'materiały' : 'materiałów'}.` : ''} Wgląd mają patroni i wspierający kanału Bez Maski, z każdego progu.</p>${full ? zbForm() : ''}<div class="row" style="margin-top:12px">${full ? '' : `<a class="btn gold" href="#/teczka/${t.id}/zastrzezone">Wgląd do zbioru</a>`}<a class="btn ghost" href="#/wesprzyj">Zostań wspierającym</a></div></div>`;
+  return `<section class="zbior ${open ? 'is-open' : ''}">${zbHead(t, open)}${body}${!full && open ? `<div class="row" style="margin-top:12px"><a class="btn ghost sm" href="#/teczka/${t.id}/zastrzezone">Otwórz zbiór na osobnej stronie</a></div>` : ''}</section>`;
+}
+function teczkaZastrzezone(t) {
+  return `<section class="page"><div class="wrap">${tCrumbs(t, 'Zbiór informacji zastrzeżonych')}${zbSection(t, true)}<p class="xs faint" style="margin-top:14px"><a class="link" href="#/teczka/${t.id}">Wróć do okładki teczki</a></p></div></section>`;
+}
 function counters(t) {
   const v = (t.videos || [])[0]; const s = v && window.STATS && window.STATS.videos && window.STATS.videos[v.id];
   if (!s) return '';
@@ -249,7 +310,7 @@ function counters(t) {
 function teczkaCard(t) {
   const v = (t.videos || [])[0];
   return `<a class="card tcard" href="#/teczka/${t.id}">${v ? `<div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"></div>` : t.group === 'Książki' ? `<div class="thumb-wrap"><div class="book-cover tbook" aria-hidden="true"><span>${esc(t.title)}</span><small>PIOTR KRYSIAK</small></div></div>` : '<div class="thumb-wrap"><div class="thumb">TECZKA</div></div>'}
-    <span class="tag">${esc(t.status)}</span>${t.group ? `<p class="eyebrow" style="margin:8px 0 0">${esc(t.group)}</p>` : ''}<h3>${esc(t.title)}</h3></a>`;
+    <span class="tag">${esc(t.status)}</span>${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}${t.group ? `<p class="eyebrow" style="margin:8px 0 0">${esc(t.group)}</p>` : ''}<h3>${esc(t.title)}</h3></a>`;
 }
 function teczki() {
   const T = allT(), groups = [['Collegium Humanum', 'Osiem osobnych teczek. Każda osoba ma własną okładkę, adres i spis treści.'], ['Polskie wątki Epsteina', null], ['Książki', 'Teczki książek autora. Ustalenia opierają się na publikacjach prasowych i katalogowych, z linkami do źródeł.']];
@@ -264,7 +325,7 @@ function tCrumbs(t, last) {
   return `<nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / <a href="#/teczki">Teczki spraw</a> / ${last ? `<a href="#/teczka/${t.id}">${esc(t.title)}</a> / ${esc(last)}` : esc(t.title)}</nav>`;
 }
 function tocList(t) {
-  const items = [...filled(t).map(([k, l]) => ({ href: `#/teczka/${t.id}/${k}`, label: l, kind: 'Przekładka' })), ...chapters(t).map(r => ({ href: `#/teczka/${t.id}/r/${r.slug}`, label: r.title, kind: r.paid ? 'Rozdział dla Klubowiczów' : 'Rozdział' }))];
+  const items = [...filled(t).map(([k, l]) => ({ href: `#/teczka/${t.id}/${k}`, label: l, kind: 'Przekładka' })), ...chapters(t).map(r => ({ href: `#/teczka/${t.id}/r/${r.slug}`, label: r.title, kind: r.paid ? 'Rozdział dla Klubowiczów' : 'Rozdział' })), ...(zbMeta(t) ? [{ href: `#/teczka/${t.id}/zastrzezone`, label: 'Zbiór informacji zastrzeżonych', kind: 'Dla wspierających' }] : [])];
   return items.length ? `<ol class="toc">${items.map((x, i) => `<li><a href="${x.href}"><span class="toc-n">${String(i + 1).padStart(2, '0')}</span><span class="toc-l">${esc(x.label)}</span><span class="toc-k xs faint">${x.kind}</span></a></li>`).join('')}</ol>`
     : '<div class="empty">Spis treści uzupełni się po publikacji pierwszych materiałów.</div>';
 }
@@ -272,10 +333,12 @@ function teczka(id, sub, slug) {
   const t = allT().find(x => x.id === id); if (!t) return notFound();
   if (sub === 'spis') return teczkaSpis(t);
   if (sub === 'r') return teczkaRozdzial(t, slug);
+  if (sub === 'zastrzezone') return teczkaZastrzezone(t);
   if (sub) return teczkaSekcja(t, sub);
   const v = vids(t), main = v[0];
   return `<section class="page"><div class="wrap">${tCrumbs(t)}
-    <article class="cover">
+    <article class="cover dossier">
+      <div class="dossier-bar" aria-label="Metryka teczki"><span>SYGN. ${esc(sygn(t))}</span><span>OSTATNI WPIS ${esc(fmtD(t.updated)).toUpperCase()}</span><span>STATUS: ${esc(t.status).toUpperCase()}</span><span class="dossier-jawne">AKTA JAWNE</span></div>
       <div class="cover-main">
         <p class="eyebrow">${t.group ? esc(t.group) + ' · ' : ''}Teczka sprawy</p>
         <h1>${esc(t.title)}</h1>
@@ -287,6 +350,7 @@ function teczka(id, sub, slug) {
       </div>
       ${main ? `<div class="cover-film">${player(main.id)}<p class="small" style="margin:8px 0 0">${esc(main.title)}</p></div>` : ''}
     </article>
+    ${zbSection(t, false)}
     ${v.length > 1 ? `<h2 style="margin-top:30px">Filmy w tej sprawie</h2><div class="grid g3">${v.map(x => `<a class="card vcard" href="https://www.youtube.com/watch?v=${x.id}" ${ext}><div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${x.id}/hqdefault.jpg" alt="" width="480" height="360"><span class="play" aria-hidden="true">▶</span></div>${x.date ? `<p class="xs faint" style="margin:0 0 4px">${fmtD(x.date)}</p>` : ''}<h3>${esc(x.title)}</h3></a>`).join('')}</div>` : ''}
     ${(t.external || []).length ? `<h2 style="margin-top:30px">Materiały innych redakcji</h2><ul class="srcs">${t.external.map(e => `<li><a class="link" href="${esc(e.url)}" ${ext}>${esc(e.title)}</a> <span class="xs faint">· ${esc(e.outlet)}</span></li>`).join('')}</ul>` : ''}
     <div class="card" style="margin-top:30px"><h3>Obserwuj teczkę</h3><p class="small muted">Bezpłatnie. Wyślemy wiadomość, gdy w tej sprawie pojawi się istotna aktualizacja.</p>${newsletterForm('teczka-' + t.id, t.title)}</div>
@@ -552,10 +616,10 @@ function vip() {
 document.addEventListener('submit', async e => {
   const f = e.target.closest('.vipf'); if (!f) return; e.preventDefault();
   const msg = f.querySelector('.vipmsg');
-  try { const h = await vipHash(f.code.value); if ((VA.hashes || []).includes(h)) { localStorage.setItem('bm_vip', h); render(); window.scrollTo(0, 0); toast('Witaj w Strefie VIP'); } else msg.textContent = 'Ten kod nie pasuje. Sprawdź, czy jest wpisany w całości, albo napisz do redakcji.'; }
+  try { const h = await vipHash(f.code.value); if ((VA.hashes || []).includes(h)) { localStorage.setItem('bm_vip', h); await zbUnlock(f.code.value).catch(() => false); const zb = f.classList.contains('zbf'); render(); if (!zb) window.scrollTo(0, 0); toast(zb ? 'Zbiór otwarty' : 'Witaj w Strefie VIP'); } else msg.textContent = 'Ten kod nie pasuje. Sprawdź, czy jest wpisany w całości, albo napisz do redakcji.'; }
   catch (err) { msg.textContent = 'Nie udało się sprawdzić kodu w tej przeglądarce. Spróbuj w innej albo napisz do redakcji.'; }
 });
-document.addEventListener('click', e => { if (e.target.closest('[data-vip-out]')) { try { localStorage.removeItem('bm_vip'); } catch (err) {} render(); } });
+document.addEventListener('click', e => { if (e.target.closest('[data-vip-out]')) { try { localStorage.removeItem('bm_vip'); localStorage.removeItem('bm_zk'); } catch (err) {} ZB_OPEN = null; render(); } });
 
 /* ---------- newsletter (formularz wysyłany do skrzynki autora) ---------- */
 function newsletterForm(where, topic) {
@@ -803,7 +867,7 @@ async function refreshStats() {
   const changed = JSON.stringify(s) !== JSON.stringify(window.STATS); window.STATS = s;
   if (changed && route().startsWith('teczka/') && !document.querySelector('.cover-film iframe:focus')) { const y = window.scrollY; const c = document.querySelector('.cover-main'); if (c) { const t = allT().find(x => x.id === route().split('/')[1]); const old = c.querySelector('.counters'); const n = t ? counters(t) : ''; if (old) old.outerHTML = n || ''; else if (n) c.querySelector('p:nth-of-type(2)').insertAdjacentHTML('afterend', n); } window.scrollTo(0, y); }
 }
-Promise.all([getJ('data/teczki.json'), getJ('data/stats.json'), getJ('data/radar.json'), getJ('data/news.json')]).then(([t, s, r, n]) => { if (t) window.TECZKI = t; if (s) window.STATS = s; if (r) window.RADAR = r; if (n) window.NEWS = n; render(); });
+Promise.all([getJ('data/teczki.json'), getJ('data/stats.json'), getJ('data/radar.json'), getJ('data/news.json'), getJ('data/zastrzezone.json')]).then(async ([t, s, r, n, z]) => { if (t) window.TECZKI = t; if (s) window.STATS = s; if (r) window.RADAR = r; if (n) window.NEWS = n; if (z) { window.ZASTRZEZONE = z; await zbRestore(); } render(); });
 setInterval(async () => { const n = await getJ('data/news.json'); if (n && JSON.stringify(n) !== JSON.stringify(window.NEWS)) { window.NEWS = n; if (!document.querySelector('iframe:focus, input:focus')) { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 2 * 60 * 1000);
 setInterval(async () => { const r = await getJ('data/radar.json'); if (r && JSON.stringify(r) !== JSON.stringify(window.RADAR)) { window.RADAR = r; if (route() === '' || route() === 'info-dnia') { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 5 * 60 * 1000);
 setInterval(refreshStats, 10 * 60 * 1000);
