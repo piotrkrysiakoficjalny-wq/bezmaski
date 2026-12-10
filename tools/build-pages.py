@@ -24,7 +24,8 @@ os.makedirs(out)
 def page(t):
     url = f"{BASE}/teczki/{t['id']}/"
     grp = t.get('group') or ''
-    title = f"{t['title']} — teczka sprawy · Bez Maski"
+    kind = 'książka Piotra Krysiaka' if grp == 'Książki' else 'teczka sprawy'
+    title = f"{t['title']} — {kind} · Bez Maski"
     desc = short(t.get('lead')) or f"Teczka sprawy {t['title']} w serwisie Bez Maski Piotra Krysiaka."
     vids = t.get('videos') or []
     img = f"https://i.ytimg.com/vi/{vids[0]['id']}/hqdefault.jpg" if vids else f"{BASE}/icons/icon-512.png"
@@ -34,7 +35,7 @@ def page(t):
     h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(desc)}">', h, count=1)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', h, count=1)
     h = re.sub(r'<meta property="og:type" content="[^"]*">', '<meta property="og:type" content="article">', h, count=1)
-    h = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{E(t["title"])} — teczka sprawy">', h, count=1)
+    h = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{E(t["title"])} — {kind}">', h, count=1)
     h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{E(desc)}">', h, count=1)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{img}">', h, count=1)
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": t['title'], "description": desc, "url": url,
