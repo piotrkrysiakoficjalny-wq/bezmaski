@@ -12,6 +12,8 @@ def short(s, n=158):
     return s if len(s) <= n else s[:n].rsplit(' ', 1)[0].rstrip(',;:—-') + '…'
 
 src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+# statyczna treść strony głównej (między <div id="app"> a <!--/app-->) nie trafia do stron teczek
+src = re.sub(r'<div id="app">.*?<!--/app--></div>', '<div id="app"></div>', src, count=1, flags=re.S)
 data = json.load(open(os.path.join(ROOT, 'data', 'teczki.json'), encoding='utf-8'))
 teczki = data['teczki']
 

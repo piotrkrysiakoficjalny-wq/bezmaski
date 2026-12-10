@@ -1,30 +1,30 @@
-<!doctypehtml>
-<HTML Tylko="pl">
-<głowa>
-<meta zestaw znaków=„utf-8”>
-<meta nazwa=„widok” treść=„szerokość=szerokość urządzenia, skala początkowa=1, dopasowanie rzutni=pokrywa”>
-<meta nazwa=„kolor motywu” treść=„#0b0b0c”>
-<tytuł>Bez Maski — jedyny oficjalny serwis Piotra Krysiaka</tytuł>
-<meta nazwa="opis" treść="Jedyny oficjalny serwis Piotra Krysiaka. Bez clickbaitów i medialnej papki. Rzeczywiste newsy i clou tematu. Teczki spraw, Radar i odcinki Piotra Krysiaka.">
-<połączyć wzgl="kanoniczny" href="https://bezmaski.me/">
-<meta nieruchomość=„i: wpisz” treść="strona internetowa">
-<meta nieruchomość=„i: nazwa_witryny” treść="Bez Maski">
-<meta nieruchomość=„i:tytuł” treść="Bez Maski — Piotr Krysiak">
-<meta nieruchomość=„i:opis” treść="Bez clickbaitów i medialnej papki. Rzeczywiste newsy i clou tematu.">
-<meta nieruchomość=„i:adres URL” treść="https://bezmaski.me/">
-<meta nieruchomość=„i:lokalizacja” treść="pl_PL">
-<połączyć wzgl="oczywisty" href="manifest.webmanifest">
-<połączyć wzgl="ikona" href=„ikona.svg” typ=„obraz/svg+xml”>
-<połączyć wzgl="ikona" href=„ikony/ikona-192.png” rozmiary=„192x192” typ=„obraz/png”>
-<połączyć wzgl=„ikona dotknięcia jabłka” href=„ikona-dotyku jabłka.png”>
-<meta nazwa=„obsługuje aplikację mobilną-internetową Apple” treść="Tak">
-<meta nazwa=„obsługuje mobilną aplikację internetową” treść="Tak">
-<meta nazwa=„styl-paska stanu-aplikacji internetowej-mobilnej-Apple” treść="czarny">
-<meta nazwa=„tytuł-aplikacji internetowej-mobilnej-Apple” treść="Bez Maski">
-<połączyć wzgl=„arkusz stylów” href=„styl.css”>
-</głowa>
-<ciało>
-<A klasa=„sr” href="#główny">Przejdź do treści</A>
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<title>Bez Maski — jedyny oficjalny serwis Piotra Krysiaka</title>
+<meta name="description" content="Jedyny oficjalny serwis Piotra Krysiaka. Bez clickbaitów i medialnej papki. Rzeczywiste newsy i clou tematu. Teczki spraw, Radar i odcinki Piotra Krysiaka.">
+<link rel="canonical" href="https://bezmaski.me/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bez Maski">
+<meta property="og:title" content="Bez Maski — Piotr Krysiak">
+<meta property="og:description" content="Bez clickbaitów i medialnej papki. Rzeczywiste newsy i clou tematu.">
+<meta property="og:url" content="https://bezmaski.me/">
+<meta property="og:locale" content="pl_PL">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Bez Maski">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="sr" href="#main">Przejdź do treści</a>
 <div id="app">
 <main id="main">
 <h1>Bez Maski — serwis śledczy Piotra Krysiaka</h1>
@@ -48,14 +48,13 @@
 </ul>
 <p><a href="https://www.youtube.com/@Piotr_Krysiak">Kanał YouTube</a> · <a href="https://patronite.pl/krysiak">Wesprzyj na Patronite</a></p>
 </main>
-</div>
-
-<noskrypt><P styl="wyściółka:20pikseli">Bez Maski wymaga włączonej obsługi JavaScript. Kanał: <A href="https://www.youtube.com/@Piotr_Krysiak">YouTube</A>.</P></noskrypt>
-<scenariusz źródło=„logo.js”></scenariusz>
-<scenariusz źródło=„dane.js”></scenariusz>
-<scenariusz źródło=„filmy.js”></scenariusz>
-<scenariusz źródło=„treść.js”></scenariusz>
-<scenariusz źródło=„site.js”></scenariusz>
-<scenariusz>Jeśli("pracownik serwisu" W nawigator)dodajEventListener("obciążenie",()=>nawigator.pracownik serwisu.rejestr("/sw.js").złapać(()=>{}));</scenariusz>
-</ciało>
-</HTML>
+<!--/app--></div>
+<noscript><p style="padding:20px">Bez Maski wymaga włączonej obsługi JavaScript. Kanał: <a href="https://www.youtube.com/@Piotr_Krysiak">YouTube</a>.</p></noscript>
+<script src="logo.js"></script>
+<script src="data.js"></script>
+<script src="videos.js"></script>
+<script src="content.js"></script>
+<script src="site.js"></script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));</script>
+</body>
+</html>
