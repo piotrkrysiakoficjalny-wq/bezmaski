@@ -324,9 +324,20 @@
       "title": "Michał Kołodziejczak",
       "group": "Collegium Humanum",
       "status": "W toku",
-      "lead": "Teczka w przygotowaniu. Na start: materiał zewnętrzny dotyczący sprawy.",
-      "videos": [],
+      "lead": "Materiał Piotra Krysiaka dla Gońca z 10 czerwca 2025 r. (tekst i wideo) o tym, jak według ustaleń prokuratury wiceminister rolnictwa Michał Kołodziejczak miał załatwiać dyplom w Collegium Humanum. Autor opisuje, powołując się na zeznania co najmniej czterech osób, rolę rekrutera Bernarda K., umowę podpisaną 15 stycznia 2024 r., zaświadczenie ze śląskiej uczelni, które według śledczych było sfałszowane, oraz licencjat obroniony później w Wołominie. Kołodziejczak zaprzecza, by kupił dyplom.",
+      "videos": [
+        {
+          "id": "9-aTEenM4KY",
+          "title": "UJAWNIAMY: TAK KOŁODZIEJCZAK KUPIŁ SOBIE DYPLOM. AFERA COLLEGIUM HUMANUM (Goniec)",
+          "date": "2025-06-10"
+        }
+      ],
       "external": [
+        {
+          "title": "Goniec ujawnia: „ekspresowe” dyplomy ministra Kołodziejczaka (tekst Piotra Krysiaka)",
+          "outlet": "Goniec.pl",
+          "url": "https://goniec.pl/goniec-ujawnia-ekspresowe-dyplomy-ministra-kolodziejczaka-pk-jsch-100625"
+        },
         {
           "title": "UJAWNIAMY: TAK KOŁODZIEJCZAK KUPIŁ SOBIE DYPLOM. AFERA COLLEGIUM HUMANUM",
           "outlet": "Goniec (YouTube)",
@@ -334,15 +345,193 @@
         }
       ],
       "sekcje": {
-        "ustalenia": [],
+        "ustalenia": [
+          {
+            "text": "Według ustaleń Gońca prokuratura dysponuje zeznaniami co najmniej czterech osób, które na różnych uczelniach miały zajmować się załatwianiem dyplomu dla wiceministra rolnictwa Michała Kołodziejczaka.",
+            "date": "2025-06-10",
+            "zrodla": [
+              {
+                "url": "https://goniec.pl/goniec-ujawnia-ekspresowe-dyplomy-ministra-kolodziejczaka-pk-jsch-100625",
+                "title": "Goniec ujawnia: „ekspresowe” dyplomy ministra Kołodziejczaka",
+                "outlet": "Goniec.pl, Piotr Krysiak"
+              }
+            ]
+          },
+          {
+            "text": "Na początku 2024 r. Kołodziejczak miał pytać znajomego, jak szybko „zrobić” dyplom. Zgłosił się do niego Bernard K., jeden ze stałych rekruterów Collegium Humanum.",
+            "date": "2025-06-10",
+            "zrodla": [
+              {
+                "url": "https://goniec.pl/goniec-ujawnia-ekspresowe-dyplomy-ministra-kolodziejczaka-pk-jsch-100625",
+                "title": "Goniec ujawnia: „ekspresowe” dyplomy ministra Kołodziejczaka",
+                "outlet": "Goniec.pl, Piotr Krysiak"
+              }
+            ]
+          },
+          {
+            "text": "15 stycznia 2024 r. Kołodziejczak miał podpisać umowę z Collegium Humanum, a 7 lutego 2024 r. został wpisany na listę studentów kierunku zarządzanie, z indywidualnym tokiem nauczania.",
+            "date": "2025-06-10",
+            "zrodla": [
+              {
+                "url": "https://goniec.pl/goniec-ujawnia-ekspresowe-dyplomy-ministra-kolodziejczaka-pk-jsch-100625",
+                "title": "Goniec ujawnia: „ekspresowe” dyplomy ministra Kołodziejczaka",
+                "outlet": "Goniec.pl, Piotr Krysiak"
+              }
+            ]
+          },
+          {
+            "text": "Teczkę z dokumentami wiceministra i dwóch innych osób przyniósł do rektoratu Bernard K. Według relacji pracownicy polecił wpisać ich do systemu Sokrates. Wszyscy mieli dostać licencjaty z zarządzania w czerwcu, po kilku miesiącach „studiowania”, a oceny z obrony miały być wpisane „z głowy”.",
+            "date": "2025-06-10",
+            "zrodla": [
+              {
+                "url": "https://goniec.pl/goniec-ujawnia-ekspresowe-dyplomy-ministra-kolodziejczaka-pk-jsch-100625",
+                "title": "Goniec ujawnia: „ekspresowe” dyplomy ministra Kołodziejczaka",
+                "outlet": "Goniec.pl, Piotr Krysiak"
+              }
+            ]
+          },
+          {
+            "text": "W teczce było zaświadczenie ze śląskiej uczelni o sześciu semestrach studiów, z podpisem Bazylego N. jako rektora. Bazyli N. był rektorem tylko w latach 2012–2014, a według zeznań Bernarda K. dokument powstał w 2024 r., a nie w 2017 r. Kołodziejczak nie figuruje w systemie POL-on jako student tej uczelni.",
+            "date": "2025-06-10",
+            "zrodla": [
+              {
+                "url": "https://goniec.pl/goniec-ujawnia-ekspresowe-dyplomy-ministra-kolodziejczaka-pk-jsch-100625",
+                "title": "Goniec ujawnia: „ekspresowe” dyplomy ministra Kołodziejczaka",
+                "outlet": "Goniec.pl, Piotr Krysiak"
+              }
+            ]
+          },
+          {
+            "text": "Bernard K. zeznał, że Kołodziejczak przekazał mu 5 tys. zł jako pierwszą ratę czesnego, miał otrzymać dyplom bez studiowania, a zaświadczenie ze śląskiej uczelni było sfałszowane. Według Bernarda K. Kołodziejczak wiedział o zaświadczeniu i „nie miał żadnych obiekcji”.",
+            "date": "2025-06-10",
+            "zrodla": [
+              {
+                "url": "https://goniec.pl/goniec-ujawnia-ekspresowe-dyplomy-ministra-kolodziejczaka-pk-jsch-100625",
+                "title": "Goniec ujawnia: „ekspresowe” dyplomy ministra Kołodziejczaka",
+                "outlet": "Goniec.pl, Piotr Krysiak"
+              }
+            ]
+          },
+          {
+            "text": "Według śledczych Kołodziejczak miał zapłacić łącznie 14 tys. zł za studia oraz ok. 4 tys. zł Bernardowi K. za dodatkową pomoc. Dyplomu Collegium Humanum nie uzyskał, bo w lutym 2024 r. zatrzymano rektora Pawła C.",
+            "date": "2025-06-10",
+            "zrodla": [
+              {
+                "url": "https://goniec.pl/goniec-ujawnia-ekspresowe-dyplomy-ministra-kolodziejczaka-pk-jsch-100625",
+                "title": "Goniec ujawnia: „ekspresowe” dyplomy ministra Kołodziejczaka",
+                "outlet": "Goniec.pl, Piotr Krysiak"
+              }
+            ]
+          },
+          {
+            "text": "Później Kołodziejczak miał obronić licencjat w Wyższej Szkole Nauk Prawnych i Administracji w Wołominie. Bernard K. twierdzi, że składał za niego dokumenty, pisał prace zaliczeniowe i był na jego egzaminie licencjackim. Następnie Kołodziejczak zapisał się na studia magisterskie w Pedagogium, gdzie rektorem był Bernard K.",
+            "date": "2025-06-10",
+            "zrodla": [
+              {
+                "url": "https://goniec.pl/goniec-ujawnia-ekspresowe-dyplomy-ministra-kolodziejczaka-pk-jsch-100625",
+                "title": "Goniec ujawnia: „ekspresowe” dyplomy ministra Kołodziejczaka",
+                "outlet": "Goniec.pl, Piotr Krysiak"
+              }
+            ]
+          }
+        ],
         "dokumenty": [],
-        "chronologia": [],
-        "stanowiska": [],
+        "chronologia": [
+          {
+            "when": "15 stycznia 2024",
+            "text": "Kołodziejczak podpisuje umowę z Collegium Humanum (według ustaleń Gońca).",
+            "zrodla": [
+              {
+                "url": "https://goniec.pl/goniec-ujawnia-ekspresowe-dyplomy-ministra-kolodziejczaka-pk-jsch-100625",
+                "title": "Goniec ujawnia: „ekspresowe” dyplomy ministra Kołodziejczaka",
+                "outlet": "Goniec.pl, Piotr Krysiak"
+              }
+            ]
+          },
+          {
+            "when": "7 lutego 2024",
+            "text": "Wpis na listę studentów Collegium Humanum.",
+            "zrodla": [
+              {
+                "url": "https://goniec.pl/goniec-ujawnia-ekspresowe-dyplomy-ministra-kolodziejczaka-pk-jsch-100625",
+                "title": "Goniec ujawnia: „ekspresowe” dyplomy ministra Kołodziejczaka",
+                "outlet": "Goniec.pl, Piotr Krysiak"
+              }
+            ]
+          },
+          {
+            "when": "luty 2024",
+            "text": "Zatrzymanie rektora Collegium Humanum Pawła C.; dyplom CH nie zostaje wydany.",
+            "zrodla": [
+              {
+                "url": "https://goniec.pl/goniec-ujawnia-ekspresowe-dyplomy-ministra-kolodziejczaka-pk-jsch-100625",
+                "title": "Goniec ujawnia: „ekspresowe” dyplomy ministra Kołodziejczaka",
+                "outlet": "Goniec.pl, Piotr Krysiak"
+              }
+            ]
+          },
+          {
+            "when": "10 czerwca 2025",
+            "text": "Publikacja tekstu i materiału wideo Piotra Krysiaka w Gońcu.",
+            "zrodla": [
+              {
+                "url": "https://goniec.pl/goniec-ujawnia-ekspresowe-dyplomy-ministra-kolodziejczaka-pk-jsch-100625",
+                "title": "Goniec ujawnia: „ekspresowe” dyplomy ministra Kołodziejczaka",
+                "outlet": "Goniec.pl, Piotr Krysiak"
+              }
+            ]
+          },
+          {
+            "when": "11 czerwca 2025",
+            "text": "Kołodziejczak w Polsat News zaprzecza, by kupił dyplom.",
+            "zrodla": [
+              {
+                "url": "https://www.bankier.pl/wiadomosc/Michal-Kolodziejczak-kupil-dyplom-w-Collegium-Humanum-Wiceminister-W-calej-aferze-czuje-sie-bardziej-ofiara-8958940.html",
+                "title": "Michał Kołodziejczak kupił dyplom w Collegium Humanum? Wiceminister: W całej aferze czuje się bardziej ofiarą",
+                "outlet": "Bankier.pl / PAP"
+              }
+            ]
+          },
+          {
+            "when": "grudzień 2026",
+            "text": "Do Sejmu trafia wniosek prokuratury o uchylenie immunitetu posła Kołodziejczaka w sprawie dyplomów.",
+            "zrodla": [
+              {
+                "url": "https://www.rmf24.pl/fakty/polityka/news-nielegalne-dyplomy-i-lapowki-trzy-nowe-wnioski-o-uchylenie-i,nIdn,1027245",
+                "title": "Nielegalne dyplomy i łapówki. Trzy nowe wnioski o uchylenie immunitetów poselskich",
+                "outlet": "RMF24"
+              }
+            ]
+          }
+        ],
+        "stanowiska": [
+          {
+            "text": "Michał Kołodziejczak: „Nie kupowałem żadnego dyplomu, nic takiego nie miało miejsca”. Twierdzi, że dyplom uzyskał, zdając egzamin, i nigdy go do niczego nie wykorzystał; mówi, że w tej aferze czuje się bardziej ofiarą.",
+            "zrodla": [
+              {
+                "url": "https://www.bankier.pl/wiadomosc/Michal-Kolodziejczak-kupil-dyplom-w-Collegium-Humanum-Wiceminister-W-calej-aferze-czuje-sie-bardziej-ofiara-8958940.html",
+                "title": "Wiceminister: W całej aferze czuje się bardziej ofiarą",
+                "outlet": "Bankier.pl / PAP"
+              }
+            ]
+          },
+          {
+            "text": "W rozmowie z Gońcem przed publikacją Kołodziejczak dwukrotnie zaprzeczył, by studiował w Collegium Humanum. Poprosił o godzinę na kompleksowe wyjaśnienie, ale potem się nie odezwał.",
+            "date": "2025-06-10",
+            "zrodla": [
+              {
+                "url": "https://goniec.pl/goniec-ujawnia-ekspresowe-dyplomy-ministra-kolodziejczaka-pk-jsch-100625",
+                "title": "Goniec ujawnia: „ekspresowe” dyplomy ministra Kołodziejczaka",
+                "outlet": "Goniec.pl, Piotr Krysiak"
+              }
+            ]
+          }
+        ],
         "transkrypcje": []
       },
       "rozdzialy": [],
       "zrodla": [],
-      "updated": "2026-12-05",
+      "updated": "2026-12-10",
       "own": false
     },
     {
@@ -402,25 +591,153 @@
       "title": "Julia Dybowska",
       "group": "Polskie wątki Epsteina",
       "status": "W toku",
-      "lead": "Materiały Bez Maski dotyczące Julii Dybowskiej w polskich wątkach sprawy Epsteina.",
+      "lead": "We wrześniu 2025 r. Piotr Krysiak pokazał w Bez Maski niepublikowane wcześniej zdjęcie, na którym obok Ghislaine Maxwell widać Julię Dybowską, partnerkę brytyjsko-irańskiego miliardera Roberta Tchenguiza, oraz niezidentyfikowanego mężczyznę w smokingu. Potem omówił je w Gońcu w rozmowie z Januszem Schwertnerem. Autor opisuje znane powiązania rodziny Maxwellów z braćmi Tchenguizami i stawia pytania o kontekst zdjęcia. Zaznacza, że nie stawia Dybowskiej żadnych zarzutów.",
       "videos": [
         {
           "id": "qeYg8IZSrBg",
-          "title": "Co łączy Julię Dybowską z rekruterką  Epsteina?",
-          "date": null
+          "title": "Co łączy Julię Dybowską z rekruterką Epsteina?",
+          "date": "2025-09-22"
+        },
+        {
+          "id": "y9Ppa_cZj8A",
+          "title": "UJAWNIAMY: ZNANA MODELKA I TAJEMNICZE ZDJĘCIE. PIERWSZY POLSKI ŚLAD W AFERZE EPSTEINA (Goniec, rozmowa z Januszem Schwertnerem)",
+          "date": "2025-09-28"
         }
       ],
-      "external": [],
+      "external": [
+        {
+          "title": "Polska modelka z Ghislaine Maxwell. Czy to przypadkowe spotkanie, czy ma związek z aferą Epsteina? (tekst Piotra Krysiaka)",
+          "outlet": "Pressmania",
+          "url": "https://pressmania.pl/polska-modelka-z-ghislaine-maxwell-czy-to-przypadkowe-spotkanie-czy-ma-zwiazek-z-afera-epsteina"
+        }
+      ],
       "sekcje": {
-        "ustalenia": [],
+        "ustalenia": [
+          {
+            "text": "Piotr Krysiak jako pierwszy pokazał w Bez Maski niepublikowane wcześniej zdjęcie, na którym obok Ghislaine Maxwell widać Julię Dybowską oraz mężczyznę w smokingu, którego tożsamości nie udało się ustalić.",
+            "date": "2025-09-22",
+            "zrodla": [
+              {
+                "url": "https://www.youtube.com/watch?v=qeYg8IZSrBg",
+                "title": "Co łączy Julię Dybowską z rekruterką Epsteina?",
+                "outlet": "Bez Maski, 22.09.2025"
+              },
+              {
+                "url": "https://www.youtube.com/watch?v=y9Ppa_cZj8A",
+                "title": "UJAWNIAMY: ZNANA MODELKA I TAJEMNICZE ZDJĘCIE",
+                "outlet": "Goniec, rozmowa z Januszem Schwertnerem, 28.09.2025"
+              }
+            ]
+          },
+          {
+            "text": "Według analizy autora zdjęcie zrobiono na przyjęciu w Wielkiej Brytanii, najpewniej w latach 2014–2018. Wskazują na to oświetlenie, refleksy fleszy i stroje.",
+            "date": "2025-09-28",
+            "zrodla": [
+              {
+                "url": "https://www.youtube.com/watch?v=y9Ppa_cZj8A",
+                "title": "UJAWNIAMY: ZNANA MODELKA I TAJEMNICZE ZDJĘCIE",
+                "outlet": "Goniec, rozmowa z Januszem Schwertnerem, 28.09.2025"
+              }
+            ]
+          },
+          {
+            "text": "Dybowska jest partnerką Roberta Tchenguiza, brytyjsko-irańskiego biznesmena. Robert Maxwell, ojciec Ghislaine, robił interesy z braćmi Robertem i Vincentem Tchenguizami, a w ich biurze pracował później Kevin Maxwell, brat Ghislaine.",
+            "date": "2025-09-28",
+            "zrodla": [
+              {
+                "url": "https://www.youtube.com/watch?v=qeYg8IZSrBg",
+                "title": "Co łączy Julię Dybowską z rekruterką Epsteina?",
+                "outlet": "Bez Maski, 22.09.2025"
+              },
+              {
+                "url": "https://www.youtube.com/watch?v=y9Ppa_cZj8A",
+                "title": "UJAWNIAMY: ZNANA MODELKA I TAJEMNICZE ZDJĘCIE",
+                "outlet": "Goniec, rozmowa z Januszem Schwertnerem, 28.09.2025"
+              }
+            ]
+          },
+          {
+            "text": "Autor podkreśla, że Julia Dybowska nie pojawiła się w żadnej z afer opisanych w jego książkach o „dziewczynach z Dubaju”. Sprawdzał to po publikacji pierwszej książki w 2018 r., gdy często o nią pytano.",
+            "date": "2025-09-28",
+            "zrodla": [
+              {
+                "url": "https://www.youtube.com/watch?v=y9Ppa_cZj8A",
+                "title": "UJAWNIAMY: ZNANA MODELKA I TAJEMNICZE ZDJĘCIE",
+                "outlet": "Goniec, rozmowa z Januszem Schwertnerem, 28.09.2025"
+              }
+            ]
+          },
+          {
+            "text": "Jak zaznacza autor, samo zdjęcie nie przesądza o niczym i może być przypadkowe. Otwarte pozostają pytania, skąd pochodzi i co Dybowska wiedziała o otoczeniu Maxwell i Epsteina.",
+            "date": "2025-09-28",
+            "zrodla": [
+              {
+                "url": "https://www.youtube.com/watch?v=y9Ppa_cZj8A",
+                "title": "UJAWNIAMY: ZNANA MODELKA I TAJEMNICZE ZDJĘCIE",
+                "outlet": "Goniec, rozmowa z Januszem Schwertnerem, 28.09.2025"
+              }
+            ]
+          }
+        ],
         "dokumenty": [],
-        "chronologia": [],
-        "stanowiska": [],
+        "chronologia": [
+          {
+            "when": "22 września 2025",
+            "text": "Pierwsza publikacja zdjęcia i materiału na kanale Bez Maski.",
+            "zrodla": [
+              {
+                "url": "https://www.youtube.com/watch?v=qeYg8IZSrBg",
+                "title": "Co łączy Julię Dybowską z rekruterką Epsteina?",
+                "outlet": "Bez Maski, 22.09.2025"
+              }
+            ]
+          },
+          {
+            "when": "28 września 2025",
+            "text": "Piotr Krysiak omawia zdjęcie w Gońcu w rozmowie z Januszem Schwertnerem.",
+            "zrodla": [
+              {
+                "url": "https://www.youtube.com/watch?v=y9Ppa_cZj8A",
+                "title": "UJAWNIAMY: ZNANA MODELKA I TAJEMNICZE ZDJĘCIE",
+                "outlet": "Goniec, rozmowa z Januszem Schwertnerem, 28.09.2025"
+              }
+            ]
+          }
+        ],
+        "stanowiska": [
+          {
+            "text": "Autor: „Nic nie zarzucam” Julii Dybowskiej. Zadzwonił do niej, żeby zapytać o kontekst zdjęcia.",
+            "date": "2025-09-28",
+            "zrodla": [
+              {
+                "url": "https://www.youtube.com/watch?v=y9Ppa_cZj8A",
+                "title": "UJAWNIAMY: ZNANA MODELKA I TAJEMNICZE ZDJĘCIE",
+                "outlet": "Goniec, rozmowa z Januszem Schwertnerem, 28.09.2025"
+              }
+            ]
+          },
+          {
+            "text": "Julia Dybowska: autor zadzwonił do niej z prośbą o komentarz; do dnia publikacji nie odniosła się do zdjęcia.",
+            "date": "2025-09-28",
+            "zrodla": [
+              {
+                "url": "https://www.youtube.com/watch?v=y9Ppa_cZj8A",
+                "title": "UJAWNIAMY: ZNANA MODELKA I TAJEMNICZE ZDJĘCIE",
+                "outlet": "Goniec, rozmowa z Januszem Schwertnerem, 28.09.2025"
+              },
+              {
+                "url": "https://pressmania.pl/polska-modelka-z-ghislaine-maxwell-czy-to-przypadkowe-spotkanie-czy-ma-zwiazek-z-afera-epsteina",
+                "title": "Polska modelka z Ghislaine Maxwell",
+                "outlet": "Pressmania, tekst Piotra Krysiaka"
+              }
+            ]
+          }
+        ],
         "transkrypcje": []
       },
       "rozdzialy": [],
       "zrodla": [],
-      "updated": "2026-12-05",
+      "updated": "2026-12-10",
       "own": false
     },
     {
