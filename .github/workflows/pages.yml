@@ -1,6 +1,6 @@
 name: Strony teczek i mapa witryny
 on:
-  push: { branches: [main], paths: ['data/teczki.json', 'index.html', 'tools/build-pages.py'] }
+  push: { branches: [main], paths: ['data/teczki.json', 'data/huby.json', 'index.html', 'tools/build-pages.py'] }
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: pages-build, cancel-in-progress: false }

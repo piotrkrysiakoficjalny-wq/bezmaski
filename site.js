@@ -317,7 +317,7 @@ function teczki() {
   const known = groups.map(g => g[0]).concat('Moje sprawy sądowe'), rest = T.filter(t => !known.includes(t.group)), own = T.filter(t => t.group === 'Moje sprawy sądowe');
   const grid = a => `<div class="grid g4">${a.map(teczkaCard).join('')}</div>`;
   return page('Teczki spraw', 'Teczki spraw', 'Każda teczka to żywe archiwum sprawy: ustalenia, dokumenty, chronologia, stanowiska stron i transkrypcje. Materiał się kończy. Sprawa trwa.', `
-    ${groups.filter(([g]) => T.some(t => t.group === g)).map(([g, d]) => `<h2 class="grp">${g}</h2>${d ? `<p class="small muted">${d}</p>` : ''}${grid(T.filter(t => t.group === g))}`).join('')}
+    ${groups.filter(([g]) => T.some(t => t.group === g)).map(([g, d]) => `<h2 class="grp">${g}</h2>${d ? `<p class="small muted">${d}</p>` : ''}${hubFor(g) ? `<p class="small"><a class="link" href="/teczki/${hubFor(g).id}/">Przegląd wątku: ${esc(hubFor(g).title)} →</a></p>` : ''}${grid(T.filter(t => t.group === g))}`).join('')}
     <h2 class="grp">Pozostałe teczki</h2>${grid(rest)}
     ${own.length ? `<h2 class="grp">Moje sprawy sądowe</h2><p class="small muted">Sprawy, w których autor jest stroną. Pełna lista w dziale <a class="link" href="#/procesy">Moje sprawy sądowe</a>.</p>${grid(own)}` : ''}`);
 }
@@ -836,6 +836,25 @@ document.addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(url); s.textContent = 'Skopiowano adres'; } catch { prompt('Adres do skopiowania', url); }
 });
 if (pushOn() && localStorage.getItem('bm_push') === '1') osLoad().catch(() => {});
+
+/* ---------- strony zbiorcze wątków (dane: data/huby.json) ---------- */
+function hubFor(g) { return (window.HUBY || []).find(u => u.group === g); }
+function watek(id) {
+  const u = (window.HUBY || []).find(x => x.id === id);
+  if (!u) return notFound();
+  const T = allT(), os = (u.osoby || []).map(o => [o, T.find(t => t.id === o.teczka)]).filter(x => x[1]);
+  const mats = (u.materialy || []).slice().sort((a, b) => a.date < b.date ? 1 : -1);
+  const ak = a => `<p>${esc(a.t)}</p>${(a.zrodla || []).length ? `<p class="xs faint" style="margin-top:-6px">Źródła: ${a.zrodla.map(z => `<a class="link" href="${esc(z[1])}" target="_blank" rel="noopener">${esc(z[0])}</a>`).join(' · ')}</p>` : ''}`;
+  const sek = s => `<h2 class="grp">${esc(s.h2)}</h2>${(s.akapity || []).map(ak).join('')}${s.lista ? `<ul class="hub-chrono">${s.lista.map(l => `<li><strong>${esc(l[0])}</strong> — <a class="link" href="${esc(l[2])}" target="_blank" rel="noopener">${esc(l[1])}</a></li>`).join('')}</ul>` : ''}`;
+  const after = tid => (u.sekcje || []).filter(s => s.po === tid).map(sek).join('');
+  return `<section class="page"><div class="wrap"><nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / <a href="#/teczki">Teczki spraw</a> / ${esc(u.title)}</nav>
+    <p class="eyebrow">Przegląd wątku</p><h1>${esc(u.title)}</h1><p class="lead">${esc(u.lead)}</p>
+    ${os.map(([o, t]) => `<h2 class="grp"><a href="#/teczka/${t.id}">${esc(o.h2 || t.title)}</a></h2>${o.akapity ? o.akapity.map(ak).join('') : `<p>${esc(o.text)}</p>`}<p class="small"><a class="link" href="#/teczka/${t.id}">Otwórz teczkę: ${esc(t.title)} →</a></p>${after(o.teczka)}`).join('')}
+    <h2 class="grp">Odcinki i materiały</h2>
+    <div class="grid g4">${mats.map(m => `<a class="card vcard" href="https://www.youtube.com/watch?v=${m.id}" target="_blank" rel="noopener"><div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${m.id}/hqdefault.jpg" alt="" width="480" height="360"><span class="play" aria-hidden="true">▶</span></div><p class="xs faint" style="margin:0 0 4px">${fmtD(m.date)} · ${esc(m.outlet || '')}</p><h3>${esc(m.title)}</h3></a>`).join('')}</div>
+    ${u.cta ? `<div class="card" style="margin-top:24px"><p>${esc(u.cta)}</p><p><a class="btn primary" href="#/wesprzyj">Dołącz do wspierających</a></p></div>` : ''}
+  </div></section>`;
+}
 /* ---------- router ---------- */
 function route() { return (location.hash.replace(/^#\/?/, '') || window.BM_ROUTE || '').split('?')[0]; }
 function render() {
@@ -851,10 +870,12 @@ function render() {
   else if (p[0] === 'tylko-u-nas') html = tylko(p[1]);
   else if (p[0] === 'na-biezaco') html = naBiezaco(p[1]);
   else if (p[0] === 'na-zywo') html = naZywo();
+  else if (p[0] === 'watek') html = watek(p[1]);
   else html = (views[p[0]] || notFound)();
   $('#app').innerHTML = header(p[0]) + `<div class="with-side"><aside class="side" aria-label="Menu i wiadomości">${sideMenu(p[0])}${PASEK || newsList(1).length ? sideFeed() : ''}</aside><main id="main">${html}</main></div>` + footer() + fontPill();
   { const m = document.querySelector('.mast'); if (m) document.documentElement.style.setProperty('--mast-h', m.offsetHeight + 'px'); }
   const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-biezaco': 'NA BIEŻĄCO', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — jedyny oficjalny serwis Piotra Krysiaka', rentgen: 'RTG LIVE — Rentgen na żywo', 'info-dnia': 'Info dnia', teczki: 'Teczki spraw', wideo: 'Bez Maski — odcinki', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu' };
+  if (p[0] === 'watek') { const u = (window.HUBY || []).find(x => x.id === p[1]); document.title = (u ? (u.seoTitle || u.title) : 'Wątek') + ' · Bez Maski'; return; }
   if (p[0] === 'teczka') { const t = allT().find(x => x.id === p[1]); document.title = (t ? t.title + (t.group === 'Książki' ? ' — książka Piotra Krysiaka' : ' — teczka sprawy') : 'Teczka') + ' · Bez Maski'; return; }
   document.title = p[0] === '' ? titles[''] : (titles[p[0]] || 'Bez Maski') + ' · Bez Maski';
 }
@@ -867,7 +888,7 @@ async function refreshStats() {
   const changed = JSON.stringify(s) !== JSON.stringify(window.STATS); window.STATS = s;
   if (changed && route().startsWith('teczka/') && !document.querySelector('.cover-film iframe:focus')) { const y = window.scrollY; const c = document.querySelector('.cover-main'); if (c) { const t = allT().find(x => x.id === route().split('/')[1]); const old = c.querySelector('.counters'); const n = t ? counters(t) : ''; if (old) old.outerHTML = n || ''; else if (n) c.querySelector('p:nth-of-type(2)').insertAdjacentHTML('afterend', n); } window.scrollTo(0, y); }
 }
-Promise.all([getJ('data/teczki.json'), getJ('data/stats.json'), getJ('data/radar.json'), getJ('data/news.json'), getJ('data/zastrzezone.json')]).then(async ([t, s, r, n, z]) => { if (t) window.TECZKI = t; if (s) window.STATS = s; if (r) window.RADAR = r; if (n) window.NEWS = n; if (z) { window.ZASTRZEZONE = z; await zbRestore(); } render(); });
+Promise.all([getJ('data/teczki.json'), getJ('data/stats.json'), getJ('data/radar.json'), getJ('data/news.json'), getJ('data/zastrzezone.json'), getJ('data/huby.json')]).then(async ([t, s, r, n, z, hb]) => { if (hb) window.HUBY = hb.huby || []; if (t) window.TECZKI = t; if (s) window.STATS = s; if (r) window.RADAR = r; if (n) window.NEWS = n; if (z) { window.ZASTRZEZONE = z; await zbRestore(); } render(); });
 setInterval(async () => { const n = await getJ('data/news.json'); if (n && JSON.stringify(n) !== JSON.stringify(window.NEWS)) { window.NEWS = n; if (!document.querySelector('iframe:focus, input:focus')) { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 2 * 60 * 1000);
 setInterval(async () => { const r = await getJ('data/radar.json'); if (r && JSON.stringify(r) !== JSON.stringify(window.RADAR)) { window.RADAR = r; if (route() === '' || route() === 'info-dnia') { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 5 * 60 * 1000);
 setInterval(refreshStats, 10 * 60 * 1000);

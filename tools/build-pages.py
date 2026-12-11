@@ -74,6 +74,50 @@ def index():
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(h)
     return BASE + '/teczki/', None
 urls.insert(1, index())
+
+# strony zbiorcze wątków (data/huby.json): /teczki/<id>/ z treścią widoczną bez JavaScript
+hp = os.path.join(ROOT, 'data', 'huby.json')
+huby = json.load(open(hp, encoding='utf-8')).get('huby', []) if os.path.exists(hp) else []
+TM = {t['id']: t for t in teczki}
+def hub(u):
+    url = f"{BASE}/teczki/{u['id']}/"
+    title = f"{u.get('seoTitle') or u['title']} · Bez Maski"
+    desc = short(u.get('lead'))
+    h = src.replace('<head>', '<head>\n<base href="/">', 1)
+    h = re.sub(r'<title>.*?</title>', f'<title>{E(title)}</title>', h, count=1, flags=re.S)
+    h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(desc)}">', h, count=1)
+    h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', h, count=1)
+    h = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{E(u["title"])}">', h, count=1)
+    h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{E(desc)}">', h, count=1)
+    h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', h, count=1)
+    os_ = [o for o in u.get('osoby', []) if o.get('teczka') in TM]
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": u['title'], "description": desc, "url": url, "inLanguage": "pl",
+          "isPartOf": {"@type": "WebSite", "name": "Bez Maski", "url": BASE + "/"}, "author": {"@type": "Person", "name": "Piotr Krysiak"},
+          "hasPart": [{"@type": "WebPage", "name": TM[o['teczka']]['title'], "url": f"{BASE}/teczki/{o['teczka']}/"} for o in os_]}
+    h = h.replace('</head>', f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>', 1)
+    body = ['<main id="main" style="max-width:780px;margin:0 auto;padding:24px 18px">',
+            '<p><a href="/">Bez Maski</a> / <a href="/teczki/">Teczki spraw</a></p>', f'<h1>{E(u["title"])}</h1>', f'<p>{E(u.get("lead"))}</p>']
+    def ak(a):
+        z = a.get('zrodla') or []
+        return f'<p>{E(a["t"])}</p>' + ('<p><small>Źródła: ' + ' · '.join(f'<a href="{E(x[1])}">{E(x[0])}</a>' for x in z) + '</small></p>' if z else '')
+    def sek(s):
+        r = f'<h2>{E(s["h2"])}</h2>' + ''.join(ak(a) for a in s.get('akapity', []))
+        if s.get('lista'): r += '<ul>' + ''.join(f'<li>{E(l[0])} — <a href="{E(l[2])}">{E(l[1])}</a></li>' for l in s['lista']) + '</ul>'
+        return r
+    for o in os_:
+        paras = ''.join(ak(a) for a in o['akapity']) if o.get('akapity') else f'<p>{E(o.get("text"))}</p>'
+        body.append(f'<h2><a href="/teczki/{E(o["teczka"])}/">{E(o.get("h2") or TM[o["teczka"]]["title"])}</a></h2>{paras}' + ''.join(sek(s) for s in u.get('sekcje', []) if s.get('po') == o['teczka']))
+    if u.get('materialy'):
+        body.append('<h2>Odcinki i materiały</h2><ul>' + ''.join(f'<li>{E(m["date"])} — <a href="https://www.youtube.com/watch?v={E(m["id"])}">{E(m["title"])}</a> ({E(m.get("outlet"))})</li>' for m in u['materialy']) + '</ul>')
+    body.append('</main>')
+    h = h.replace('<div id="app"></div>', '<div id="app">' + ''.join(body) + '</div>', 1)
+    h = h.replace('<script src="logo.js"></script>', f'<script>window.BM_ROUTE="watek/{u["id"]}";</script>\n<script src="logo.js"></script>', 1)
+    d = os.path.join(out, u['id']); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(h)
+    return url, datetime.date.today().isoformat()
+for u in huby:
+    if u['id'] in TM: continue
+    urls.insert(1, hub(u))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u, d in urls: sm.append(f'  <url><loc>{u}</loc>' + (f'<lastmod>{d}</lastmod>' if d else '') + '</url>')
 sm.append('</urlset>')
