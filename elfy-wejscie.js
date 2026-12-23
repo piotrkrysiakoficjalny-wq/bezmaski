@@ -1,0 +1,124 @@
+/* Bez Maski: świąteczny klip na wejściu.
+   Wgraj obok: elfy-koperta.mp4 i elfy-start.jpg.
+   W <head> strony dodaj: <script src="/elfy-wejscie.js"></script>
+   Podgląd w każdej chwili: https://bezmaski.me/?elfy=1 */
+(function () {
+  'use strict';
+  var FILM = '/elfy-koperta.mp4';
+  var KADR = '/elfy-start.jpg';
+  var OD = Date.parse('2026-12-24T00:00:00+01:00');
+  var DO = Date.parse('2027-01-07T00:00:00+01:00'); // ostatni dzień: 6 stycznia
+  var KLUCZ = 'bezmaski-elfy-2026';
+
+  var podglad = /[?&]elfy=1(&|$)/.test(location.search);
+  if (!podglad) {
+    var teraz = Date.now();
+    if (teraz < OD || teraz >= DO) return;
+    // tylko strona główna, nie linki do konkretnych akt i filmów
+    if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+    if (location.hash && location.hash !== '#' && location.hash !== '#/') return;
+    try { if (localStorage.getItem(KLUCZ)) return; } catch (e) {}
+  }
+
+  var html = document.documentElement;
+  var staryOverflow = html.style.overflow;
+  var zamkniete = false, ruszyl = false, straznik;
+
+  function el(tag, styl, tekst) {
+    var x = document.createElement(tag);
+    for (var k in styl) x.style[k] = styl[k];
+    if (tekst) x.textContent = tekst;
+    return x;
+  }
+  function guzik(tekst, tlo, kolor) {
+    var b = el('button', {
+      font: '700 20px/1.2 system-ui, -apple-system, Arial, sans-serif',
+      minHeight: '56px', padding: '14px 24px', borderRadius: '28px',
+      border: '2px solid #fff', background: tlo, color: kolor, cursor: 'pointer'
+    }, tekst);
+    b.type = 'button';
+    return b;
+  }
+
+  var okno = el('div', {
+    position: 'fixed', top: '0', left: '0', right: '0', bottom: '0', zIndex: '2147483647',
+    background: '#000', opacity: '1', transition: 'opacity .7s ease'
+  });
+  okno.setAttribute('role', 'dialog');
+  okno.setAttribute('aria-modal', 'true');
+  okno.setAttribute('aria-label', 'Świąteczna niespodzianka Bez Maski');
+
+  var film = el('video', { position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', objectFit: 'contain' });
+  film.muted = true;
+  film.setAttribute('muted', '');
+  film.setAttribute('playsinline', '');
+  film.preload = 'auto';
+  film.poster = KADR;
+  film.src = FILM;
+
+  var pasek = el('div', {
+    position: 'absolute', left: '0', right: '0', bottom: 'calc(20px + env(safe-area-inset-bottom, 0px))',
+    display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center', padding: '0 16px'
+  });
+  var dzwiek = guzik('Włącz dźwięk', '#fff', '#111');
+  var pomin = guzik('Pomiń', 'rgba(0,0,0,.75)', '#fff');
+  pasek.appendChild(dzwiek);
+  pasek.appendChild(pomin);
+  okno.appendChild(film);
+  okno.appendChild(pasek);
+
+  function klawisz(e) {
+    if (e.key === 'Escape') { zamknij(true); return; }
+    if (e.key === 'Tab') { // fokus zostaje w oknie
+      e.preventDefault();
+      var widoczny = dzwiek.style.display !== 'none';
+      (widoczny && document.activeElement !== dzwiek ? dzwiek : pomin).focus();
+    }
+  }
+  function zamknij(zapamietaj) {
+    if (zamkniete) return;
+    zamkniete = true;
+    clearTimeout(straznik);
+    if (zapamietaj && !podglad) { try { localStorage.setItem(KLUCZ, '1'); } catch (e) {} }
+    document.removeEventListener('keydown', klawisz, true);
+    film.pause();
+    html.style.overflow = staryOverflow;
+    okno.style.pointerEvents = 'none';
+    okno.style.opacity = '0';
+    setTimeout(function () {
+      if (okno.parentNode) okno.parentNode.removeChild(okno);
+      film.removeAttribute('src');
+      film.load();
+    }, 750);
+  }
+  function pilnuj() { // film nie rusza przez 8 s: wpuść widza na stronę
+    clearTimeout(straznik);
+    straznik = setTimeout(function () { if (!ruszyl) zamknij(false); }, 8000);
+  }
+
+  film.addEventListener('playing', function () { ruszyl = true; clearTimeout(straznik); });
+  film.addEventListener('ended', function () { zamknij(true); });
+  film.addEventListener('error', function () { zamknij(false); });
+  pomin.addEventListener('click', function () { zamknij(true); });
+  dzwiek.addEventListener('click', function () { // od początku, już z muzyką
+    film.muted = false;
+    film.removeAttribute('muted');
+    try { film.currentTime = 0; } catch (e) {}
+    dzwiek.style.display = 'none';
+    pomin.focus();
+    if (!ruszyl) pilnuj();
+    var p = film.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+  document.addEventListener('keydown', klawisz, true);
+
+  html.style.overflow = 'hidden';
+  html.appendChild(okno);
+  pilnuj();
+  var start = film.play();
+  if (start && start.catch) start.catch(function (e) {
+    if (zamkniete || !e || e.name !== 'NotAllowedError') return;
+    clearTimeout(straznik); // telefon blokuje samoczynny start: widz rusza film sam
+    dzwiek.textContent = 'Zobacz niespodziankę';
+  });
+})();
