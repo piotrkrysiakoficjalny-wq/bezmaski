@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Buduje osobne strony teczek pod zwykłymi adresami (bezmaski.me/teczki/<id>/)
+"""Buduje osobne strony akt pod zwykłymi adresami (bezmaski.me/teczki/<id>/)
 oraz sitemap.xml. Uruchamiane automatycznie przy każdej zmianie data/teczki.json."""
 import json, html, os, re, shutil, datetime
 
@@ -24,9 +24,9 @@ os.makedirs(out)
 def page(t):
     url = f"{BASE}/teczki/{t['id']}/"
     grp = t.get('group') or ''
-    kind = 'książka Piotra Krysiaka' if grp == 'Książki' else 'teczka sprawy'
+    kind = 'książka Piotra Krysiaka' if grp == 'Książki' else 'akta sprawy'
     title = f"{t['title']} — {kind} · Bez Maski"
-    desc = short(t.get('lead')) or f"Teczka sprawy {t['title']} w serwisie Bez Maski Piotra Krysiaka."
+    desc = short(t.get('lead')) or f"Akta sprawy {t['title']} w serwisie Bez Maski Piotra Krysiaka."
     vids = t.get('videos') or []
     img = f"https://i.ytimg.com/vi/{vids[0]['id']}/hqdefault.jpg" if vids else f"{BASE}/icons/icon-512.png"
     h = src
@@ -45,11 +45,11 @@ def page(t):
     # treść widoczna bez JavaScript; aplikacja zastępuje ją pełnym widokiem teczki
     items = [x.get('text') for x in (t.get('sekcje') or {}).get('ustalenia', [])[:8] if x.get('text')]
     body = [f'<main id="main" style="max-width:780px;margin:0 auto;padding:24px 18px">',
-            f'<p><a href="/">Bez Maski</a> / <a href="/#/teczki">Teczki spraw</a>{(" / " + E(grp)) if grp else ""}</p>',
+            f'<p><a href="/">Bez Maski</a> / <a href="/#/teczki">Akta</a>{(" / " + E(grp)) if grp else ""}</p>',
             f'<h1>{E(t["title"])}</h1>', f'<p>{E(t.get("lead"))}</p>']
     if items: body.append('<h2>Ustalenia</h2><ul>' + ''.join(f'<li>{E(i)}</li>' for i in items) + '</ul>')
     if vids: body.append('<h2>Filmy</h2><ul>' + ''.join(f'<li><a href="https://www.youtube.com/watch?v={E(v["id"])}">{E(v.get("title"))}</a></li>' for v in vids) + '</ul>')
-    body.append(f'<p><a href="/#/teczka/{E(t["id"])}">Otwórz pełną teczkę</a></p></main>')
+    body.append(f'<p><a href="/#/teczka/{E(t["id"])}">Otwórz pełne akta</a></p></main>')
     h = h.replace('<div id="app"></div>', '<div id="app">' + ''.join(body) + '</div>', 1)
     h = h.replace('<script src="logo.js"></script>', f'<script>window.BM_ROUTE="teczka/{t["id"]}";</script>\n<script src="logo.js"></script>', 1)
     d = os.path.join(out, t['id']); os.makedirs(d)
@@ -60,12 +60,12 @@ urls = [(BASE + '/', datetime.date.today().isoformat())] + [page(t) for t in tec
 
 def index():
     h = src.replace('<head>', '<head>\n<base href="/">', 1)
-    h = re.sub(r'<title>.*?</title>', '<title>Teczki spraw · Bez Maski</title>', h, count=1, flags=re.S)
+    h = re.sub(r'<title>.*?</title>', '<title>Akta Bez Maski · Piotr Krysiak</title>', h, count=1, flags=re.S)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{BASE}/teczki/">', h, count=1)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{BASE}/teczki/">', h, count=1)
     groups = {}
     for t in teczki: groups.setdefault(t.get('group') or 'Inne sprawy', []).append(t)
-    body = '<main id="main" style="max-width:780px;margin:0 auto;padding:24px 18px"><p><a href="/">Bez Maski</a></p><h1>Teczki spraw</h1>'
+    body = '<main id="main" style="max-width:780px;margin:0 auto;padding:24px 18px"><p><a href="/">Bez Maski</a></p><h1>Akta Bez Maski</h1>'
     for g, ts in groups.items():
         body += f'<h2>{E(g)}</h2><ul>' + ''.join(f'<li><a href="/teczki/{E(t["id"])}/">{E(t["title"])}</a></li>' for t in ts) + '</ul>'
     body += '</main>'
@@ -96,7 +96,7 @@ def hub(u):
           "hasPart": [{"@type": "WebPage", "name": TM[o['teczka']]['title'], "url": f"{BASE}/teczki/{o['teczka']}/"} for o in os_]}
     h = h.replace('</head>', f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>', 1)
     body = ['<main id="main" style="max-width:780px;margin:0 auto;padding:24px 18px">',
-            '<p><a href="/">Bez Maski</a> / <a href="/teczki/">Teczki spraw</a></p>', f'<h1>{E(u["title"])}</h1>', f'<p>{E(u.get("lead"))}</p>']
+            '<p><a href="/">Bez Maski</a> / <a href="/teczki/">Akta</a></p>', f'<h1>{E(u["title"])}</h1>', f'<p>{E(u.get("lead"))}</p>']
     def ak(a):
         z = a.get('zrodla') or []
         return f'<p>{E(a["t"])}</p>' + ('<p><small>Źródła: ' + ' · '.join(f'<a href="{E(x[1])}">{E(x[0])}</a>' for x in z) + '</small></p>' if z else '')

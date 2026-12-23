@@ -1,5 +1,5 @@
 /* Bez Maski — publiczna strona bezmaski.me (wersja statyczna, bez kont i płatności na stronie).
-   Wsparcie: Patronite. Filmy: YouTube. Treści teczek dodaje się w content.js. */
+   Wsparcie: Patronite. Filmy: YouTube. Treści akt dodaje się w content.js. */
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -14,12 +14,12 @@ const PAY_ON = !!(window.PAYMENT && window.PAYMENT.enabled);
 const FONT_PRESS = (() => { try { const q = new URLSearchParams(location.search).get('font'); if (q === '0') localStorage.setItem('bm_font', 'old'); if (q === 'lemonde') localStorage.removeItem('bm_font'); return localStorage.getItem('bm_font') !== 'old'; } catch (e) { return true; } })();
 if (FONT_PRESS) { document.documentElement.classList.add('font-press'); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap'; document.head.appendChild(l); }
 const fontPill = () => '';
-const PAY_SOON = '<p class="small muted" style="margin-top:12px">Płatności w Klubie uruchomimy po wyborze operatora płatności. Wtedy płatne części teczek będą odblokowywać się automatycznie po potwierdzeniu wpłaty.</p>';
+const PAY_SOON = '<p class="small muted" style="margin-top:12px">Płatności w Klubie uruchomimy po wyborze operatora płatności. Wtedy płatne części akt będą odblokowywać się automatycznie po potwierdzeniu wpłaty.</p>';
 
 function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3600); }
 
 /* ---------- elementy wspólne ---------- */
-const NAV = [['info-dnia', 'INFO DNIA'], ['teczki', 'TECZKI'], ['wideo', 'BEZ MASKI'], ['rentgen', 'RTG LIVE'], ['ksiazki', 'KSIĄŻKI'], ['vip', 'VIP'], ['wesprzyj', 'WESPRZYJ'], ['poznaj', 'POZNAJ MNIE']];
+const NAV = [['info-dnia', 'INFO DNIA'], ['teczki', 'AKTA'], ['wideo', 'BEZ MASKI'], ['rentgen', 'RTG LIVE'], ['ksiazki', 'KSIĄŻKI'], ['vip', 'VIP'], ['wesprzyj', 'WESPRZYJ'], ['poznaj', 'POZNAJ MNIE']];
 const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON_PATHS[id]}"/></svg>`;
 function ytBtn(cls = '') { return `<a class="yt-btn ${cls}" href="${YT}" ${ext} aria-label="Kanał na YouTube (otwiera nową kartę)">${icon('youtube')}<span>YouTube</span></a>`; }
 function socialsHtml(cls) {
@@ -106,7 +106,7 @@ function film(id) {
       ${v ? `<p class="small muted">${v.at ? 'Opublikowano ' + fmtD(v.at) + ' · ' : (v.rtg ? 'Nagranie transmisji RTG LIVE · ' : '')}<a class="link" href="https://www.youtube.com/watch?v=${id}" ${ext}>Oglądaj na YouTube</a></p>` : ''}
     </div>
     <aside class="aside">
-      ${t ? `<div class="card"><p class="eyebrow">Teczka sprawy</p><h3>${esc(t.title)}</h3><a class="btn sm" href="#/teczka/${t.id}">Otwórz teczkę</a></div>` : ''}
+      ${t ? `<div class="card"><p class="eyebrow">Akta sprawy</p><h3>${esc(t.title)}</h3><a class="btn sm" href="#/teczka/${t.id}">Otwórz akta</a></div>` : ''}
       <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Strefa VIP</p><p class="small muted">Każdy próg wsparcia daje dostęp do Strefy VIP na stronie i w aplikacji.</p><a class="btn gold sm" href="#/wesprzyj">Zobacz progi</a></div>
     </aside></div></div></section>`;
 }
@@ -126,7 +126,7 @@ function home() {
     </div></section>
 
     <section class="section"><div class="wrap">
-      <div class="sect-head"><h2>Teczki spraw</h2><a class="link small" href="#/teczki">Wszystkie teczki</a></div>
+      <div class="sect-head"><h2>Akta Bez Maski</h2><a class="link small" href="#/teczki">Wszystkie akta</a></div>
       <p class="muted small" style="margin-top:-10px">Materiał się kończy. Sprawa trwa.</p>
       <div class="grid g4">${allT().filter(t => t.group !== 'Moje sprawy sądowe').slice(0, 8).map(teczkaCard).join('')}</div>
     </div></section>
@@ -145,7 +145,7 @@ function home() {
     </div></section>
 
     <section class="section"><div class="wrap grid g2" style="align-items:start">
-      <div class="nl-box"><h2>Newsletter</h2><p class="muted">Bezpłatny. Nowe odcinki, aktualizacje teczek i wydania Info dnia w jednej wiadomości.</p>${newsletterForm('home')}</div>
+      <div class="nl-box"><h2>Newsletter</h2><p class="muted">Bezpłatny. Nowe odcinki, aktualizacje akt i wydania Info dnia w jednej wiadomości.</p>${newsletterForm('home')}</div>
       <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Strefa VIP</p><h2>Wspierasz — masz wcześniej</h2><p class="muted small">Większość materiałów jest bezpłatna. Wspierający dostają wybrane odcinki wcześniej, komentarz autorski po odcinku i spotkania na żywo.</p><div class="row"><a class="btn gold" href="#/vip">Wejdź do Strefy VIP</a><a class="btn ghost" href="#/wesprzyj">Progi wsparcia</a></div></div>
     </div></section>`;
 }
@@ -162,7 +162,7 @@ function tematCard(t, big) {
     ${t.change ? `<p class="small" style="margin:0 0 8px"><strong>Co to zmienia?</strong> ${esc(t.change)}</p>` : ''}
     ${t.comment && big ? `<p class="small temat-kom"><strong>Komentarz autora.</strong> ${esc(t.comment)}</p>` : ''}
     ${(t.sources || []).length && big ? `<p class="xs faint" style="margin:8px 0 0">Źródła: ${t.sources.map(z => `<a class="link" href="${esc(z.url)}" ${ext}>${esc(z.title)}</a>${z.outlet ? ' · ' + esc(z.outlet) : ''}`).join('; ')}</p>` : ''}
-    <div class="row-btns" style="margin-top:12px">${big ? '' : '<a class="btn sm primary" href="#/info-dnia">Czytaj</a>'}${tz ? `<a class="btn sm" href="#/teczka/${tz.id}">Teczka: ${esc(tz.title)}</a>` : ''}${t.film && !big ? `<a class="btn sm" href="https://www.youtube.com/watch?v=${esc(t.film)}" ${ext}>Film</a>` : ''}</div></article>`;
+    <div class="row-btns" style="margin-top:12px">${big ? '' : '<a class="btn sm primary" href="#/info-dnia">Czytaj</a>'}${tz ? `<a class="btn sm" href="#/teczka/${tz.id}">Akta: ${esc(tz.title)}</a>` : ''}${t.film && !big ? `<a class="btn sm" href="https://www.youtube.com/watch?v=${esc(t.film)}" ${ext}>Film</a>` : ''}</div></article>`;
 }
 function newsList(n) {
   const N = NW();
@@ -287,10 +287,10 @@ function zbForm() {
   return `<form class="vipf zbf" autocomplete="off"><label class="small" for="zbcode">Masz kod dostępu ze Strefy VIP? Wpisz go tutaj.</label><div class="row" style="margin-top:6px"><input id="zbcode" name="code" required placeholder="VIP-XXXX-XXXX" style="flex:1;min-width:170px;padding:12px;font-size:1rem;text-transform:uppercase"><button class="btn gold" type="submit">Otwórz zbiór</button></div><p class="xs faint vipmsg" role="status" style="margin:8px 0 0"></p></form>`;
 }
 function zbHead(t, open) {
-  return `<header class="zb-head"><div><p class="zb-klauzula">KLAUZULA: ZASTRZEŻONE · DOSTĘP: PATRONI I WSPIERAJĄCY</p><h2>Zbiór informacji zastrzeżonych</h2><p class="small muted" style="margin:0">Teczka ${esc(sygn(t))} · ${open ? 'dostęp otwarty na tym urządzeniu' : 'materiały udostępniane tylko wspierającym'}</p></div><span class="stamp ${open ? 'stamp-open' : ''}" aria-hidden="true">${open ? 'UDOSTĘPNIONO' : 'ZASTRZEŻONE'}</span></header>`;
+  return `<header class="zb-head"><div><p class="zb-klauzula">KLAUZULA: ZASTRZEŻONE · DOSTĘP: PATRONI I WSPIERAJĄCY</p><h2>Zbiór informacji zastrzeżonych</h2><p class="small muted" style="margin:0">Akta ${esc(sygn(t))} · ${open ? 'dostęp otwarty na tym urządzeniu' : 'materiały udostępniane tylko wspierającym'}</p></div><span class="stamp ${open ? 'stamp-open' : ''}" aria-hidden="true">${open ? 'UDOSTĘPNIONO' : 'ZASTRZEŻONE'}</span></header>`;
 }
 function zbEntries(list) {
-  if (!list || !list.length) return '<div class="empty">W tej teczce nie ma jeszcze materiałów zastrzeżonych. Pojawią się tutaj, gdy zostaną dodane.</div>';
+  if (!list || !list.length) return '<div class="empty">W tych aktach nie ma jeszcze materiałów zastrzeżonych. Pojawią się tutaj, gdy zostaną dodane.</div>';
   return `<ol class="zb-list zb-open">${list.map((e, i) => `<li><span class="zb-n">DOK. ${String(i + 1).padStart(2, '0')}</span><span class="zb-t">${esc(e.typ || 'materiał')}</span><div class="zb-body"><h3>${esc(e.title)}</h3>${e.when ? `<p class="xs faint" style="margin:0 0 6px">${esc(e.when)}</p>` : ''}${e.text ? String(e.text).split(/\n\s*\n/).map(x => `<p>${esc(x)}</p>`).join('') : ''}${e.url ? `<p style="margin:0"><a class="link" href="${esc(e.url)}" ${ext}>${esc(e.urlTitle || 'Otwórz materiał')}</a></p>` : ''}</div></li>`).join('')}</ol>`;
 }
 function zbSection(t, full) {
@@ -300,7 +300,7 @@ function zbSection(t, full) {
   return `<section class="zbior ${open ? 'is-open' : ''}">${zbHead(t, open)}${body}${!full && open ? `<div class="row" style="margin-top:12px"><a class="btn ghost sm" href="#/teczka/${t.id}/zastrzezone">Otwórz zbiór na osobnej stronie</a></div>` : ''}</section>`;
 }
 function teczkaZastrzezone(t) {
-  return `<section class="page"><div class="wrap">${tCrumbs(t, 'Zbiór informacji zastrzeżonych')}${zbSection(t, true)}<p class="xs faint" style="margin-top:14px"><a class="link" href="#/teczka/${t.id}">Wróć do okładki teczki</a></p></div></section>`;
+  return `<section class="page"><div class="wrap">${tCrumbs(t, 'Zbiór informacji zastrzeżonych')}${zbSection(t, true)}<p class="xs faint" style="margin-top:14px"><a class="link" href="#/teczka/${t.id}">Wróć do okładki akt</a></p></div></section>`;
 }
 function counters(t) {
   const v = (t.videos || [])[0]; const s = v && window.STATS && window.STATS.videos && window.STATS.videos[v.id];
@@ -309,20 +309,20 @@ function counters(t) {
 }
 function teczkaCard(t) {
   const v = (t.videos || [])[0];
-  return `<a class="card tcard" href="#/teczka/${t.id}">${v ? `<div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"></div>` : t.group === 'Książki' ? `<div class="thumb-wrap"><div class="book-cover tbook" aria-hidden="true"><span>${esc(t.title)}</span><small>PIOTR KRYSIAK</small></div></div>` : '<div class="thumb-wrap"><div class="thumb">TECZKA</div></div>'}
+  return `<a class="card tcard" href="#/teczka/${t.id}">${v ? `<div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"></div>` : t.group === 'Książki' ? `<div class="thumb-wrap"><div class="book-cover tbook" aria-hidden="true"><span>${esc(t.title)}</span><small>PIOTR KRYSIAK</small></div></div>` : '<div class="thumb-wrap"><div class="thumb">AKTA</div></div>'}
     <span class="tag">${esc(t.status)}</span>${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}${t.group ? `<p class="eyebrow" style="margin:8px 0 0">${esc(t.group)}</p>` : ''}<h3>${esc(t.title)}</h3></a>`;
 }
 function teczki() {
-  const T = allT(), groups = [['Collegium Humanum', 'Osiem osobnych teczek. Każda osoba ma własną okładkę, adres i spis treści.'], ['Polskie wątki Epsteina', null], ['Książki', 'Teczki książek autora. Ustalenia opierają się na publikacjach prasowych i katalogowych, z linkami do źródeł.']];
+  const T = allT(), groups = [['Collegium Humanum', 'Osiem osobnych spraw. Każda osoba ma własną okładkę, adres i spis treści.'], ['Polskie wątki Epsteina', null], ['Książki', 'Akta książek autora. Ustalenia opierają się na publikacjach prasowych i katalogowych, z linkami do źródeł.']];
   const known = groups.map(g => g[0]).concat('Moje sprawy sądowe'), rest = T.filter(t => !known.includes(t.group)), own = T.filter(t => t.group === 'Moje sprawy sądowe');
   const grid = a => `<div class="grid g4">${a.map(teczkaCard).join('')}</div>`;
-  return page('Teczki spraw', 'Teczki spraw', 'Każda teczka to żywe archiwum sprawy: ustalenia, dokumenty, chronologia, stanowiska stron i transkrypcje. Materiał się kończy. Sprawa trwa.', `
+  return page('Akta Bez Maski', 'Akta Bez Maski', 'Akta to żywe archiwum sprawy: ustalenia, dokumenty, chronologia, stanowiska stron i transkrypcje. Materiał się kończy. Sprawa trwa.', `
     ${groups.filter(([g]) => T.some(t => t.group === g)).map(([g, d]) => `<h2 class="grp">${g}</h2>${d ? `<p class="small muted">${d}</p>` : ''}${hubFor(g) ? `<p class="small"><a class="link" href="/teczki/${hubFor(g).id}/">Przegląd wątku: ${esc(hubFor(g).title)} →</a></p>` : ''}${grid(T.filter(t => t.group === g))}`).join('')}
-    <h2 class="grp">Pozostałe teczki</h2>${grid(rest)}
+    <h2 class="grp">Pozostałe akta</h2>${grid(rest)}
     ${own.length ? `<h2 class="grp">Moje sprawy sądowe</h2><p class="small muted">Sprawy, w których autor jest stroną. Pełna lista w dziale <a class="link" href="#/procesy">Moje sprawy sądowe</a>.</p>${grid(own)}` : ''}`);
 }
 function tCrumbs(t, last) {
-  return `<nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / <a href="#/teczki">Teczki spraw</a> / ${last ? `<a href="#/teczka/${t.id}">${esc(t.title)}</a> / ${esc(last)}` : esc(t.title)}</nav>`;
+  return `<nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / <a href="#/teczki">Akta</a> / ${last ? `<a href="#/teczka/${t.id}">${esc(t.title)}</a> / ${esc(last)}` : esc(t.title)}</nav>`;
 }
 function tocList(t) {
   const items = [...filled(t).map(([k, l]) => ({ href: `#/teczka/${t.id}/${k}`, label: l, kind: 'Przekładka' })), ...chapters(t).map(r => ({ href: `#/teczka/${t.id}/r/${r.slug}`, label: r.title, kind: r.paid ? 'Rozdział dla Klubowiczów' : 'Rozdział' })), ...(zbMeta(t) ? [{ href: `#/teczka/${t.id}/zastrzezone`, label: 'Zbiór informacji zastrzeżonych', kind: 'Dla wspierających' }] : [])];
@@ -338,9 +338,9 @@ function teczka(id, sub, slug) {
   const v = vids(t), main = v[0];
   return `<section class="page"><div class="wrap">${tCrumbs(t)}
     <article class="cover dossier">
-      <div class="dossier-bar" aria-label="Metryka teczki"><span>SYGN. ${esc(sygn(t))}</span><span>OSTATNI WPIS ${esc(fmtD(t.updated)).toUpperCase()}</span><span>STATUS: ${esc(t.status).toUpperCase()}</span><span class="dossier-jawne">AKTA JAWNE</span></div>
+      <div class="dossier-bar" aria-label="Metryka akt"><span>SYGN. ${esc(sygn(t))}</span><span>OSTATNI WPIS ${esc(fmtD(t.updated)).toUpperCase()}</span><span>STATUS: ${esc(t.status).toUpperCase()}</span><span class="dossier-jawne">AKTA JAWNE</span></div>
       <div class="cover-main">
-        <p class="eyebrow">${t.group ? esc(t.group) + ' · ' : ''}Teczka sprawy</p>
+        <p class="eyebrow">${t.group ? esc(t.group) + ' · ' : ''}Akta sprawy</p>
         <h1>${esc(t.title)}</h1>
         <p><span class="tag">${esc(t.status)}</span> <span class="xs faint">Ostatnia zmiana: ${fmtD(t.updated)}</span></p>
         ${counters(t)}
@@ -353,7 +353,7 @@ function teczka(id, sub, slug) {
     ${zbSection(t, false)}
     ${v.length > 1 ? `<h2 style="margin-top:30px">Filmy w tej sprawie</h2><div class="grid g3">${v.map(x => `<a class="card vcard" href="https://www.youtube.com/watch?v=${x.id}" ${ext}><div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${x.id}/hqdefault.jpg" alt="" width="480" height="360"><span class="play" aria-hidden="true">▶</span></div>${x.date ? `<p class="xs faint" style="margin:0 0 4px">${fmtD(x.date)}</p>` : ''}<h3>${esc(x.title)}</h3></a>`).join('')}</div>` : ''}
     ${(t.external || []).length ? `<h2 style="margin-top:30px">Materiały innych redakcji</h2><ul class="srcs">${t.external.map(e => `<li><a class="link" href="${esc(e.url)}" ${ext}>${esc(e.title)}</a> <span class="xs faint">· ${esc(e.outlet)}</span></li>`).join('')}</ul>` : ''}
-    <div class="card" style="margin-top:30px"><h3>Obserwuj teczkę</h3><p class="small muted">Bezpłatnie. Wyślemy wiadomość, gdy w tej sprawie pojawi się istotna aktualizacja.</p>${newsletterForm('teczka-' + t.id, t.title)}</div>
+    <div class="card" style="margin-top:30px"><h3>Obserwuj akta</h3><p class="small muted">Bezpłatnie. Wyślemy wiadomość, gdy w tej sprawie pojawi się istotna aktualizacja.</p>${newsletterForm('akta-' + t.id, t.title)}</div>
   </div></section>`;
 }
 function teczkaSpis(t) {
@@ -478,7 +478,7 @@ function ksiazki() {
     <div class="packs card"><h2 style="margin:0 0 6px">Ceny</h2><div class="packs-row"><div><b>${zl(BOOK_PACKS[1])}</b><span>1 książka</span></div><div><b>${zl(BOOK_PACKS[2])}</b><span>pakiet 2 książek</span></div><div><b>${zl(BOOK_PACKS[3])}</b><span>pakiet 3 książek</span></div><div><b>${zl(BOOK_PACKS[4])}</b><span>pakiet 4 książek</span></div></div><p class="xs faint" style="margin:8px 0 0">Ceny brutto, zawierają 5% VAT. Dowolne tytuły. Pakiet nalicza się w koszyku sam. Koszt wysyłki podamy w potwierdzeniu.</p></div>
     <div class="books">${BOOKS.map(b => `<div class="card book">
       <div class="book-cover" aria-hidden="true"><span>${esc(b.title)}</span><small>PIOTR KRYSIAK</small></div>
-      <div class="book-body"><h3>${esc(b.title)}</h3><p class="small muted" style="margin:0 0 8px">${b.year} · ${esc(b.pub)}${BOOK_TECZKA[b.id] ? ` · <a class="link" href="#/teczka/${BOOK_TECZKA[b.id]}">teczka</a>` : ''}</p>
+      <div class="book-body"><h3>${esc(b.title)}</h3><p class="small muted" style="margin:0 0 8px">${b.year} · ${esc(b.pub)}${BOOK_TECZKA[b.id] ? ` · <a class="link" href="#/teczka/${BOOK_TECZKA[b.id]}">akta</a>` : ''}</p>
       ${b.desc ? `<p class="book-desc">${esc(b.desc)}</p>` : ''}
       ${b.unavailable ? `<p class="small muted" style="margin:4px 0 0">${esc(b.unavailable)}</p>` : `<div class="book-buy"><p class="price" style="margin:0">${typeof b.price === 'number' ? zl(b.price) : '<span class="small muted">Cena wkrótce</span>'}</p>
       <div class="qty" data-id="${b.id}"><button class="btn sm ghost" type="button" data-q="-1" aria-label="Mniej: ${esc(b.title)}">−</button><output aria-live="polite">${c[b.id] || 0}</output><button class="btn sm primary" type="button" data-q="1" aria-label="Dodaj: ${esc(b.title)}">${c[b.id] ? '+' : (typeof b.price === 'number' ? 'Do koszyka' : 'Zarezerwuj')}</button></div></div>`}</div>
@@ -575,7 +575,7 @@ function wesprzyj() {
 }
 function klubowicze() {
   const k = C.klubowicze || [];
-  return page('Klubowicze', 'KLUBOWICZE', 'Osoby, które wspierają Bez Maski. Dzięki nim powstają teczki, Info dnia i kolejne śledztwa.', `
+  return page('Klubowicze', 'KLUBOWICZE', 'Osoby, które wspierają Bez Maski. Dzięki nim powstają akta, Info dnia i kolejne śledztwa.', `
     ${k.length ? `<div class="grid g4">${k.map(x => `<div class="card"><h3 style="margin:0">${esc(x.name)}</h3><p class="xs faint" style="margin:4px 0 0">${esc(x.tier || '')}${x.since ? ' · od ' + esc(x.since) : ''}</p></div>`).join('')}</div>`
       : '<div class="empty">Lista KLUBOWICZÓW powstaje. Pojawią się tu imiona lub nicki wspierających, którzy zgodzą się na ich publikację.</div>'}
     <div class="grid g2" style="margin-top:26px">
@@ -631,7 +631,7 @@ function newsletterForm(where, topic) {
   </form>`;
 }
 function newsletter() {
-  return page('Newsletter', 'Newsletter Bez Maski', 'Bezpłatny. Nowe odcinki, aktualizacje teczek i wydania Info dnia.', `
+  return page('Newsletter', 'Newsletter Bez Maski', 'Bezpłatny. Nowe odcinki, aktualizacje akt i wydania Info dnia.', `
     <div class="nl-box" style="max-width:620px">${newsletterForm('newsletter')}</div>
     <ul class="prose" style="margin-top:22px"><li>Zapis nie wymaga konta.</li><li>Adres służy wyłącznie do wysyłki newslettera.</li><li>Każda wiadomość zawiera informację, jak się wypisać.</li></ul>`);
 }
@@ -644,7 +644,7 @@ async function submitNl(f) {
   if (!FORM_ENDPOINT) { err.textContent = 'Zapisy uruchomimy za chwilę. Spróbuj ponownie wkrótce.'; err.hidden = false; return; }
   const btn = $('button', f); btn.disabled = true; btn.textContent = 'Wysyłam…';
   try {
-    const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, miejsce: f.dataset.where, teczka: f.dataset.topic || '-', _subject: 'Bez Maski: nowy zapis na newsletter', _template: 'table', _captcha: 'false' }) });
+    const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, miejsce: f.dataset.where, akta: f.dataset.topic || '-', _subject: 'Bez Maski: nowy zapis na newsletter', _template: 'table', _captcha: 'false' }) });
     const j = await res.json().catch(() => ({}));
     if (!res.ok || j.success === 'false' || j.success === false) throw new Error(j.message || 'Błąd');
     ok.textContent = 'Dziękujemy. Adres został zapisany.'; ok.hidden = false; f.email.value = ''; f.zgoda.checked = false;
@@ -716,7 +716,7 @@ document.addEventListener('click', async e => {
 /* ---------- BREAKING NEWS, TYLKO U NAS, NA ŻYWO (dane: data/news.json) ---------- */
 const NW = () => window.NEWS || { breaking: [], tylko: [], live: { on: false }, liveArchiwum: [] };
 const fmtT = s => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? esc(s) : d.toLocaleString('pl-PL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); };
-const NKIND = { breaking: ['breaking', 'BREAKING NEWS', 'Pilne informacje opublikowane między wydaniami Info dnia. Krótko, z podanym źródłem. Rozwinięcie w teczce lub w kolejnym wydaniu.'], tylko: ['tylko-u-nas', 'TYLKO U NAS', 'Materiały i dokumenty, które Bez Maski publikuje jako pierwsze. Każdy wpis wskazuje, co jest ustaleniem redakcji, a co komentarzem.'], biezace: ['na-biezaco', 'NA BIEŻĄCO', 'Wiadomości z innych mediów opracowane przez redakcję Bez Maski. Przy każdej podajemy, kto podał ją pierwszy, i link do oryginału.'] };
+const NKIND = { breaking: ['breaking', 'BREAKING NEWS', 'Pilne informacje opublikowane między wydaniami Info dnia. Krótko, z podanym źródłem. Rozwinięcie w aktach lub w kolejnym wydaniu.'], tylko: ['tylko-u-nas', 'TYLKO U NAS', 'Materiały i dokumenty, które Bez Maski publikuje jako pierwsze. Każdy wpis wskazuje, co jest ustaleniem redakcji, a co komentarzem.'], biezace: ['na-biezaco', 'NA BIEŻĄCO', 'Wiadomości z innych mediów opracowane przez redakcję Bez Maski. Przy każdej podajemy, kto podał ją pierwszy, i link do oryginału.'] };
 function newsItem(kind, x, full) {
   const tz = x.teczka && allT().find(t => t.id === x.teczka);
   const href = `#/${NKIND[kind][0]}/${x.id}`;
@@ -728,7 +728,7 @@ function newsItem(kind, x, full) {
     ${x.change ? `<p class="small" style="margin:0 0 8px"><strong>Co to zmienia?</strong> ${esc(x.change)}</p>` : ''}
     ${x.comment && full ? `<p class="small temat-kom"><strong>Komentarz autora.</strong> ${esc(x.comment)}</p>` : ''}
     ${(x.sources || []).length ? `<p class="xs faint" style="margin:8px 0 0">Źródła: ${x.sources.map(z => `<a class="link" href="${esc(z.url)}" ${ext}>${esc(z.title)}</a>${z.outlet ? ' · ' + esc(z.outlet) : ''}`).join('; ')}</p>` : ''}
-    <div class="row-btns" style="margin-top:12px">${full ? '' : `<a class="btn sm" href="${href}">Czytaj</a>`}${tz ? `<a class="btn sm" href="#/teczka/${tz.id}">Teczka: ${esc(tz.title)}</a>` : ''}${full ? `<button class="btn sm ghost" type="button" data-share="${esc('https://bezmaski.me/' + href)}" data-title="${esc(x.title)}">Udostępnij</button>` : ''}</div></article>`;
+    <div class="row-btns" style="margin-top:12px">${full ? '' : `<a class="btn sm" href="${href}">Czytaj</a>`}${tz ? `<a class="btn sm" href="#/teczka/${tz.id}">Akta: ${esc(tz.title)}</a>` : ''}${full ? `<button class="btn sm ghost" type="button" data-share="${esc('https://bezmaski.me/' + href)}" data-title="${esc(x.title)}">Udostępnij</button>` : ''}</div></article>`;
 }
 function newsPage(kind, id) {
   const [slug, title, lead] = NKIND[kind], list = NW()[kind] || [];
@@ -847,9 +847,9 @@ function watek(id) {
   const ak = a => `<p>${esc(a.t)}</p>${(a.zrodla || []).length ? `<p class="xs faint" style="margin-top:-6px">Źródła: ${a.zrodla.map(z => `<a class="link" href="${esc(z[1])}" target="_blank" rel="noopener">${esc(z[0])}</a>`).join(' · ')}</p>` : ''}`;
   const sek = s => `<h2 class="grp">${esc(s.h2)}</h2>${(s.akapity || []).map(ak).join('')}${s.lista ? `<ul class="hub-chrono">${s.lista.map(l => `<li><strong>${esc(l[0])}</strong> — <a class="link" href="${esc(l[2])}" target="_blank" rel="noopener">${esc(l[1])}</a></li>`).join('')}</ul>` : ''}`;
   const after = tid => (u.sekcje || []).filter(s => s.po === tid).map(sek).join('');
-  return `<section class="page"><div class="wrap"><nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / <a href="#/teczki">Teczki spraw</a> / ${esc(u.title)}</nav>
+  return `<section class="page"><div class="wrap"><nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / <a href="#/teczki">Akta</a> / ${esc(u.title)}</nav>
     <p class="eyebrow">Przegląd wątku</p><h1>${esc(u.title)}</h1><p class="lead">${esc(u.lead)}</p>
-    ${os.map(([o, t]) => `<h2 class="grp"><a href="#/teczka/${t.id}">${esc(o.h2 || t.title)}</a></h2>${o.akapity ? o.akapity.map(ak).join('') : `<p>${esc(o.text)}</p>`}<p class="small"><a class="link" href="#/teczka/${t.id}">Otwórz teczkę: ${esc(t.title)} →</a></p>${after(o.teczka)}`).join('')}
+    ${os.map(([o, t]) => `<h2 class="grp"><a href="#/teczka/${t.id}">${esc(o.h2 || t.title)}</a></h2>${o.akapity ? o.akapity.map(ak).join('') : `<p>${esc(o.text)}</p>`}<p class="small"><a class="link" href="#/teczka/${t.id}">Otwórz akta: ${esc(t.title)} →</a></p>${after(o.teczka)}`).join('')}
     <h2 class="grp">Odcinki i materiały</h2>
     <div class="grid g4">${mats.map(m => `<a class="card vcard" href="https://www.youtube.com/watch?v=${m.id}" target="_blank" rel="noopener"><div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${m.id}/hqdefault.jpg" alt="" width="480" height="360"><span class="play" aria-hidden="true">▶</span></div><p class="xs faint" style="margin:0 0 4px">${fmtD(m.date)} · ${esc(m.outlet || '')}</p><h3>${esc(m.title)}</h3></a>`).join('')}</div>
     ${u.cta ? `<div class="card" style="margin-top:24px"><p>${esc(u.cta)}</p><p><a class="btn primary" href="#/wesprzyj">Dołącz do wspierających</a></p></div>` : ''}
@@ -874,9 +874,9 @@ function render() {
   else html = (views[p[0]] || notFound)();
   $('#app').innerHTML = header(p[0]) + `<div class="with-side"><aside class="side" aria-label="Menu i wiadomości">${sideMenu(p[0])}${PASEK || newsList(1).length ? sideFeed() : ''}</aside><main id="main">${html}</main></div>` + footer() + fontPill();
   { const m = document.querySelector('.mast'); if (m) document.documentElement.style.setProperty('--mast-h', m.offsetHeight + 'px'); }
-  const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-biezaco': 'NA BIEŻĄCO', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — jedyny oficjalny serwis Piotra Krysiaka', rentgen: 'RTG LIVE — Rentgen na żywo', 'info-dnia': 'Info dnia', teczki: 'Teczki spraw', wideo: 'Bez Maski — odcinki', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu' };
+  const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-biezaco': 'NA BIEŻĄCO', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — jedyny oficjalny serwis Piotra Krysiaka', rentgen: 'RTG LIVE — Rentgen na żywo', 'info-dnia': 'Info dnia', teczki: 'Akta', wideo: 'Bez Maski — odcinki', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu' };
   if (p[0] === 'watek') { const u = (window.HUBY || []).find(x => x.id === p[1]); document.title = (u ? (u.seoTitle || u.title) : 'Wątek') + ' · Bez Maski'; return; }
-  if (p[0] === 'teczka') { const t = allT().find(x => x.id === p[1]); document.title = (t ? t.title + (t.group === 'Książki' ? ' — książka Piotra Krysiaka' : ' — teczka sprawy') : 'Teczka') + ' · Bez Maski'; return; }
+  if (p[0] === 'teczka') { const t = allT().find(x => x.id === p[1]); document.title = (t ? t.title + (t.group === 'Książki' ? ' — książka Piotra Krysiaka' : ' — akta sprawy') : 'Akta') + ' · Bez Maski'; return; }
   document.title = p[0] === '' ? titles[''] : (titles[p[0]] || 'Bez Maski') + ' · Bez Maski';
 }
 document.addEventListener('submit', e => { const f = e.target.closest('.nlf'); if (f) { e.preventDefault(); submitNl(f); } const o = e.target.closest('.order'); if (o) { e.preventDefault(); submitOrder(o); } });

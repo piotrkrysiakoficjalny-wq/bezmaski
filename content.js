@@ -1,4 +1,4 @@
-/* Treści redakcyjne Bez Maski. Tu dodaje się teczki, wydania Radaru i aktualizacje.
+/* Treści redakcyjne Bez Maski. Tu dodaje się akta, wydania Radaru i aktualizacje.
    Zasada: fakty i źródła, bez emocjonalnych ocen. Komentarz zawsze oznaczony jako komentarz. */
 window.CONTENT = {
   slogan: 'Bez clickbaitów i medialnej papki. Rzeczywiste newsy i clou tematu.',
@@ -8,13 +8,13 @@ window.CONTENT = {
   // Przykład wpisu: { slot: '7:00', date: '2026-12-06', audio: 'https://...', items: [{ title, text, change, source, sourceUrl }] }
   radar: [],
 
-  // Teczki spraw są w pliku data/teczki.json i edytuje się je w panelu: bezmaski.me/panel/
+  // Akta spraw są w pliku data/teczki.json i edytuje się je w panelu: bezmaski.me/panel/
 
   // POZNAJ MNIE — do akceptacji autora.
   bio: [
     'Jestem dziennikarzem śledczym i pisarzem. Pierwszą pracę w dziennikarstwie zacząłem w 1998 roku. Pracowałem m.in. w tygodniku „Wprost” i w TVP.',
     'Jestem autorem książki „Dziewczyny z Dubaju” (2018), na podstawie której powstał film, oraz kolejnych reportaży: „Chłopaki z Dubaju”, „Dziewczyny z Dubaju 2”, „Diler gwiazd”, „Wyspa Ślepców” i „Agent Tomek. Spowiedź”.',
-    'Bez Maski to mój autorski program i serwis: teczki spraw, które trwają dłużej niż jeden odcinek, Radar z najważniejszymi informacjami dnia i bezpośredni kontakt dla osób, które mają wiedzę o sprawach ważnych publicznie.'
+    'Bez Maski to mój autorski program i serwis: akta spraw, które trwają dłużej niż jeden odcinek, Radar z najważniejszymi informacjami dnia i bezpośredni kontakt dla osób, które mają wiedzę o sprawach ważnych publicznie.'
   ],
   media: [
     { title: 'Zasłynął „Dziewczynami z Dubaju”, miał policyjną ochronę, spędził noc na dołku. Kim jest Piotr Krysiak?', outlet: 'Wirtualnemedia.pl, Beata Czuma', date: '17.07.2023', url: 'https://www.wirtualnemedia.pl/piotr-krysiak-dziewczyny-z-dubaju-mial-policyjna-ochrone-spedzil-kiedys-noc-na-dolku-edyta-gorniak-omenaa-mensah-senator-pozew,7169503207396993a' },

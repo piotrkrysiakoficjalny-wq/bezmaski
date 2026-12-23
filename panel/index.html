@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Panel teczek · Bez Maski</title>
+<meta name="robots" content="noindex,nofollow"><title>Panel akt · Bez Maski</title>
 <style>
 :root{--bg:#0b0b0c;--s:#17171a;--s2:#1e1e22;--l:#2a2a2f;--t:#eeeae3;--m:#a29d95;--r:#e0182d;--g:#d4ad55;--ok:#5fb37a;--w:#d99a3a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 system-ui,sans-serif}
@@ -36,21 +36,21 @@ async function gh(m,repo,path,body){const r=await fetch(`https://api.github.com/
 async function load(where){const r=await gh('GET',where.repo,where.path);if(!r)return null;SHA[where.repo+':'+where.path]=r.sha;return JSON.parse(b64d(r.content));}
 async function save(where,obj,msg){const r=await gh('PUT',where.repo,where.path,{message:msg,content:b64e(JSON.stringify(obj,null,1)+'\n'),sha:SHA[where.repo+':'+where.path]});SHA[where.repo+':'+where.path]=r.content.sha;}
 let LAST='';function say(t,bad){LAST=t;const m=$('#msg');if(m){m.textContent=t;m.style.color=bad?'#ff8a95':'var(--m)';}}
-function login(err){$('#app').innerHTML=`<div class="login"><h1>Panel teczek Bez Maski</h1><p class="muted">Wklej token dostępu z GitHuba (uprawnienie Contents: odczyt i zapis do repozytoriów bezmaski i bezmaski-redakcja). Token zostaje tylko w tej przeglądarce.</p>${err?`<p style="color:#ff8a95">${esc(err)}</p>`:''}<label>Token</label><input id="tok" type="password" autocomplete="off"><p><button class="p" id="go">Zaloguj</button></p></div>`;$('#go').onclick=()=>{TOKEN=$('#tok').value.trim();localStorage.setItem('bm_token',TOKEN);start();};}
+function login(err){$('#app').innerHTML=`<div class="login"><h1>Panel akt Bez Maski</h1><p class="muted">Wklej token dostępu z GitHuba (uprawnienie Contents: odczyt i zapis do repozytoriów bezmaski i bezmaski-redakcja). Token zostaje tylko w tej przeglądarce.</p>${err?`<p style="color:#ff8a95">${esc(err)}</p>`:''}<label>Token</label><input id="tok" type="password" autocomplete="off"><p><button class="p" id="go">Zaloguj</button></p></div>`;$('#go').onclick=()=>{TOKEN=$('#tok').value.trim();localStorage.setItem('bm_token',TOKEN);start();};}
 async function start(){if(!TOKEN)return login();try{const pub=await load(PUB);W=await load(PRIV);R=(await load(RAD))||{temat:null,archiwum:[]};R.archiwum=R.archiwum||[];N=(await load(NEWSF))||N;N.breaking=N.breaking||[];N.tylko=N.tylko||[];N.live=N.live||{on:false};N.liveArchiwum=N.liveArchiwum||[];if(!W){W=JSON.parse(JSON.stringify(pub));W.teczki.forEach(t=>t.published=true);}
   // nowe pola na wypadek zmian struktury
   W.teczki.forEach(t=>{t.rozdzialy=t.rozdzialy||[];t.external=t.external||[];t.notatki=t.notatki||'';W.przekladki.forEach(([k])=>t.sekcje[k]=t.sekcje[k]||[]);});
   cur=cur||W.teczki[0].id;ui();}catch(e){localStorage.removeItem('bm_token');TOKEN='';login('Nie udało się wczytać danych: '+e.message);}}
 const T=()=>W.teczki.find(t=>t.id===cur);
 const todo=t=>W.przekladki.filter(([k])=>!t.sekcje[k].length).length;
-function ui(){const groups=[...new Set(W.teczki.map(t=>t.group||'Pozostałe teczki'))];
-  $('#app').innerHTML=`<header><h1>Panel teczek</h1><span id="msg" class="muted"></span><div class="row" style="flex:0 0 auto"><button id="nw">BREAKING · TYLKO U NAS · NA ŻYWO</button><button id="td">Temat dnia</button><button id="sv">Zapisz roboczo</button><button class="p" id="pub">Opublikuj na stronie</button><button id="out">Wyloguj</button></div></header>
-  <main><aside>${groups.map(g=>`<div class="grp">${esc(g)}</div>${W.teczki.filter(t=>(t.group||'Pozostałe teczki')===g).map(t=>`<button class="it ${t.id===cur?'on':''}" data-id="${t.id}">${esc(t.title)}<br><span class="tag ${t.published===false?'wait':''}">${t.published===false?'ukryta':'na stronie'}</span> ${todo(t)?`<span class="tag todo">Do uzupełnienia: ${todo(t)}</span>`:''}</button>`).join('')}`).join('')}<p><button id="newt">+ Nowa teczka</button></p><p class="small muted">${esc((W.propozycje||[]).length?'Propozycje dopasowań: '+W.propozycje.length+' (na dole każdej teczki)':'')}</p></aside><section id="ed"></section></main>`;
+function ui(){const groups=[...new Set(W.teczki.map(t=>t.group||'Pozostałe akta'))];
+  $('#app').innerHTML=`<header><h1>Panel akt</h1><span id="msg" class="muted"></span><div class="row" style="flex:0 0 auto"><button id="nw">BREAKING · TYLKO U NAS · NA ŻYWO</button><button id="td">Temat dnia</button><button id="sv">Zapisz roboczo</button><button class="p" id="pub">Opublikuj na stronie</button><button id="out">Wyloguj</button></div></header>
+  <main><aside>${groups.map(g=>`<div class="grp">${esc(g)}</div>${W.teczki.filter(t=>(t.group||'Pozostałe akta')===g).map(t=>`<button class="it ${t.id===cur?'on':''}" data-id="${t.id}">${esc(t.title)}<br><span class="tag ${t.published===false?'wait':''}">${t.published===false?'ukryta':'na stronie'}</span> ${todo(t)?`<span class="tag todo">Do uzupełnienia: ${todo(t)}</span>`:''}</button>`).join('')}`).join('')}<p><button id="newt">+ Nowe akta</button></p><p class="small muted">${esc((W.propozycje||[]).length?'Propozycje dopasowań: '+W.propozycje.length+' (na dole akt każdej sprawy)':'')}</p></aside><section id="ed"></section></main>`;
   document.querySelectorAll('.it').forEach(b=>b.onclick=()=>{collect();cur=b.dataset.id;ui();});
   $('#sv').onclick=()=>run(async()=>{collect();await save(PRIV,W,'Panel: zapis roboczy');dirty=false;say('Zapisano roboczo (prywatne repozytorium).');});
-  $('#pub').onclick=()=>run(async()=>{collect();await save(PRIV,W,'Panel: zapis przed publikacją');await save(PUB,publicView(),'Teczki: publikacja z panelu');dirty=false;say('Opublikowano. Strona odświeży się w ciągu 1–2 minut.');});
+  $('#pub').onclick=()=>run(async()=>{collect();await save(PRIV,W,'Panel: zapis przed publikacją');await save(PUB,publicView(),'Akta: publikacja z panelu');dirty=false;say('Opublikowano. Strona odświeży się w ciągu 1–2 minut.');});
   $('#out').onclick=()=>{localStorage.removeItem('bm_token');TOKEN='';login();};
-  $('#newt').onclick=()=>{collect();const title=prompt('Tytuł nowej teczki');if(!title)return;const id=slugify(title);if(W.teczki.some(t=>t.id===id))return alert('Taka teczka już istnieje.');W.teczki.push({id,title,group:null,status:'W toku',lead:'',videos:[],external:[],sekcje:Object.fromEntries(W.przekladki.map(([k])=>[k,[]])),rozdzialy:[],updated:new Date().toISOString().slice(0,10),published:false,notatki:''});cur=id;ui();};
+  $('#newt').onclick=()=>{collect();const title=prompt('Tytuł nowych akt');if(!title)return;const id=slugify(title);if(W.teczki.some(t=>t.id===id))return alert('Takie akta już istnieją.');W.teczki.push({id,title,group:null,status:'W toku',lead:'',videos:[],external:[],sekcje:Object.fromEntries(W.przekladki.map(([k])=>[k,[]])),rozdzialy:[],updated:new Date().toISOString().slice(0,10),published:false,notatki:''});cur=id;ui();};
   $('#td').onclick=()=>{collect();cur='__temat';ui();};
   $('#nw').onclick=()=>{collect();cur='__news';ui();};
   if(cur==='__temat'){$('#td').classList.add('p');temat();}else if(cur==='__news'){$('#nw').classList.add('p');news();}else editor();}
@@ -69,7 +69,7 @@ function news(){const L=N.live||{on:false};const now=new Date(Date.now()-new Dat
  <label>Treść (opcjonalnie; akapity oddzielone pustą linią)</label><textarea data-n="body" style="min-height:120px"></textarea>
  <label>Co to zmienia?</label><textarea data-n="change"></textarea>
  <label>Komentarz autora (opcjonalnie, oznaczony na stronie)</label><textarea data-n="comment"></textarea>
- <div class="row"><div><label>Film YouTube (ID lub link, opcjonalnie)</label><input data-n="film"></div><div><label>Powiązana teczka</label><select data-n="teczka"><option value="">— brak —</option>${W.teczki.filter(x=>x.published!==false).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></div></div>
+ <div class="row"><div><label>Film YouTube (ID lub link, opcjonalnie)</label><input data-n="film"></div><div><label>Powiązane akta</label><select data-n="teczka"><option value="">— brak —</option>${W.teczki.filter(x=>x.published!==false).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></div></div>
  <label>Źródła (jedno na linię: tytuł | redakcja | adres)</label><textarea id="nsrc"></textarea>
  <label class="small"><input type="checkbox" id="ncicho" style="width:auto"> Opublikuj bez powiadomienia</label>
  <div class="row" style="margin-top:14px"><button class="p" id="npub">Opublikuj wpis</button></div>
@@ -93,7 +93,7 @@ function temat(){const t=R.temat||{date:new Date().toISOString().slice(0,10),tit
  <label>Lead: co się stało (fakty)</label><textarea data-t="lead">${esc(t.lead)}</textarea>
  <label>Co to zmienia?</label><textarea data-t="change">${esc(t.change||'')}</textarea>
  <label>Komentarz autora (opcjonalnie, oznaczony na stronie)</label><textarea data-t="comment">${esc(t.comment||'')}</textarea>
- <div class="row"><div><label>Film YouTube (ID lub link, opcjonalnie)</label><input data-t="film" value="${esc(t.film||'')}"></div><div><label>Nagranie audio (adres pliku, opcjonalnie)</label><input data-t="audio" value="${esc(t.audio||'')}"></div><div><label>Powiązana teczka</label><select data-t="teczka"><option value="">— brak —</option>${W.teczki.filter(x=>x.published!==false).map(x=>`<option value="${x.id}" ${x.id===t.teczka?'selected':''}>${esc(x.title)}</option>`).join('')}</select></div></div>
+ <div class="row"><div><label>Film YouTube (ID lub link, opcjonalnie)</label><input data-t="film" value="${esc(t.film||'')}"></div><div><label>Nagranie audio (adres pliku, opcjonalnie)</label><input data-t="audio" value="${esc(t.audio||'')}"></div><div><label>Powiązane akta</label><select data-t="teczka"><option value="">— brak —</option>${W.teczki.filter(x=>x.published!==false).map(x=>`<option value="${x.id}" ${x.id===t.teczka?'selected':''}>${esc(x.title)}</option>`).join('')}</select></div></div>
  <label>Źródła (jedno na linię: tytuł | redakcja | adres)</label><textarea data-t="sources">${esc((t.sources||[]).map(z=>[z.title,z.outlet,z.url].join(' | ')).join('\n'))}</textarea>
  <div class="row" style="margin-top:14px"><button class="p" id="tpub">Opublikuj Temat dnia</button><button class="r" id="toff">Zdejmij z Radaru (do archiwum)</button></div>
  <h2>Archiwum (${R.archiwum.length})</h2>${R.archiwum.slice(0,30).map(a=>`<div class="box small">${esc(a.date)} · ${esc(a.title)}</div>`).join('')||'<p class="small muted">Pusto.</p>'}`;
@@ -110,7 +110,7 @@ function editor(){const t=T();if(!t)return;const pr=(W.propozycje||[]).filter(p=
  <label>Materiały innych redakcji (jeden na linię: tytuł | redakcja | adres)</label><textarea data-f="external">${esc(t.external.map(e=>[e.title,e.outlet,e.url].join(' | ')).join('\n'))}</textarea>
  ${W.przekladki.map(([k,l])=>`<h2>${esc(l)} ${t.sekcje[k].length?`<span class="tag ok">${t.sekcje[k].length}</span>`:'<span class="tag todo">Do uzupełnienia</span>'}</h2>
   <div data-sek="${k}">${t.sekcje[k].map((e,i)=>entry(k,e,i)).join('')}</div><button data-add="${k}">+ Dodaj wpis</button>`).join('')}
- <h2>Dodatkowe rozdziały</h2><p class="small muted">Opublikowany rozdział sam pojawia się w spisie treści teczki. Rozdział „dla Klubowiczów” pokazuje na stronie tylko tytuł; treść zostaje w wersji roboczej do czasu uruchomienia płatności.</p>
+ <h2>Dodatkowe rozdziały</h2><p class="small muted">Opublikowany rozdział sam pojawia się w spisie treści akt. Rozdział „dla Klubowiczów” pokazuje na stronie tylko tytuł; treść zostaje w wersji roboczej do czasu uruchomienia płatności.</p>
  <div id="rozd">${t.rozdzialy.map(rozdz).join('')}</div><button id="addr">+ Dodaj rozdział</button>
  <h2>Notatki redakcji (niewidoczne na stronie)</h2><textarea data-f="notatki">${esc(t.notatki||'')}</textarea>
  ${pr.length?`<h2>Propozycje do sprawdzenia</h2>${pr.map(p=>`<div class="box small"><span class="tag wait">Do potwierdzenia</span> ${esc(p.opis)}</div>`).join('')}`:''}
