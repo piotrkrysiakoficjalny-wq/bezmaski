@@ -133,8 +133,10 @@ function zapowiedzHome() {
 
 /* ---------- strona główna ---------- */
 function home() {
-  const latest = VIDEOS.slice(1, 7);
-  return `${newsBar() ? `<div class="wrap" style="padding-top:14px">${newsBar()}</div>` : ''}<section class="section first-film"><div class="wrap">${VIDEOS[0] ? `<a class="card ff-card" href="#/film/${VIDEOS[0].id}"><div class="thumb-wrap"><img class="thumb-img" src="https://i.ytimg.com/vi/${VIDEOS[0].id}/hqdefault.jpg" alt="" width="480" height="360"></div><div class="ff-body"><p class="eyebrow"><span class="tag red">Najnowszy materiał</span> ${fmtD(VIDEOS[0].at)}</p><h2 class="ff-h">${esc(VIDEOS[0].title)}</h2><span class="btn sm primary">Oglądaj</span></div></a>` : ''}</div></section>
+  // Najnowszy materiał stoi na górze tylko przez 7 dni od publikacji; potem trafia do „Najnowszych odcinków”.
+  const swiezy = VIDEOS[0] && Date.now() - new Date(VIDEOS[0].at) < 7 * 864e5;
+  const latest = swiezy ? VIDEOS.slice(1, 7) : VIDEOS.slice(0, 6);
+  return `${newsBar() ? `<div class="wrap" style="padding-top:14px">${newsBar()}</div>` : ''}${swiezy ? `<section class="section first-film"><div class="wrap"><a class="card ff-card" href="#/film/${VIDEOS[0].id}"><div class="thumb-wrap"><img class="thumb-img" src="https://i.ytimg.com/vi/${VIDEOS[0].id}/hqdefault.jpg" alt="" width="480" height="360"></div><div class="ff-body"><p class="eyebrow"><span class="tag red">Najnowszy materiał</span> ${fmtD(VIDEOS[0].at)}</p><h2 class="ff-h">${esc(VIDEOS[0].title)}</h2><span class="btn sm primary">Oglądaj</span></div></a></div></section>` : ''}
     ${zapowiedzHome()}
     ${top5()}
 
