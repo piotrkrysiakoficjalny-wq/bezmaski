@@ -40,7 +40,7 @@ window.PATRONITE = 'https://patronite.pl/krysiak';
 // Zmiana kodu: dopisz nowy skrót do listy (stary usuń, gdy chcesz go unieważnić).
 window.VIP_ACCESS = {
   ytMembers: 'https://www.youtube.com/@Piotr_Krysiak/membership',
-  hashes: ['5590951bcb84e6340830157020a9ad4ba8dea466f4348bbfb25d273a253d7ee9']
+  hashes: ['00c5bc97318ee37002bde4f4c6f951c69c88d4498977ac9c17fa7a1d1a2af7fb']
 };
 // Linki płatności Stripe (Payment Links) dla progów: wkleja właściciel z panelu Stripe. Puste = przycisk nieaktywny.
 
