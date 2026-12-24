@@ -336,7 +336,7 @@ function counters(t) {
 function teczkaCard(t) {
   if (okl(t)) return `<a class="okl-card" href="#/teczka/${t.id}" aria-label="Akta: ${esc(t.title)}${okl(t).krypt ? `, ${esc(okl(t).rodzaj)} ${esc(okl(t).krypt)}` : ''}">${okladka(t)}${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}</a>`;
   const v = (t.videos || [])[0];
-  return `<a class="card tcard" href="#/teczka/${t.id}">${v ? `<div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"></div>` : t.group === 'Książki' ? `<div class="thumb-wrap"><div class="book-cover tbook" aria-hidden="true"><span>${esc(t.title)}</span><small>PIOTR KRYSIAK</small></div></div>` : t.group === 'Zapowiedź' ? '' : '<div class="thumb-wrap"><div class="thumb">AKTA</div></div>'}
+  return `<a class="card tcard" href="#/teczka/${t.id}">${v ? `<div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"></div>` : t.group === 'Książki' ? `<div class="thumb-wrap">${bookCover(BOOKS.find(b => BOOK_TECZKA[b.id] === t.id) || t, 'tbook')}</div>` : t.group === 'Zapowiedź' ? '' : '<div class="thumb-wrap"><div class="thumb">AKTA</div></div>'}
     ${t.group === 'Książki' ? '' : `<span class="tag">${esc(t.status)}</span>`}${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}${t.group && t.group !== t.status ? `<p class="eyebrow" style="margin:8px 0 0">${esc(t.group)}</p>` : ''}<h3>${esc(t.title)}</h3></a>`;
 }
 function teczki() {
@@ -496,13 +496,18 @@ function cartSummary() {
     <p class="cart-sum"><span>Razem za książki</span><strong>${zl(sum)}</strong></p><p class="xs faint" style="margin:0">Koszt wysyłki podamy w potwierdzeniu zamówienia.</p>`;
 }
 const BOOK_TECZKA = { diler: 'diler-gwiazd', dzd: 'dziewczyny-z-dubaju', dzd2: 'dziewczyny-z-dubaju-2', chzd: 'chlopaki-z-dubaju', wyspa: 'wyspa-slepcow', tomek: 'agent-tomek-spowiedz', gorniak: 'edyta-gorniak-bez-cenzury' };
+// Zdjęcie okładki z pola `img` w data.js; bez zdjęcia zostaje okładka rysowana.
+function bookCover(b, cls = '') {
+  if (b.img) return `<img class="book-photo ${cls}" loading="lazy" src="${esc(b.img)}" alt="Okładka książki: ${esc(b.title)}">`;
+  return `<div class="book-cover ${cls}" aria-hidden="true"><span>${esc(b.title)}</span><small>PIOTR KRYSIAK</small></div>`;
+}
 function ksiazki() {
   const c = cart.get(), live = priced();
   return page('Książki', 'Książki Piotra Krysiaka', 'Kup bezpośrednio u autora. Na życzenie z dedykacją.', `
     ${live ? '' : '<div class="notice"><strong>Sprzedaż rusza wkrótce.</strong> Już teraz możesz zarezerwować egzemplarz. Rezerwacja jest bezpłatna i do niczego nie zobowiązuje: gdy sprzedaż ruszy, wyślemy cenę i link do płatności.</div>'}
     <div class="packs card"><h2 style="margin:0 0 6px">Ceny</h2><div class="packs-row"><div><b>${zl(BOOK_PACKS[1])}</b><span>1 książka</span></div><div><b>${zl(BOOK_PACKS[2])}</b><span>pakiet 2 książek</span></div><div><b>${zl(BOOK_PACKS[3])}</b><span>pakiet 3 książek</span></div><div><b>${zl(BOOK_PACKS[4])}</b><span>pakiet 4 książek</span></div></div><p class="xs faint" style="margin:8px 0 0">Ceny brutto, zawierają 5% VAT. Dowolne tytuły. Pakiet nalicza się w koszyku sam. Koszt wysyłki podamy w potwierdzeniu.</p></div>
     <div class="books">${BOOKS.map(b => `<div class="card book">
-      <div class="book-cover" aria-hidden="true"><span>${esc(b.title)}</span><small>PIOTR KRYSIAK</small></div>
+      ${bookCover(b)}
       <div class="book-body"><h3>${esc(b.title)}</h3><p class="small muted" style="margin:0 0 8px">${b.year} · ${esc(b.pub)}${BOOK_TECZKA[b.id] ? ` · <a class="link" href="#/teczka/${BOOK_TECZKA[b.id]}">akta</a>` : ''}</p>
       ${b.desc ? `<p class="book-desc">${esc(b.desc)}</p>` : ''}
       ${b.unavailable ? `<p class="small muted" style="margin:4px 0 0">${esc(b.unavailable)}</p>` : `<div class="book-buy"><p class="price" style="margin:0">${typeof b.price === 'number' ? zl(b.price) : '<span class="small muted">Cena wkrótce</span>'}</p>
