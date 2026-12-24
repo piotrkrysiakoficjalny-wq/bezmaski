@@ -241,9 +241,23 @@ const vids = t => (t.videos || []).map(v => VIDEOS.find(x => x.id === v.id) ? { 
 const filled = t => PRZ().filter(([k]) => (t.sekcje[k] || []).length);
 const chapters = t => (t.rozdzialy || []).filter(r => r.published !== false);
 const nf = n => Number(n).toLocaleString('pl-PL');
+/* ---------- okładki akt (dane: data/okladki.json, zdjęcia: okladki/) ---------- */
+const okl = t => ((window.OKLADKI || {}).okladki || {})[t.id];
+const statusAkt = t => okl(t) ? okl(t).status : t.status;
+const longWord = s => Math.max(...String(s).split(/[\s-]+/).map(w => w.length));
+function okladka(t) {
+  const o = okl(t); if (!o) return '';
+  const lw = longWord(o.nazwa), size = lw > 12 ? 'xs' : lw > 9 ? 's' : '';
+  return `<div class="okl${o.kolor === '#e6c200' ? ' okl-y' : ''}" style="--c:${esc(o.kolor)}">
+    <div class="okl-st">${[o.status, o.status2].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>
+    <div class="okl-top"><img src="${esc(o.foto)}" alt="" width="320" height="400"><div><div class="okl-n ${size}">${esc(o.nazwa)}</div><div class="okl-r">${esc(o.rola)}</div><div class="okl-s">Sygn. ${esc(o.sygn)}</div></div></div>
+    <div class="okl-a">AKTA</div><div class="okl-sub">Bez Maski</div>
+    <div class="okl-k">${o.krypt ? `<small>${esc(o.rodzaj)}</small><div>„${esc(o.krypt)}”</div>` : ''}</div></div>`;
+}
 /* ---------- akta: sygnatura i zbiór informacji zastrzeżonych ---------- */
 const GRP_SYG = { 'Collegium Humanum': 'CH', 'Polskie wątki Epsteina': 'EPS', 'Książki': 'KS', 'Moje sprawy sądowe': 'MS' };
 function sygn(t) {
+  if (okl(t)) return okl(t).sygn;
   if (t.sygn) return t.sygn;
   const g = GRP_SYG[t.group] || 'OG', same = allT().filter(x => (GRP_SYG[x.group] || 'OG') === g);
   return `BM/${g}/${String(same.indexOf(t) + 1).padStart(3, '0')}`;
@@ -308,17 +322,19 @@ function counters(t) {
   return `<div class="counters" data-video="${v.id}"><span><b>${nf(s.views)}</b> wyświetleń</span>${s.comments != null ? `<span><b>${nf(s.comments)}</b> komentarzy</span>` : ''}<span class="xs faint">film na YouTube, stan z ${new Date(window.STATS.updated).toLocaleString('pl-PL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</span></div>`;
 }
 function teczkaCard(t) {
+  if (okl(t)) return `<a class="okl-card" href="#/teczka/${t.id}" aria-label="Akta: ${esc(t.title)}${okl(t).krypt ? `, ${esc(okl(t).rodzaj)} ${esc(okl(t).krypt)}` : ''}">${okladka(t)}${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}</a>`;
   const v = (t.videos || [])[0];
   return `<a class="card tcard" href="#/teczka/${t.id}">${v ? `<div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"></div>` : t.group === 'Książki' ? `<div class="thumb-wrap"><div class="book-cover tbook" aria-hidden="true"><span>${esc(t.title)}</span><small>PIOTR KRYSIAK</small></div></div>` : '<div class="thumb-wrap"><div class="thumb">AKTA</div></div>'}
-    <span class="tag">${esc(t.status)}</span>${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}${t.group ? `<p class="eyebrow" style="margin:8px 0 0">${esc(t.group)}</p>` : ''}<h3>${esc(t.title)}</h3></a>`;
+    ${t.group === 'Książki' ? '' : `<span class="tag">${esc(t.status)}</span>`}${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}${t.group ? `<p class="eyebrow" style="margin:8px 0 0">${esc(t.group)}</p>` : ''}<h3>${esc(t.title)}</h3></a>`;
 }
 function teczki() {
-  const T = allT(), groups = [['Collegium Humanum', 'Osiem osobnych spraw. Każda osoba ma własną okładkę, adres i spis treści.'], ['Polskie wątki Epsteina', null], ['Książki', 'Akta książek autora. Ustalenia opierają się na publikacjach prasowych i katalogowych, z linkami do źródeł.']];
+  const T = allT(), groups = [['Zapowiedź', 'Pierwsze śledztwo nowego roku.'], ['Collegium Humanum', 'Osiem osobnych spraw. Każda osoba ma własną okładkę, adres i spis treści.'], ['Polskie wątki Epsteina', null], ['Książki', 'Akta książek autora. Ustalenia opierają się na publikacjach prasowych i katalogowych, z linkami do źródeł.']];
   const known = groups.map(g => g[0]).concat('Moje sprawy sądowe'), rest = T.filter(t => !known.includes(t.group)), own = T.filter(t => t.group === 'Moje sprawy sądowe');
   const grid = a => `<div class="grid g4">${a.map(teczkaCard).join('')}</div>`;
   return page('Akta Bez Maski', 'Akta Bez Maski', 'Akta to żywe archiwum sprawy: ustalenia, dokumenty, chronologia, stanowiska stron i transkrypcje. Materiał się kończy. Sprawa trwa.', `
     ${groups.filter(([g]) => T.some(t => t.group === g)).map(([g, d]) => `<h2 class="grp">${g}</h2>${d ? `<p class="small muted">${d}</p>` : ''}${hubFor(g) ? `<p class="small"><a class="link" href="/teczki/${hubFor(g).id}/">Przegląd wątku: ${esc(hubFor(g).title)} →</a></p>` : ''}${grid(T.filter(t => t.group === g))}`).join('')}
     <h2 class="grp">Pozostałe akta</h2>${grid(rest)}
+    <p class="xs faint okl-leg">Kolor paska: czerwony, sprawa w toku; niebieski, zakończona; złoty, ważna sprawa; żółty, TOP SECRET. Kolor i status nie przesądzają o niczyjej winie.</p>
     ${own.length ? `<h2 class="grp">Moje sprawy sądowe</h2><p class="small muted">Sprawy, w których autor jest stroną. Pełna lista w dziale <a class="link" href="#/procesy">Moje sprawy sądowe</a>.</p>${grid(own)}` : ''}`);
 }
 function tCrumbs(t, last) {
@@ -338,11 +354,12 @@ function teczka(id, sub, slug) {
   const v = vids(t), main = v[0];
   return `<section class="page"><div class="wrap">${tCrumbs(t)}
     <article class="cover dossier">
-      <div class="dossier-bar" aria-label="Metryka akt"><span>SYGN. ${esc(sygn(t))}</span><span>OSTATNI WPIS ${esc(fmtD(t.updated)).toUpperCase()}</span><span>STATUS: ${esc(t.status).toUpperCase()}</span><span class="dossier-jawne">AKTA JAWNE</span></div>
+      <div class="dossier-bar" aria-label="Metryka akt"><span>SYGN. ${esc(sygn(t))}</span><span>OSTATNI WPIS ${esc(fmtD(t.updated)).toUpperCase()}</span><span>STATUS: ${esc(statusAkt(t)).toUpperCase()}</span>${okl(t) && okl(t).status === 'TOP SECRET' ? '' : '<span class="dossier-jawne">AKTA JAWNE</span>'}</div>
       <div class="cover-main">
         <p class="eyebrow">${t.group ? esc(t.group) + ' · ' : ''}Akta sprawy</p>
         <h1>${esc(t.title)}</h1>
-        <p><span class="tag">${esc(t.status)}</span> <span class="xs faint">Ostatnia zmiana: ${fmtD(t.updated)}</span></p>
+        ${okl(t) ? `<div class="okl-page">${okladka(t)}${okl(t).autor ? `<p class="xs faint">Zdjęcie: ${esc(okl(t).autor)}</p>` : ''}</div>` : ''}
+        <p><span class="tag">${esc(statusAkt(t))}</span> <span class="xs faint">Ostatnia zmiana: ${fmtD(t.updated)}</span></p>
         ${counters(t)}
         <p class="lead">${esc(t.lead)}</p>
         <div class="row"><a class="btn primary" href="#/teczka/${t.id}/spis">Spis treści</a><a class="btn red" href="#/informator">Wiesz coś w tej sprawie?</a></div>
@@ -888,7 +905,7 @@ async function refreshStats() {
   const changed = JSON.stringify(s) !== JSON.stringify(window.STATS); window.STATS = s;
   if (changed && route().startsWith('teczka/') && !document.querySelector('.cover-film iframe:focus')) { const y = window.scrollY; const c = document.querySelector('.cover-main'); if (c) { const t = allT().find(x => x.id === route().split('/')[1]); const old = c.querySelector('.counters'); const n = t ? counters(t) : ''; if (old) old.outerHTML = n || ''; else if (n) c.querySelector('p:nth-of-type(2)').insertAdjacentHTML('afterend', n); } window.scrollTo(0, y); }
 }
-Promise.all([getJ('data/teczki.json'), getJ('data/stats.json'), getJ('data/radar.json'), getJ('data/news.json'), getJ('data/zastrzezone.json'), getJ('data/huby.json')]).then(async ([t, s, r, n, z, hb]) => { if (hb) window.HUBY = hb.huby || []; if (t) window.TECZKI = t; if (s) window.STATS = s; if (r) window.RADAR = r; if (n) window.NEWS = n; if (z) { window.ZASTRZEZONE = z; await zbRestore(); } render(); });
+Promise.all([getJ('data/teczki.json'), getJ('data/stats.json'), getJ('data/radar.json'), getJ('data/news.json'), getJ('data/zastrzezone.json'), getJ('data/huby.json'), getJ('data/okladki.json')]).then(async ([t, s, r, n, z, hb, ok]) => { if (ok) window.OKLADKI = ok; if (hb) window.HUBY = hb.huby || []; if (t) window.TECZKI = t; if (s) window.STATS = s; if (r) window.RADAR = r; if (n) window.NEWS = n; if (z) { window.ZASTRZEZONE = z; await zbRestore(); } render(); });
 setInterval(async () => { const n = await getJ('data/news.json'); if (n && JSON.stringify(n) !== JSON.stringify(window.NEWS)) { window.NEWS = n; if (!document.querySelector('iframe:focus, input:focus')) { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 2 * 60 * 1000);
 setInterval(async () => { const r = await getJ('data/radar.json'); if (r && JSON.stringify(r) !== JSON.stringify(window.RADAR)) { window.RADAR = r; if (route() === '' || route() === 'info-dnia') { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 5 * 60 * 1000);
 setInterval(refreshStats, 10 * 60 * 1000);

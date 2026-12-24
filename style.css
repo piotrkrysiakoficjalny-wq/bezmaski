@@ -540,3 +540,23 @@ html.font-press .bm-logo{font-family:'Montserrat','Archivo',sans-serif}
   .dossier-jawne{margin-left:0}
   .cover.dossier .dossier-bar{order:-2}
 }
+
+/* okładki akt: układ według wzoru autora, wszystkie wymiary względem szerokości okładki */
+.okl-card{display:block;text-decoration:none;transition:transform .15s}.okl-card:hover{transform:translateY(-3px)}
+.okl{container-type:inline-size;position:relative;aspect-ratio:3/4.2;overflow:hidden;color:#1a1712;background:linear-gradient(90deg,transparent 41%,var(--c) 41% 59%,transparent 59%),linear-gradient(160deg,#e8dcc0,#d9c9a3);box-shadow:0 10px 26px #0009;font-family:Arial,Helvetica,sans-serif;text-shadow:0 0 2px #f1e8d2,0 0 2px #f1e8d2,0 0 4px #f1e8d2,0 0 6px #f1e8d2}
+.okl-st{position:absolute;top:4cqw;right:5cqw;display:flex;gap:3cqw}
+.okl-st span{font-weight:800;font-size:3.5cqw;line-height:1;letter-spacing:.14em;border:.65cqw solid var(--c);color:var(--c);padding:1.6cqw 2.4cqw;transform:rotate(2deg);background:#f4ecd8;text-shadow:none}
+.okl-y .okl-st span{color:#1a1712}
+.okl-top{position:absolute;top:16cqw;left:7cqw;right:5cqw;display:flex;gap:4.5cqw;align-items:flex-start}
+.okl-top img{width:31cqw;height:38cqw;object-fit:cover;object-position:50% 20%;border:1cqw solid #f4ecd8;box-shadow:0 .6cqw 2.6cqw #0006;flex:none}
+.okl-top>div{min-width:0}
+.okl-n{font-weight:800;font-size:6.9cqw;line-height:1.05;text-transform:uppercase}.okl-n.s{font-size:5.9cqw}.okl-n.xs{font-size:5.3cqw}
+.okl-r{font-size:4.4cqw;line-height:1.25;margin-top:1.8cqw}
+.okl-s{font-family:"Courier New",monospace;font-weight:700;font-size:4.5cqw;line-height:1.2;margin-top:2.6cqw}
+.okl-a{position:absolute;top:63cqw;left:0;right:0;text-align:center;font-weight:900;font-size:21cqw;line-height:1;letter-spacing:.08em;text-indent:.08em}
+.okl-sub{position:absolute;top:86cqw;left:0;right:0;text-align:center;font-size:4.3cqw;line-height:1;letter-spacing:.28em;text-indent:.28em;text-transform:uppercase}
+.okl-k{position:absolute;left:5cqw;right:5cqw;bottom:8cqw;text-align:center}
+.okl-k small{display:block;font-size:3.6cqw;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase}
+.okl-k div{font-weight:800;font-size:9.6cqw;line-height:1.1;margin-top:1.6cqw}
+.okl-page{max-width:300px;margin:0 0 18px}.okl-page p{margin:6px 0 0}
+.okl-leg{margin-top:18px}

@@ -23,6 +23,26 @@
   ],
   "teczki": [
     {
+      "id": "sledztwo-stycznia-2027",
+      "title": "Śledztwo stycznia: Profesorska Kamorra",
+      "group": "Zapowiedź",
+      "status": "Zapowiedź",
+      "lead": "W styczniu zobaczycie niepublikowane i nieujawniane do tej pory nazwiska profesorów i wykładowców, którzy handlem dyplomami zajmowali się od kilku dekad. Zanim w Polsce zaczęło działać Collegium Humanum, wśród wielu wykładowców rozwijała się profesorska kamorra, a w niej fałszerze, rekruterzy, oszuści i plagiatorzy. Była to prężnie działająca grupa wieloletnich znajomych, którzy potrafili załatwić każde świadectwo i każdy dyplom. Profesorska kamorra oplatała cały kraj, a niektórzy z niej handlowali dyplomami jeszcze w czasach PRL-u. To będzie styczeń.",
+      "videos": [],
+      "external": [],
+      "sekcje": {
+        "ustalenia": [],
+        "dokumenty": [],
+        "chronologia": [],
+        "stanowiska": [],
+        "transkrypcje": []
+      },
+      "rozdzialy": [],
+      "zrodla": [],
+      "updated": "2026-12-24",
+      "own": false
+    },
+    {
       "id": "szymon-holownia",
       "title": "Szymon Hołownia",
       "group": "Collegium Humanum",
@@ -1048,6 +1068,32 @@
       "rozdzialy": [],
       "zrodla": [],
       "updated": "2026-12-05",
+      "own": false
+    },
+    {
+      "id": "dziewczyna-z-dubaju",
+      "title": "Dziewczyna z Dubaju",
+      "group": null,
+      "status": "W toku",
+      "lead": "Historia mężczyzny, któremu prostytutka urodziła rzekomo jego dziecko. Opowiada ją w filmie Bez Maski z 26 września 2024 roku.",
+      "videos": [
+        {
+          "id": "zPXx1clRGug",
+          "title": "WYCHOWYWAŁEM DZIECKO \"DZIEWCZYNY Z DUBAJU\". HISTORIA PRAWDZIWA",
+          "date": "2024-09-26"
+        }
+      ],
+      "external": [],
+      "sekcje": {
+        "ustalenia": [],
+        "dokumenty": [],
+        "chronologia": [],
+        "stanowiska": [],
+        "transkrypcje": []
+      },
+      "rozdzialy": [],
+      "zrodla": [],
+      "updated": "2026-12-24",
       "own": false
     },
     {

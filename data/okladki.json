@@ -1,0 +1,203 @@
+{
+ "okladki": {
+  "szymon-holownia": {
+   "sygn": "B_M 01/27/11/24",
+   "nazwa": "Szymon Hołownia",
+   "rola": "Collegium Humanum",
+   "status": "TOP SECRET",
+   "kolor": "#e6c200",
+   "rodzaj": "kryptonim",
+   "krypt": "Student rotacyjny",
+   "foto": "okladki/holownia.jpg",
+   "autor": "fot. Adrian Grycuk, CC BY-SA 3.0 PL, kadr"
+  },
+  "michal-kobosko": {
+   "sygn": "B_M 02/27/11/24",
+   "nazwa": "Michał Kobosko",
+   "rola": "Collegium Humanum",
+   "status": "W TOKU",
+   "kolor": "#c1271b",
+   "rodzaj": "operacja",
+   "krypt": "Kolega",
+   "foto": "okladki/kobosko.jpg",
+   "autor": "Kancelaria Sejmu"
+  },
+  "krzysztof-bosak": {
+   "sygn": "B_M 03",
+   "nazwa": "Krzysztof Bosak",
+   "rola": "Collegium Humanum",
+   "status": "W TOKU",
+   "kolor": "#c1271b",
+   "rodzaj": "kryptonim",
+   "krypt": "Pinocchio",
+   "foto": "okladki/bosak.jpg",
+   "autor": "Kancelaria Sejmu"
+  },
+  "jaroslaw-szymczyk": {
+   "sygn": "B_M 04",
+   "nazwa": "Jarosław Szymczyk",
+   "rola": "Collegium Humanum",
+   "status": "W TOKU",
+   "kolor": "#c1271b",
+   "rodzaj": "kryptonim",
+   "krypt": "Granatnik",
+   "foto": "okladki/sylwetka.jpg",
+   "autor": ""
+  },
+  "daniel-gorgosz": {
+   "sygn": "B_M 05/17/07/25",
+   "nazwa": "Daniel Gorgosz",
+   "rola": "Collegium Humanum",
+   "status": "W TOKU",
+   "kolor": "#c1271b",
+   "rodzaj": "kryptonim",
+   "krypt": "Doktor Likwidator",
+   "foto": "okladki/gorgosz.jpg",
+   "autor": "kadr z miniatury filmu Bez Maski"
+  },
+  "adrian-klarenbach": {
+   "sygn": "B_M 06/19/03/25",
+   "nazwa": "Adrian Klarenbach",
+   "rola": "Collegium Humanum",
+   "status": "W TOKU",
+   "kolor": "#c1271b",
+   "rodzaj": "kryptonim",
+   "krypt": "Prowadzący",
+   "foto": "okladki/klarenbach.jpg",
+   "autor": "kadr z miniatury filmu Bez Maski"
+  },
+  "lucyna-klein-klarenbach": {
+   "sygn": "B_M 07/19/03/25",
+   "nazwa": "Lucyna Klein-Klarenbach",
+   "rola": "Collegium Humanum",
+   "status": "W TOKU",
+   "kolor": "#c1271b",
+   "rodzaj": "kryptonim",
+   "krypt": "Tajne komplety",
+   "foto": "okladki/klein-klarenbach.jpg",
+   "autor": "kadr z miniatury filmu Bez Maski"
+  },
+  "michal-kolodziejczak": {
+   "sygn": "B_M 08/10/06/25",
+   "nazwa": "Michał Kołodziejczak",
+   "rola": "Collegium Humanum",
+   "status": "W TOKU",
+   "kolor": "#c1271b",
+   "rodzaj": "kryptonim",
+   "krypt": "Kryształ",
+   "foto": "okladki/kolodziejczak.jpg",
+   "autor": "Kancelaria Sejmu"
+  },
+  "proces-dody-i-emila-stepnia": {
+   "sygn": "B_M 09/15/03/25",
+   "nazwa": "Doda i Emil Stępień",
+   "rola": "Proces / oszukani inwestorzy",
+   "status": "W TOKU",
+   "kolor": "#c1271b",
+   "rodzaj": "operacja",
+   "krypt": "Bollywood",
+   "foto": "okladki/doda.jpg",
+   "autor": "kadr z miniatury filmu Bez Maski"
+  },
+  "krzysztof-rutkowski": {
+   "sygn": "B_M 10/12/07/26",
+   "nazwa": "Krzysztof Rutkowski",
+   "rola": "Inne sprawy",
+   "status": "WAŻNA SPRAWA",
+   "kolor": "#8a6d1d",
+   "rodzaj": "kryptonim",
+   "krypt": "Psi detektyw",
+   "foto": "okladki/rutkowski.jpg",
+   "autor": "kadr z miniatury filmu Bez Maski"
+  },
+  "antoni-macierewicz": {
+   "sygn": "B_M 11",
+   "nazwa": "Antoni Macierewicz",
+   "rola": "Inne sprawy",
+   "status": "WAŻNA SPRAWA",
+   "kolor": "#8a6d1d",
+   "rodzaj": "kryptonim",
+   "krypt": "Roztańczone nogi",
+   "foto": "okladki/macierewicz.jpg",
+   "autor": "Kancelaria Sejmu"
+  },
+  "zbigniew-s-prosionek": {
+   "sygn": "B_M 12/22/10/24",
+   "nazwa": "Zbigniew S.",
+   "rola": "Inne sprawy",
+   "status": "ZAKOŃCZONA",
+   "kolor": "#1d4f91",
+   "rodzaj": "kryptonim",
+   "krypt": "Prosionek",
+   "foto": "okladki/zbigniew-s.jpg",
+   "autor": "rysunek z miniatury filmu Bez Maski"
+  },
+  "krysiak-na-indeksie": {
+   "sygn": "B_M 13/05/07/26",
+   "nazwa": "28% Krysiak na indeksie",
+   "rola": "sprawa osobista, bez przestępstwa",
+   "status": "WAŻNA SPRAWA",
+   "kolor": "#8a6d1d",
+   "rodzaj": "kryptonim",
+   "krypt": "",
+   "foto": "okladki/krysiak.jpg",
+   "autor": "kadr z miniatury filmu Bez Maski"
+  },
+  "julia-dybowska": {
+   "sygn": "B_M 14/22/09/25",
+   "nazwa": "Julia Dybowska",
+   "rola": "Polskie wątki Epsteina",
+   "status": "ZAKOŃCZONA",
+   "kolor": "#1d4f91",
+   "rodzaj": "kryptonim",
+   "krypt": "Brytyjski cień",
+   "foto": "okladki/dybowska.jpg",
+   "autor": "kadr z miniatury filmu Bez Maski"
+  },
+  "adrianna-mucinska-ross": {
+   "sygn": "B_M 15/25/12/25",
+   "nazwa": "Adrianna Mucińska-Ross",
+   "rola": "Polskie wątki Epsteina",
+   "status": "WAŻNA SPRAWA",
+   "kolor": "#8a6d1d",
+   "rodzaj": "kryptonim",
+   "krypt": "",
+   "foto": "okladki/mucinska-ross.jpg",
+   "autor": "kadr z miniatury filmu Bez Maski"
+  },
+  "janusz-banasiak": {
+   "sygn": "B_M 16/30/12/25",
+   "nazwa": "Janusz Banasiak",
+   "rola": "Polskie wątki Epsteina",
+   "status": "ZAKOŃCZONA",
+   "kolor": "#1d4f91",
+   "rodzaj": "kryptonim",
+   "krypt": "Bezdomny bankrut",
+   "foto": "okladki/banasiak.jpg",
+   "autor": "kadr z miniatury filmu Bez Maski"
+  },
+  "dziewczyna-z-dubaju": {
+   "sygn": "B_M 17/26/09/24",
+   "nazwa": "Dziewczyna z Dubaju",
+   "rola": "historia mężczyzny, któremu prostytutka urodziła rzekomo jego dziecko",
+   "status": "WAŻNA SPRAWA",
+   "kolor": "#8a6d1d",
+   "rodzaj": "kryptonim",
+   "krypt": "Niby jego dziecko",
+   "foto": "okladki/sylwetka.jpg",
+   "autor": ""
+  },
+  "sledztwo-stycznia-2027": {
+   "sygn": "B_M 18/01/01/27",
+   "nazwa": "Śledztwo stycznia",
+   "rola": "nieujawniane nazwiska profesorów i wykładowców",
+   "status": "TOP SECRET",
+   "kolor": "#e6c200",
+   "rodzaj": "kryptonim",
+   "krypt": "Profesorska Kamorra",
+   "foto": "okladki/styczen.jpg",
+   "autor": "grafika, nie przedstawia prawdziwych osób",
+   "status2": "EXCLUSIVE"
+  }
+ }
+}
