@@ -710,9 +710,9 @@ const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); INSTALL = e; });
 window.addEventListener('appinstalled', () => { INSTALL = null; document.querySelectorAll('.app-btn').forEach(b => b.remove()); const m = document.querySelector('.app-msg'); if (m) m.textContent = 'Aplikacja jest zainstalowana. Ikona Bez Maski jest na ekranie telefonu.'; });
 const PHONE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v7m-3-3 3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function appBtn(cls) { return isStandalone() ? '' : `<a class="btn app-btn ${cls || ''}" href="#/aplikacja" data-install>${PHONE}<span><b>ŚCIĄGNIJ APLIKACJĘ</b><small>Bezpłatna, na telefon</small></span></a>`; }
+function appBtn(cls) { return isStandalone() ? '' : `<a class="btn app-btn ${cls || ''}" href="#/aplikacja" data-install>${PHONE}<span><b>ZAINSTALUJ APLIKACJĘ</b><small>Bezpłatna, na telefon</small></span></a>`; }
 /* duży przycisk na samej górze, pod menu */
-function appTop(top) { return isStandalone() || top === 'aplikacja' ? '' : `<a class="app-btn app-top" href="#/aplikacja" data-install>${PHONE}<b>ŚCIĄGNIJ APLIKACJĘ</b></a>`; }
+function appTop(top) { return isStandalone() || top === 'aplikacja' ? '' : `<a class="app-btn app-top" href="#/aplikacja" data-install>${PHONE}<b>ZAINSTALUJ APLIKACJĘ</b></a>`; }
 const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.500 21h11a1.500 1.500 0 0 0 1.500-1.500v-9A1.500 1.500 0 0 0 17.500 9H16M12 15V3m-3.500 3.500L12 3l3.500 3.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* przeglądarka wbudowana w Facebooka, Instagram, TikToka: stamtąd aplikacji nie da się dodać */
 const inApp = () => /FBAN|FBAV|Instagram|TikTok|musical_ly|BytedanceWebview/i.test(navigator.userAgent);
@@ -729,12 +729,12 @@ function aplikacja() {
   const ios = isIOS();
   const steps = (h, li) => `<div class="card app-step"><h3>${h}</h3><ol>${li.map(x => `<li>${x}</li>`).join('')}</ol></div>`;
   const iphone = steps('iPhone i iPad (Safari)', ['Otwórz <b>bezmaski.me</b> w przeglądarce Safari.', 'Naciśnij przycisk <b>Udostępnij</b> (kwadrat ze strzałką w górę). Nie ma go? Najpierw trzy kropki.', 'Przewiń listę i wybierz <b>Do ekranu początkowego</b>.', 'Naciśnij <b>Dodaj</b> w prawym górnym rogu.']);
-  const android = steps('Android (Chrome)', ['Otwórz <b>bezmaski.me</b> w przeglądarce Chrome.', 'Naciśnij przycisk <b>Ściągnij aplikację</b> powyżej albo menu (trzy kropki w prawym górnym rogu).', 'Wybierz <b>Zainstaluj aplikację</b> lub <b>Dodaj do ekranu głównego</b>.', 'Potwierdź <b>Zainstaluj</b>.']);
-  const pc = steps('Komputer (Chrome lub Edge)', ['Otwórz <b>bezmaski.me</b>.', 'Naciśnij przycisk <b>Ściągnij aplikację</b> powyżej albo ikonę instalacji na końcu paska adresu.', 'Potwierdź <b>Zainstaluj</b>. Ikona pojawi się na pulpicie.']);
+  const android = steps('Android (Chrome)', ['Otwórz <b>bezmaski.me</b> w przeglądarce Chrome.', 'Naciśnij przycisk <b>Zainstaluj aplikację</b> powyżej albo menu (trzy kropki w prawym górnym rogu).', 'Wybierz <b>Zainstaluj aplikację</b> lub <b>Dodaj do ekranu głównego</b>.', 'Potwierdź <b>Zainstaluj</b>.']);
+  const pc = steps('Komputer (Chrome lub Edge)', ['Otwórz <b>bezmaski.me</b>.', 'Naciśnij przycisk <b>Zainstaluj aplikację</b> powyżej albo ikonę instalacji na końcu paska adresu.', 'Potwierdź <b>Zainstaluj</b>. Ikona pojawi się na pulpicie.']);
   const body = isStandalone() ? `<p class="app-msg card">Korzystasz już z aplikacji Bez Maski.</p>` : `${inAppNote()}
     <div class="app-hero card"><div class="app-ico"><img src="icons/icon-192.png" width="96" height="96" alt=""></div>
       <div><h2 style="margin:0 0 6px">Bez Maski na telefonie</h2><p class="muted small" style="margin:0 0 14px">Bezpłatna. Bez sklepu z aplikacjami. Ikona na ekranie, pełny ekran, treści aktualizują się same. Ostatnio otwarte strony działają też bez internetu.</p>
-      ${ios ? '<b>Trzy stuknięcia i gotowe:</b>' : `<button class="btn red app-now" type="button" data-install-now>${PHONE} ŚCIĄGNIJ APLIKACJĘ</button>`}<p class="app-msg small muted" aria-live="polite"></p></div></div>
+      ${ios ? '<b>Trzy stuknięcia i gotowe:</b>' : `<button class="btn red app-now" type="button" data-install-now>${PHONE} ZAINSTALUJ APLIKACJĘ</button>`}<p class="app-msg small muted" aria-live="polite"></p></div></div>
     ${ios ? iosGuide() : ''}<div class="app-steps">${ios ? android : android + iphone}${pc}</div>
     <p class="small muted">Aplikacja nie prosi o dostęp do kontaktów, zdjęć ani lokalizacji. Usuwa się ją jak każdą inną: przytrzymaj ikonę i wybierz Usuń.</p>`;
   return page('Aplikacja', 'Aplikacja na telefon', '', body);

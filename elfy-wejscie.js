@@ -102,7 +102,7 @@
     a.addEventListener('click', function () { zamknij(true); });
     return a;
   }
-  function koniec() { // po filmie: ściągnij aplikację, otwórz kopertę albo przejdź na stronę
+  function koniec() { // po filmie: zainstaluj aplikację, otwórz kopertę albo przejdź na stronę
     if (zamkniete) return;
     if (!podglad) { try { localStorage.setItem(KLUCZ, '1'); } catch (e) {} }
     pasek.style.display = 'none';
@@ -116,7 +116,7 @@
       ikona.alt = '';
       ramka.appendChild(ikona);
       ramka.appendChild(el('p', { margin: '0', color: '#fff', font: '700 24px/1.250 system-ui, -apple-system, Arial, sans-serif', textAlign: 'center' }, 'Miej Bez Maski w telefonie. Bezpłatnie.'));
-      pierwszy = link('ŚCIĄGNIJ APLIKACJĘ', '#/aplikacja', '#e0182d', '#fff', '28px');
+      pierwszy = link('ZAINSTALUJ APLIKACJĘ', '#/aplikacja', '#e0182d', '#fff', '28px');
       pierwszy.style.padding = '26px 10px';
       pierwszy.setAttribute('data-install', ''); // na Androidzie od razu okno instalacji (site.js)
       ramka.appendChild(pierwszy);
