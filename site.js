@@ -487,13 +487,20 @@ function packSplit(n) {
   while (i > 0) { const s = Object.keys(P).map(Number).filter(s => s <= i).find(s => packTotal(i - s) + P[s] === packTotal(i)); out.push(s); i -= s; }
   return out;
 }
+/* e-booki i audiobooki: poza pakietami, po jednej sztuce; bez ceny działa bezpłatna rezerwacja */
+const DIGITAL = window.BOOK_DIGITAL || [];
+const digName = d => `${(BOOKS.find(b => b.id === d.book) || {}).title} (${d.kind})`;
+const digLabel = (d, on) => on ? 'Usuń z koszyka' : typeof d.price === 'number' ? 'Do koszyka' : 'Zarezerwuj';
 function cartSummary() {
-  const c = cart.get(), rows = BOOKS.filter(b => c[b.id] > 0);
+  const c = cart.get(), rows = BOOKS.filter(b => c[b.id] > 0), dig = DIGITAL.filter(d => c[d.id] > 0);
+  const digHtml = dig.length ? `<ul class="cart-list">${dig.map(d => `<li><span>${esc(digName(d))}</span><span>${typeof d.price === 'number' ? zl(d.price) : 'rezerwacja'}</span></li>`).join('')}</ul>` : '';
+  const digSum = dig.reduce((t, d) => t + (d.price || 0), 0), digNote = dig.some(d => typeof d.price !== 'number') ? '<p class="xs faint" style="margin:8px 0 0">Rezerwacja wydania cyfrowego jest bezpłatna. Cenę i link do płatności wyślemy, gdy ruszy sprzedaż. Przy samych wydaniach cyfrowych telefon i adres nie są potrzebne.</p>' : '';
+  if (!rows.length && dig.length) return `${digHtml}${digSum ? `<p class="cart-sum"><span>Razem</span><strong>${zl(digSum)}</strong></p>` : ''}${digNote}`;
   if (!rows.length) return '<p class="small muted" style="margin:0">Koszyk jest pusty. Wybierz książki powyżej.</p>';
   const n = rows.reduce((t, b) => t + c[b.id], 0), sum = packTotal(n), base = rows.reduce((t, b) => t + (b.price || 0) * c[b.id], 0);
-  return `<ul class="cart-list">${rows.map(b => `<li><span>${esc(b.title)} × ${c[b.id]}</span><span>${zl(b.price * c[b.id])}</span></li>`).join('')}</ul>
+  return `<ul class="cart-list">${rows.map(b => `<li><span>${esc(b.title)} × ${c[b.id]}</span><span>${zl(b.price * c[b.id])}</span></li>`).join('')}</ul>${digHtml}
     ${sum < base ? `<p class="cart-pack"><span>Pakiet: ${packSplit(n).map(x => x === 1 ? '1 książka' : x + ' książki').join(' + ')}</span><span>−${zl(base - sum)}</span></p>` : ''}
-    <p class="cart-sum"><span>Razem za książki</span><strong>${zl(sum)}</strong></p><p class="xs faint" style="margin:0">Koszt wysyłki podamy w potwierdzeniu zamówienia.</p>`;
+    <p class="cart-sum"><span>Razem za książki</span><strong>${zl(sum + digSum)}</strong></p><p class="xs faint" style="margin:0">Koszt wysyłki podamy w potwierdzeniu zamówienia.</p>${digNote}`;
 }
 const BOOK_TECZKA = { diler: 'diler-gwiazd', dzd: 'dziewczyny-z-dubaju', dzd2: 'dziewczyny-z-dubaju-2', chzd: 'chlopaki-z-dubaju', wyspa: 'wyspa-slepcow', tomek: 'agent-tomek-spowiedz', gorniak: 'edyta-gorniak-bez-cenzury' };
 // Zdjęcie okładki z pola `img` w data.js; bez zdjęcia zostaje okładka rysowana.
@@ -505,13 +512,14 @@ function ksiazki() {
   const c = cart.get(), live = priced();
   return page('Książki', 'Książki Piotra Krysiaka', 'Kup bezpośrednio u autora. Na życzenie z dedykacją.', `
     ${live ? '' : '<div class="notice"><strong>Sprzedaż rusza wkrótce.</strong> Już teraz możesz zarezerwować egzemplarz. Rezerwacja jest bezpłatna i do niczego nie zobowiązuje: gdy sprzedaż ruszy, wyślemy cenę i link do płatności.</div>'}
-    <div class="packs card"><h2 style="margin:0 0 6px">Ceny</h2><div class="packs-row"><div><b>${zl(BOOK_PACKS[1])}</b><span>1 książka</span></div><div><b>${zl(BOOK_PACKS[2])}</b><span>pakiet 2 książek</span></div><div><b>${zl(BOOK_PACKS[3])}</b><span>pakiet 3 książek</span></div><div><b>${zl(BOOK_PACKS[4])}</b><span>pakiet 4 książek</span></div></div><p class="xs faint" style="margin:8px 0 0">Ceny brutto, zawierają 5% VAT. Dowolne tytuły. Pakiet nalicza się w koszyku sam. Koszt wysyłki podamy w potwierdzeniu.</p></div>
+    <div class="packs card"><h2 style="margin:0 0 6px">Ceny</h2><div class="packs-row"><div><b>${zl(BOOK_PACKS[1])}</b><span>1 książka</span></div><div><b>${zl(BOOK_PACKS[2])}</b><span>pakiet 2 książek</span></div><div><b>${zl(BOOK_PACKS[3])}</b><span>pakiet 3 książek</span></div><div><b>${zl(BOOK_PACKS[4])}</b><span>pakiet 4 książek</span></div></div><p class="xs faint" style="margin:8px 0 0">Ceny brutto, zawierają 5% VAT. Dowolne tytuły, tylko wydania papierowe. Pakiet nalicza się w koszyku sam. Koszt wysyłki podamy w potwierdzeniu.</p></div>
     <div class="books">${BOOKS.map(b => `<div class="card book">
       ${bookCover(b)}
       <div class="book-body"><h3>${esc(b.title)}</h3><p class="small muted" style="margin:0 0 8px">${b.year} · ${esc(b.pub)}${BOOK_TECZKA[b.id] ? ` · <a class="link" href="#/teczka/${BOOK_TECZKA[b.id]}">akta</a>` : ''}</p>
       ${b.desc ? `<p class="book-desc">${esc(b.desc)}</p>` : ''}
       ${b.unavailable ? `<p class="small muted" style="margin:4px 0 0">${esc(b.unavailable)}</p>` : `<div class="book-buy"><p class="price" style="margin:0">${typeof b.price === 'number' ? zl(b.price) : '<span class="small muted">Cena wkrótce</span>'}</p>
-      <div class="qty" data-id="${b.id}"><button class="btn sm ghost" type="button" data-q="-1" aria-label="Mniej: ${esc(b.title)}">−</button><output aria-live="polite">${c[b.id] || 0}</output><button class="btn sm primary" type="button" data-q="1" aria-label="Dodaj: ${esc(b.title)}">${c[b.id] ? '+' : (typeof b.price === 'number' ? 'Do koszyka' : 'Zarezerwuj')}</button></div></div>`}</div>
+      <div class="qty" data-id="${b.id}"><button class="btn sm ghost" type="button" data-q="-1" aria-label="Mniej: ${esc(b.title)}">−</button><output aria-live="polite">${c[b.id] || 0}</output><button class="btn sm primary" type="button" data-q="1" aria-label="Dodaj: ${esc(b.title)}">${c[b.id] ? '+' : (typeof b.price === 'number' ? 'Do koszyka' : 'Zarezerwuj')}</button></div></div>`}
+      ${DIGITAL.some(d => d.book === b.id) ? `<ul class="book-dig">${DIGITAL.filter(d => d.book === b.id).map(d => `<li><span><b>${esc(d.kind)}</b> <span class="xs muted">${esc(d.format)}</span><br><span class="small">${typeof d.price === 'number' ? zl(d.price) : 'Cena wkrótce'}</span></span><button class="btn sm ghost" type="button" data-dig="${d.id}" aria-pressed="${c[d.id] ? 'true' : 'false'}" aria-label="${esc(d.kind)}: ${esc(b.title)}">${digLabel(d, c[d.id])}</button></li>`).join('')}</ul>` : ''}</div>
     </div>`).join('')}</div>
     <div class="layout" style="margin-top:30px"><div>
       <h2 id="zamowienie">${live ? 'Zamówienie' : 'Rezerwacja'}</h2>
@@ -528,7 +536,7 @@ function ksiazki() {
         <label class="check"><input type="checkbox" name="zgoda" required> <span>Akceptuję <a class="link" href="#/regulamin">regulamin sklepu</a> i <a class="link" href="#/informacje">zasady prywatności</a>.</span></label>
         <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="err" hidden></p><p class="okmsg" hidden></p>
-        <button class="btn red" type="submit">${live ? 'Zamawiam i płacę' : 'Zarezerwuj egzemplarze'}</button>
+        <button class="btn red" type="submit">${orderLabel()}</button>
         <p class="xs faint">${PAYMENT.operator ? 'Płatność: ' + esc(PAYMENT.operator) + ' (BLIK, karta, szybki przelew).' : 'Płatność: link do bezpiecznej płatności (BLIK, karta, szybki przelew) wyślemy e-mailem razem z potwierdzeniem zamówienia.'}</p>
       </form>
     </div>
@@ -541,28 +549,41 @@ function bumpQty(btn) {
   c[id] = Math.max(0, Math.min(20, (c[id] || 0) + Number(btn.dataset.q))); if (!c[id]) delete c[id];
   cart.set(c); $('output', box).textContent = c[id] || 0;
   const b = BOOKS.find(x => x.id === id); $('[data-q="1"]', box).textContent = c[id] ? '+' : (typeof b.price === 'number' ? 'Do koszyka' : 'Zarezerwuj');
-  $('#cart-sum').innerHTML = cartSummary();
+  refreshCart();
+}
+// Sama rezerwacja nie może mieć przycisku „płacę”.
+function orderLabel() {
+  const c = cart.get(), dig = DIGITAL.filter(d => c[d.id] > 0), paper = BOOKS.some(b => c[b.id] > 0);
+  return (paper || !dig.length ? priced() : dig.some(d => typeof d.price === 'number')) ? 'Zamawiam i płacę' : 'Zarezerwuj';
+}
+function refreshCart() { $('#cart-sum').innerHTML = cartSummary(); const b = $('form.order button[type=submit]'); if (b && !b.disabled) b.textContent = orderLabel(); }
+function toggleDigital(btn) {
+  const c = cart.get(), id = btn.dataset.dig, d = DIGITAL.find(x => x.id === id); if (!d) return;
+  if (c[id]) delete c[id]; else c[id] = 1;
+  cart.set(c); btn.textContent = digLabel(d, c[id]); btn.setAttribute('aria-pressed', c[id] ? 'true' : 'false');
+  refreshCart();
 }
 async function submitOrder(f) {
-  const err = $('.err', f), ok = $('.okmsg', f), c = cart.get(), rows = BOOKS.filter(b => c[b.id] > 0);
+  const err = $('.err', f), ok = $('.okmsg', f), c = cart.get(), rows = BOOKS.filter(b => c[b.id] > 0), dig = DIGITAL.filter(d => c[d.id] > 0);
   err.hidden = ok.hidden = true;
   const fail = m => { err.textContent = m; err.hidden = false; };
-  if (!rows.length) return fail('Dodaj co najmniej jedną książkę.');
-  for (const n of ['imie', 'telefon', 'adres']) if (!f[n].value.trim()) return fail('Uzupełnij wszystkie wymagane pola.');
+  if (!rows.length && !dig.length) return fail('Dodaj co najmniej jedną książkę.');
+  for (const n of rows.length ? ['imie', 'telefon', 'adres'] : ['imie']) if (!f[n].value.trim()) return fail('Uzupełnij wszystkie wymagane pola.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) return fail('Wpisz poprawny adres e-mail.');
   if (!f.zgoda.checked) return fail('Zaakceptuj regulamin sklepu.');
   if (f._honey.value) return;
-  const live = priced(), n = rows.reduce((t, b) => t + c[b.id], 0), lista = rows.map(b => `${b.title} × ${c[b.id]}`).join('; ') + ` | razem ${n} szt., cena z pakietem: ${zl(packTotal(n))} (bez wysyłki)`;
+  const live = rows.length ? priced() : dig.some(d => typeof d.price === 'number'), n = rows.reduce((t, b) => t + c[b.id], 0);
+  const lista = [rows.length ? rows.map(b => `${b.title} × ${c[b.id]}`).join('; ') + ` | razem ${n} szt., cena z pakietem: ${zl(packTotal(n))} (bez wysyłki)` : '', dig.length ? 'CYFROWE: ' + dig.map(d => `${digName(d)}, ${typeof d.price === 'number' ? zl(d.price) : 'rezerwacja bez ceny'}`).join('; ') : ''].filter(Boolean).join(' || ');
   if (!FORM_ENDPOINT) return fail('Formularz uruchomimy za chwilę. Spróbuj ponownie wkrótce.');
-  const btn = $('button[type=submit]', f), label = btn.textContent; btn.disabled = true; btn.textContent = 'Wysyłam…';
+  const btn = $('button[type=submit]', f); btn.disabled = true; btn.textContent = 'Wysyłam…';
   try {
-    const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ rodzaj: live ? 'ZAMÓWIENIE' : 'REZERWACJA', ksiazki: lista, imie: f.imie.value.trim(), email: f.email.value.trim(), telefon: f.telefon.value.trim(), dostawa: f.dostawa.value, adres: f.adres.value.trim(), dedykacja: f.dedykacja.value.trim() || '-', faktura: f.faktura.value.trim() || '-', _replyto: f.email.value.trim(), _subject: (live ? 'Bez Maski: zamówienie książek — ' : 'Bez Maski: rezerwacja książek — ') + f.imie.value.trim(), _template: 'table', _captcha: 'false' }) });
+    const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ rodzaj: live ? 'ZAMÓWIENIE' : 'REZERWACJA', ksiazki: lista, imie: f.imie.value.trim(), email: f.email.value.trim(), telefon: f.telefon.value.trim() || '-', dostawa: rows.length ? f.dostawa.value : 'nie dotyczy (tylko wydania cyfrowe)', adres: f.adres.value.trim() || '-', dedykacja: f.dedykacja.value.trim() || '-', faktura: f.faktura.value.trim() || '-', _replyto: f.email.value.trim(), _subject: (live ? 'Bez Maski: zamówienie książek — ' : 'Bez Maski: rezerwacja książek — ') + f.imie.value.trim(), _template: 'table', _captcha: 'false' }) });
     const j = await res.json().catch(() => ({}));
     if (!res.ok || j.success === 'false' || j.success === false) throw new Error();
-    cart.set({}); f.reset(); $('#cart-sum').innerHTML = cartSummary(); $$('.qty output').forEach(o => o.textContent = 0);
+    cart.set({}); f.reset(); refreshCart(); $$('.qty output').forEach(o => o.textContent = 0); $$('[data-dig]').forEach(x => { x.textContent = digLabel(DIGITAL.find(d => d.id === x.dataset.dig), false); x.setAttribute('aria-pressed', 'false'); });
     ok.textContent = live ? 'Dziękujemy. Zamówienie zostało przyjęte. Potwierdzenie i link do płatności wyślemy e-mailem.' : 'Dziękujemy. Rezerwacja została przyjęta. Gdy ruszy sprzedaż, wyślemy cenę i link do płatności.'; ok.hidden = false;
   } catch (e) { fail('Nie udało się wysłać. Spróbuj ponownie za chwilę albo napisz na ' + C.contactEmail + '.'); }
-  btn.disabled = false; btn.textContent = label;
+  btn.disabled = false; btn.textContent = orderLabel();
 }
 function regulamin() {
   return page('Regulamin sklepu', 'Regulamin sklepu', 'Obowiązuje od 7 grudnia 2026 r.', `<div class="legal prose">
@@ -923,7 +944,7 @@ function render() {
   document.title = p[0] === '' ? titles[''] : (titles[p[0]] || 'Bez Maski') + ' · Bez Maski';
 }
 document.addEventListener('submit', e => { const f = e.target.closest('.nlf'); if (f) { e.preventDefault(); submitNl(f); } const o = e.target.closest('.order'); if (o) { e.preventDefault(); submitOrder(o); } });
-document.addEventListener('click', e => { const q = e.target.closest('.qty [data-q]'); if (q) bumpQty(q); });
+document.addEventListener('click', e => { const q = e.target.closest('.qty [data-q]'); if (q) bumpQty(q); const d = e.target.closest('[data-dig]'); if (d) toggleDigital(d); });
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
 const getJ = u => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
 async function refreshStats() {

@@ -55,6 +55,16 @@ window.BOOKS = [
   { id: 'tomek', img: 'okladki/ksiazki/tomek.jpg', desc: 'Wywiad-rzeka z Tomaszem Kaczmarkiem, znanym jako agent Tomek. Trzy części opisują jego głośne akcje w CBA: sprawy Beaty Sawickiej, Weroniki Marczuk i nieruchomości Kwaśniewskich w Kazimierzu Dolnym. Czwarta to rozmowa o dzieciństwie we Wrocławiu, pracy w policji i kulisach pracy przykrywkowca.', price: 25, title: 'Agent Tomek. Spowiedź', year: 2010, pub: 'Akapit Press', shop: null },
   { id: 'gorniak', img: 'okladki/ksiazki/gorniak.jpg', desc: 'Pierwsza książka Piotra Krysiaka (2005), nieautoryzowana biografia Edyty Górniak.', price: null, title: 'Edyta Górniak. Bez cenzury', year: 2005, pub: 'Akapit Press', shop: null, unavailable: 'Niedostępna. W 2009 roku sąd zakazał rozpowszechniania książki.' }
 ];
+// E-booki i audiobooki. price: null = „Cena wkrótce” i bezpłatna rezerwacja.
+// Przed wpisaniem ceny uzupełnić regulamin sklepu (dziś obejmuje tylko książki papierowe).
+window.BOOK_DIGITAL = [
+  { id: 'dzd-ebook', book: 'dzd', kind: 'E-book', format: 'EPUB, MOBI, PDF', price: null },
+  { id: 'dzd-audio', book: 'dzd', kind: 'Audiobook', format: 'MP3', price: null },
+  { id: 'dzd2-ebook', book: 'dzd2', kind: 'E-book', format: 'EPUB, MOBI, PDF', price: null },
+  { id: 'dzd2-audio', book: 'dzd2', kind: 'Audiobook', format: 'MP3', price: null },
+  { id: 'chzd-ebook', book: 'chzd', kind: 'E-book', format: 'EPUB, MOBI, PDF', price: null },
+  { id: 'chzd-audio', book: 'chzd', kind: 'Audiobook', format: 'MP3', price: null }
+];
 // Pakiety: dowolne tytuły, liczy się łączna liczba egzemplarzy.
 window.BOOK_PACKS = { 1: 25, 2: 40, 3: 60, 4: 80 };
 // Promocja robocza: tier, który dostaje kupujący książkę na 30 dni.
