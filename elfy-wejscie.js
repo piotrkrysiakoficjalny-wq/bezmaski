@@ -1,10 +1,10 @@
 /* Bez Maski: świąteczny klip na wejściu.
-   Wgraj obok: elfy-koperta.mp4 i elfy-start.jpg.
+   Wgraj obok: elfy-koperta-wejdz.mp4 i elfy-start.jpg.
    W <head> strony dodaj: <script src="/elfy-wejscie.js"></script>
    Podgląd w każdej chwili: https://bezmaski.me/?elfy=1 */
 (function () {
   'use strict';
-  var FILM = '/elfy-koperta.mp4';
+  var FILM = '/elfy-koperta-wejdz.mp4';
   var KADR = '/elfy-start.jpg';
   var OD = Date.parse('2026-12-24T00:00:00+01:00');
   var DO = Date.parse('2027-01-07T00:00:00+01:00'); // ostatni dzień: 6 stycznia
