@@ -250,7 +250,7 @@ function okladka(t) {
   const lw = longWord(o.nazwa), size = lw > 12 ? 'xs' : lw > 9 ? 's' : '';
   return `<div class="okl${o.kolor === '#e6c200' ? ' okl-y' : ''}" style="--c:${esc(o.kolor)}">
     <div class="okl-st">${[o.status, o.status2].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>
-    <div class="okl-top"><img src="${esc(o.foto)}" alt="" width="320" height="400"><div><div class="okl-n ${size}">${esc(o.nazwa)}</div><div class="okl-r">${esc(o.rola)}</div><div class="okl-s">Sygn. ${esc(o.sygn)}</div></div></div>
+    <div class="okl-top"><img src="${esc(o.foto)}" alt="" width="320" height="400"><div><div class="okl-n ${size}">${esc(o.nazwa)}</div><div class="okl-r${o.rola.length > 45 ? ' s' : ''}">${esc(o.rola)}</div><div class="okl-s">Sygn. ${esc(o.sygn)}</div></div></div>
     <div class="okl-a">AKTA</div><div class="okl-sub">Bez Maski</div>
     <div class="okl-k">${o.krypt ? `<small>${esc(o.rodzaj)}</small><div>„${esc(o.krypt)}”</div>` : ''}</div></div>`;
 }
