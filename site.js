@@ -38,7 +38,7 @@ function header(top) {
     <div class="mast-social">${socialsHtml('socials')}${ytBtn()}</div>
     <a class="btn-informator" href="#/informator"><i aria-hidden="true"></i>INFORMATOR</a>
   </div>
-  <nav class="nav" aria-label="Działy"><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>${appTop(top)}</header>`;
+  <nav class="nav" aria-label="Działy"><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav></header>${appTop(top)}`;
 }
 function footer() {
   return `<footer class="foot"><div class="wrap">
