@@ -71,3 +71,13 @@ window.PAYMENT = { operator: null, enabled: false };
 // Kategorie powiadomień; użytkownik wybiera je w aplikacji.
 window.PUSH = { provider: 'OneSignal', appId: null };
 window.PUSH_TAGS = [['breaking', 'BREAKING NEWS'], ['tylko', 'TYLKO U NAS'], ['live', 'NA ŻYWO'], ['serwis', 'Radar i Temat dnia'], ['wideo', 'Nowe filmy']];
+
+/* 5 najczęściej oglądanych podcastów (strona główna). Liczby: YouTube, w tysiącach, stan z pola TOP5_STAN. */
+window.TOP5_STAN = '2026-12-24';
+window.TOP5 = [
+  { id: 'dc08qhciwjI', title: 'UKRYTY MAJĄTEK DODY: UJAWNIAMY KULISY', tys: 390 },
+  { id: 'Z8bvPC6QXLE', title: 'DODA&EMIL: NAGRALI JAK UKRYWALI SWÓJ MAJĄTEK. TAŚMA W PROKURATURZE', tys: 315 },
+  { id: '1FdIFzgJI1Q', title: 'Nieprzydatny, chaotyczny, bez efektów operacyjnych. Tajna teczka Rutkowskiego z ZOMO', tys: 247 },
+  { id: 'zPXx1clRGug', title: 'WYCHOWYWAŁEM DZIECKO "DZIEWCZYNY Z DUBAJU". HISTORIA PRAWDZIWA', tys: 245 },
+  { id: 'ws6ZsX6ml8o', title: 'TAJEMNICE ANTONIEGO I "ZBYNIA"', tys: 226 }
+];
