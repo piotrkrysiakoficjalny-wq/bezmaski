@@ -120,10 +120,22 @@ function top5() {
       <p class="xs faint">Wyświetlenia na YouTube, stan na ${fmtD(window.TOP5_STAN)}.</p></div></section>`;
 }
 
+/* ---------- zapowiedź śledztwa: osobna sekcja na stronie głównej (akta z polem "mega" w data/okladki.json) ---------- */
+const zapT = () => allT().find(t => okl(t) && okl(t).mega);
+function zapowiedzHome() {
+  const t = zapT(); if (!t) return '';
+  return `<section class="section zap" id="zapowiedz"><div class="wrap zap-g">
+      <a class="zap-o" href="#/teczka/${t.id}" aria-label="Otwórz akta: ${esc(t.title)}">${okladka(t)}</a>
+      <div class="zap-t"><p class="eyebrow">Akta · śledztwo stycznia</p><h2>Profesorska Kamorra</h2>
+        <p>W styczniu ujawniamy macki profesorskiej kamorry, która działała w Polsce od kilku dekad.</p><p>Sprawa ma związek z Collegium Humanum.</p>
+        <a class="btn red" href="#/teczka/${t.id}">Otwórz akta</a></div></div></section>`;
+}
+
 /* ---------- strona główna ---------- */
 function home() {
   const latest = VIDEOS.slice(1, 7);
   return `${newsBar() ? `<div class="wrap" style="padding-top:14px">${newsBar()}</div>` : ''}<section class="section first-film"><div class="wrap">${VIDEOS[0] ? `<a class="card ff-card" href="#/film/${VIDEOS[0].id}"><div class="thumb-wrap"><img class="thumb-img" src="https://i.ytimg.com/vi/${VIDEOS[0].id}/hqdefault.jpg" alt="" width="480" height="360"></div><div class="ff-body"><p class="eyebrow"><span class="tag red">Najnowszy materiał</span> ${fmtD(VIDEOS[0].at)}</p><h2 class="ff-h">${esc(VIDEOS[0].title)}</h2><span class="btn sm primary">Oglądaj</span></div></a>` : ''}</div></section>
+    ${zapowiedzHome()}
     ${top5()}
 
     <section class="section radar-sec"><div class="wrap"><div class="radar-box"><div class="rb-head"><div><p class="eyebrow">Info dnia</p><h2>Trzy wydania dnia</h2></div><a class="btn sm" href="#/info-dnia">Całe Info dnia</a></div>${liveBanner()}${radarSlots()}<h3 class="fmt-h">Formaty uzupełniające</h3>${formatyCards()}</div><div class="push-home">${pushCard()}</div></div></section>
@@ -138,7 +150,7 @@ function home() {
     <section class="section"><div class="wrap">
       <div class="sect-head"><h2>Akta Bez Maski</h2><a class="link small" href="#/teczki">Wszystkie akta</a></div>
       <p class="muted small" style="margin-top:-10px">Materiał się kończy. Sprawa trwa.</p>
-      <div class="grid g4">${allT().filter(t => t.group !== 'Moje sprawy sądowe').slice(0, 8).map(teczkaCard).join('')}</div>
+      <div class="grid g4">${allT().filter(t => t.group !== 'Moje sprawy sądowe' && t !== zapT()).slice(0, 8).map(teczkaCard).join('')}</div>
     </div></section>
 
     <section class="hero"><div class="wrap">
