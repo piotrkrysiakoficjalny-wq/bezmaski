@@ -107,7 +107,7 @@ function film(id) {
     </div>
     <aside class="aside">
       ${t ? `<div class="card"><p class="eyebrow">Akta sprawy</p><h3>${esc(t.title)}</h3><a class="btn sm" href="#/teczka/${t.id}">Otwórz akta</a></div>` : ''}
-      <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Strefa VIP</p><p class="small muted">Każdy próg wsparcia daje dostęp do Strefy VIP na stronie i w aplikacji.</p><a class="btn gold sm" href="#/wesprzyj">Zobacz progi</a></div>
+      <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Strefa VIP</p><p class="small muted">Każdy próg wsparcia daje dostęp do Strefy VIP na stronie i w aplikacji.</p>${vipBudowa}<a class="btn gold sm" href="#/wesprzyj">Zobacz progi</a></div>
     </aside></div></div></section>`;
 }
 
@@ -146,7 +146,7 @@ function home() {
 
     <section class="section"><div class="wrap grid g2" style="align-items:start">
       <div class="nl-box"><h2>Newsletter</h2><p class="muted">Bezpłatny. Nowe odcinki, aktualizacje akt i wydania Info dnia w jednej wiadomości.</p>${newsletterForm('home')}</div>
-      <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Strefa VIP</p><h2>Wspierasz — masz wcześniej</h2><p class="muted small">Większość materiałów jest bezpłatna. Wspierający dostają wybrane odcinki wcześniej, komentarz autorski po odcinku i spotkania na żywo.</p><div class="row"><a class="btn gold" href="#/vip">Wejdź do Strefy VIP</a><a class="btn ghost" href="#/wesprzyj">Progi wsparcia</a></div></div>
+      <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Strefa VIP</p><h2>Wspierasz — masz wcześniej</h2><p class="muted small">Większość materiałów jest bezpłatna. Wspierający dostają wybrane odcinki wcześniej, komentarz autorski po odcinku i spotkania na żywo.</p>${vipBudowa}<div class="row"><a class="btn gold" href="#/vip">Wejdź do Strefy VIP</a><a class="btn ghost" href="#/wesprzyj">Progi wsparcia</a></div></div>
     </div></section>`;
 }
 
@@ -329,13 +329,13 @@ function teczkaCard(t) {
 }
 function teczki() {
   const T = allT(), groups = [['Zapowiedź', 'Pierwsze śledztwo nowego roku.'], ['Collegium Humanum', 'Osiem osobnych spraw. Każda osoba ma własną okładkę, adres i spis treści.'], ['Polskie wątki Epsteina', null], ['Książki', 'Akta książek autora. Ustalenia opierają się na publikacjach prasowych i katalogowych, z linkami do źródeł.']];
-  const known = groups.map(g => g[0]).concat('Moje sprawy sądowe'), rest = T.filter(t => !known.includes(t.group)), own = T.filter(t => t.group === 'Moje sprawy sądowe');
+  const known = groups.map(g => g[0]), rest = T.filter(t => !known.includes(t.group));
   const grid = a => `<div class="grid g4">${a.map(teczkaCard).join('')}</div>`;
   return page('Akta Bez Maski', 'Akta Bez Maski', 'Akta to żywe archiwum sprawy: ustalenia, dokumenty, chronologia, stanowiska stron i transkrypcje. Materiał się kończy. Sprawa trwa.', `
     ${groups.filter(([g]) => T.some(t => t.group === g)).map(([g, d]) => `<h2 class="grp">${g}</h2>${d ? `<p class="small muted">${d}</p>` : ''}${hubFor(g) ? `<p class="small"><a class="link" href="/teczki/${hubFor(g).id}/">Przegląd wątku: ${esc(hubFor(g).title)} →</a></p>` : ''}${grid(T.filter(t => t.group === g))}`).join('')}
     <h2 class="grp">Pozostałe akta</h2>${grid(rest)}
     <p class="xs faint okl-leg">Kolor paska: czerwony, sprawa w toku; niebieski, zakończona; złoty, ważna sprawa; żółty, TOP SECRET. Kolor i status nie przesądzają o niczyjej winie.</p>
-    ${own.length ? `<h2 class="grp">Moje sprawy sądowe</h2><p class="small muted">Sprawy, w których autor jest stroną. Pełna lista w dziale <a class="link" href="#/procesy">Moje sprawy sądowe</a>.</p>${grid(own)}` : ''}`);
+    <h2 class="grp">Moje sprawy sądowe</h2><p class="small muted">Tylko dla wspierających i patronów. ${MS_BUDOWA} <a class="link" href="#/procesy">Przejdź do działu</a>.</p>`);
 }
 function tCrumbs(t, last) {
   return `<nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / <a href="#/teczki">Akta</a> / ${last ? `<a href="#/teczka/${t.id}">${esc(t.title)}</a> / ${esc(last)}` : esc(t.title)}</nav>`;
@@ -404,19 +404,15 @@ function teczkaRozdzial(t, slug) {
 }
 
 /* ---------- procesy ---------- */
+// Dział tylko dla wspierających. Treść nie może trafić do data/teczki.json: jest w zaszyfrowanym zbiorze pod kluczem „moje-sprawy”.
+const MS_BUDOWA = 'Moje sprawy są w budowie i będą powstawały na bieżąco.';
 function procesy() {
-  const cats = [['Podstawa prawna', 'Przepis, na którym oparto pozew lub akt oskarżenia.'], ['Zarzut', 'Co strona przeciwna zarzuca autorowi.'], ['Stanowisko autora', 'Odpowiedź autora, oznaczona jako stanowisko strony.'], ['Ocena z zewnątrz', 'Ocena organizacji lub ekspertów spoza redakcji, ze źródłem. Brak oceny oznaczamy wprost.'], ['Stan postępowania', 'Etap, najbliższy termin, prawomocność.']];
-  const own = allT().filter(t => t.group === 'Moje sprawy sądowe');
-  return page('Moje sprawy sądowe', 'Moje sprawy sądowe', 'Bezpłatna rubryka o postępowaniach, w których autor jest stroną: dokumenty, terminy i stan spraw.', `
-    ${own.length ? `<h2>Sprawy</h2><div class="grid g4" style="margin-bottom:30px">${own.map(teczkaCard).join('')}</div>` : ''}
-    <div class="grid g3">
-      <div class="card"><p class="eyebrow">Dział</p><h3>DONIEŚLI NA MNIE</h3><p class="small muted">Zawiadomienia, pozwy i prywatne akty oskarżenia skierowane przeciwko autorowi.</p><span class="tag">W przygotowaniu</span></div>
-      <div class="card"><p class="eyebrow">Dział</p><h3>SLAPP i art. 212 k.k.</h3><p class="small muted">Czym jest SLAPP, czym jest zniesławienie i jak rozdzielamy jedno od drugiego.</p><span class="tag">W przygotowaniu</span></div>
-      <div class="card"><p class="eyebrow">Dział</p><h3>ODRÓBKI — prace społeczne</h3><p class="small muted">Relacja z wykonywania prac społecznych.</p><span class="tag">W przygotowaniu</span></div>
-    </div>
-    <h2 style="margin-top:34px">Jak opisujemy każdą sprawę</h2>
-    <p class="prose">Art. 212 k.k. dotyczy zniesławienia. SLAPP to określenie postępowania wytaczanego w celu zastraszenia lub uciszenia osoby zabierającej głos w sprawie publicznej. Nie każda sprawa z art. 212 k.k. jest SLAPP. W każdej karcie rozdzielamy:</p>
-    <div class="grid g3">${cats.map(([a, b]) => `<div class="card"><h3>${a}</h3><p class="small muted">${b}</p></div>`).join('')}</div>`);
+  const own = (ZB_OPEN || {})['moje-sprawy'], jest = !!((ZB().meta || {})['moje-sprawy']);
+  return page('Moje sprawy sądowe', 'Moje sprawy sądowe', 'Dział tylko dla wspierających i patronów.', `
+    <div class="notice gold-n vip-bud"><strong>${MS_BUDOWA}</strong></div>
+    ${own ? zbEntries(own) : `<div class="card vip-card" style="max-width:680px"><p class="eyebrow" style="color:var(--gold)">Dla wspierających i patronów</p>
+      <p class="small muted">Postępowania, w których autor jest stroną: dokumenty, terminy i stan spraw.</p>${jest ? zbForm() : ''}
+      <div class="row" style="margin-top:12px"><a class="btn gold" href="#/wesprzyj">Zobacz progi</a><a class="btn ghost" href="#/vip">Strefa VIP</a></div></div>`}`);
 }
 
 /* ---------- Kim jest Piotr Krysiak? (na podstawie Wirtualnemedia.pl, 17.07.2023) ---------- */
@@ -582,7 +578,7 @@ function tierCards() {
   </div>`).join('')}</div>`;
 }
 function wesprzyj() {
-  return page('Wesprzyj', 'Wesprzyj', 'Większość treści Bez Maski jest i pozostanie bezpłatna. Każdy próg wsparcia daje dostęp do Strefy VIP na stronie i w aplikacji.', `
+  return page('Wesprzyj', 'Wesprzyj', 'Większość treści Bez Maski jest i pozostanie bezpłatna. Każdy próg wsparcia daje dostęp do Strefy VIP na stronie i w aplikacji.', `${vipBudowa}
     <h2>Trzy progi wsparcia</h2>
     ${tierCards()}
     ${PAY_ON ? '<p class="small muted" style="margin-top:12px">Wsparcie obsługuje YouTube (członkostwo kanału) lub Patronite. Tam wybierasz próg, płacisz i w każdej chwili możesz zrezygnować. Bez Maski nie przetwarza Twoich danych płatniczych.</p>' : PAY_SOON}
@@ -607,7 +603,10 @@ async function vipHash(code) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(n));
   return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
-function vipHero(lead) { return `<section class="vip-hero"><div class="wrap"><nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / Strefa VIP</nav><h1>STREFA VIP</h1><p class="lead">${lead}</p></div></section>`; }
+// Komunikat na czas budowy Strefy VIP (życzenie autora z 24.12.2026). Pusty tekst wyłącza go wszędzie.
+const VIP_BUDOWA = 'Strefa VIP jest w budowie i będzie powstawała na bieżąco.';
+const vipBudowa = VIP_BUDOWA ? `<div class="notice gold-n vip-bud"><strong>${VIP_BUDOWA}</strong></div>` : '';
+function vipHero(lead) { return `<section class="vip-hero"><div class="wrap"><nav class="crumbs" aria-label="Ścieżka"><a href="#/">Strona główna</a> / Strefa VIP</nav><h1>STREFA VIP</h1><p class="lead">${lead}</p>${vipBudowa}</div></section>`; }
 function vip() {
   if (vipOn()) return vipHero('Witaj w Strefie VIP. Masz dostęp na tym urządzeniu: na stronie i w aplikacji.') + `
     <section class="page"><div class="wrap">
@@ -626,7 +625,7 @@ function vip() {
             <form class="vipf" autocomplete="off"><label class="small" for="vipcode">Wpisz kod dostępu</label><div class="row" style="margin-top:6px"><input id="vipcode" name="code" required placeholder="VIP-XXXX-XXXX" style="flex:1;min-width:170px;padding:12px;font-size:1rem;text-transform:uppercase"><button class="btn gold" type="submit">Wejdź</button></div><p class="xs faint vipmsg" role="status" style="margin:8px 0 0"></p></form>
             <p class="xs faint">Nie masz kodu, choć wspierasz? Napisz: ${mail('link')}.</p></div>
         </div></div>
-      <div class="grid g2" style="margin-top:22px"><div class="card"><p class="eyebrow">Dostęp</p><h3>Każdy próg wsparcia</h3><p class="small muted">Informator, Śledczy i Mecenas: Strefa VIP na stronie i w aplikacji. Newsletter od pierwszego progu.</p><a class="btn ghost sm" href="#/wesprzyj">Zobacz progi</a></div><div class="card"><p class="eyebrow">Zawartość</p><h3>W przygotowaniu</h3><p class="small muted">Lista materiałów Strefy VIP pojawi się tutaj po zatwierdzeniu.</p></div></div>
+      <div class="grid g2" style="margin-top:22px"><div class="card"><p class="eyebrow">Dostęp</p><h3>Każdy próg wsparcia</h3><p class="small muted">Informator, Śledczy i Mecenas: Strefa VIP na stronie i w aplikacji. Newsletter od pierwszego progu.</p><a class="btn ghost sm" href="#/wesprzyj">Zobacz progi</a></div><div class="card"><p class="eyebrow">Zawartość</p><h3>W budowie</h3><p class="small muted">Kolejne materiały będą pojawiały się tutaj na bieżąco.</p></div></div>
       <div class="row" style="margin-top:22px">${PAY_ON ? `<a class="btn gold" href="${YT_JOIN}" ${ext}>Dołącz na YouTube</a>` : ''}<a class="btn ghost" href="#/wesprzyj">Porównaj progi</a></div>${PAY_ON ? '' : PAY_SOON}
     </div></section>`;
 }
