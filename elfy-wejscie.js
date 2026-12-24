@@ -71,8 +71,9 @@
     if (e.key === 'Escape') { zamknij(true); return; }
     if (e.key === 'Tab') { // fokus zostaje w oknie
       e.preventDefault();
-      var widoczny = dzwiek.style.display !== 'none';
-      (widoczny && document.activeElement !== dzwiek ? dzwiek : pomin).focus();
+      var lista = Array.prototype.filter.call(okno.querySelectorAll('button,a'), function (x) { return x.offsetParent !== null; });
+      var nr = lista.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1);
+      if (lista.length) lista[(nr + lista.length) % lista.length].focus();
     }
   }
   function zamknij(zapamietaj) {
@@ -91,13 +92,55 @@
       film.load();
     }, 750);
   }
+  function link(tekst, adres, tlo, kolor, rozmiar) {
+    var a = el('a', {
+      display: 'block', boxSizing: 'border-box', width: '100%', padding: '20px 14px', borderRadius: '14px',
+      font: '800 ' + rozmiar + '/1.150 system-ui, -apple-system, Arial, sans-serif', textAlign: 'center',
+      textDecoration: 'none', background: tlo, color: kolor
+    }, tekst);
+    a.href = adres;
+    a.addEventListener('click', function () { zamknij(true); });
+    return a;
+  }
+  function koniec() { // po filmie: ściągnij aplikację, otwórz kopertę albo przejdź na stronę
+    if (zamkniete) return;
+    if (!podglad) { try { localStorage.setItem(KLUCZ, '1'); } catch (e) {} }
+    pasek.style.display = 'none';
+    var tlo = el('div', { position: 'absolute', top: '0', left: '0', right: '0', bottom: '0', background: 'rgba(0,0,0,.93)', overflow: 'auto', display: 'flex' });
+    var ramka = el('div', { margin: 'auto', width: '100%', maxWidth: '440px', boxSizing: 'border-box', padding: '24px 20px', display: 'grid', gap: '16px', justifyItems: 'center' });
+    var maApke = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    var pierwszy;
+    if (!maApke) {
+      var ikona = el('img', { width: '132px', height: '132px', borderRadius: '30px', display: 'block' });
+      ikona.src = '/icons/icon-192.png';
+      ikona.alt = '';
+      ramka.appendChild(ikona);
+      ramka.appendChild(el('p', { margin: '0', color: '#fff', font: '700 24px/1.250 system-ui, -apple-system, Arial, sans-serif', textAlign: 'center' }, 'Miej Bez Maski w telefonie. Bezpłatnie.'));
+      pierwszy = link('ŚCIĄGNIJ APLIKACJĘ', '#/aplikacja', '#e0182d', '#fff', '28px');
+      pierwszy.style.padding = '26px 10px';
+      pierwszy.setAttribute('data-install', ''); // na Androidzie od razu okno instalacji (site.js)
+      ramka.appendChild(pierwszy);
+      if (pierwszy.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        pierwszy.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.040)' }, { transform: 'scale(1)' }], { duration: 1300, iterations: Infinity });
+      }
+    }
+    var koperta = link('OTWÓRZ KOPERTĘ', '#/teczka/sledztwo-stycznia-2027', '#ffd400', '#111', '22px');
+    ramka.appendChild(koperta);
+    var dalej = link('Przejdź na stronę', '#/', 'transparent', '#fff', '19px');
+    dalej.style.padding = '12px';
+    dalej.style.textDecoration = 'underline';
+    ramka.appendChild(dalej);
+    tlo.appendChild(ramka);
+    okno.appendChild(tlo);
+    (pierwszy || koperta).focus({ preventScroll: true });
+  }
   function pilnuj() { // film nie rusza przez 8 s: wpuść widza na stronę
     clearTimeout(straznik);
     straznik = setTimeout(function () { if (!ruszyl) zamknij(false); }, 8000);
   }
 
   film.addEventListener('playing', function () { ruszyl = true; clearTimeout(straznik); });
-  film.addEventListener('ended', function () { zamknij(true); });
+  film.addEventListener('ended', koniec);
   film.addEventListener('error', function () { zamknij(false); });
   pomin.addEventListener('click', function () { zamknij(true); });
   dzwiek.addEventListener('click', function () { // od początku, już z muzyką

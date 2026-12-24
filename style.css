@@ -562,3 +562,34 @@ html.font-press .bm-logo{font-family:'Montserrat','Archivo',sans-serif}
 .okl-leg{margin-top:18px}
 .okl-r.s{font-size:3.7cqw;line-height:1.2}
 .vip-bud{margin:12px 0 16px;max-width:680px}
+/* okładka zapowiedzi: najpierw to, że ujawniamy (pole "mega" w data/okladki.json) */
+.okl-m{background:linear-gradient(160deg,#f0e5ca,#dccba4);text-shadow:none;text-align:center;text-transform:uppercase;font-weight:900;line-height:1}
+.okl-m>div{position:absolute;left:0;right:0}
+.okm-top{top:0;height:17cqw;display:flex;align-items:center;justify-content:center;background:#c8102e;color:#fff;font-size:11.6cqw;letter-spacing:.03em}
+.okm-kiedy{top:21cqw;font-size:8cqw;letter-spacing:.06em}
+.okm-u{top:29.5cqw;font-size:15.2cqw;letter-spacing:-.02em;color:#c8102e}
+.okm-m{top:46.5cqw;font-size:7.5cqw}
+.okm-k{top:54.5cqw;font-size:19cqw;letter-spacing:-.02em}
+.okl-m .okm-mid{top:76cqw;left:6cqw;right:5cqw;display:flex;gap:5cqw;align-items:center;text-align:left}
+.okm-mid img{width:30cqw;height:37cqw;object-fit:cover;object-position:50% 20%;border:1.2cqw solid #fff8e6;box-shadow:0 .6cqw 2.6cqw #0006;flex:none;transform:rotate(-2deg)}
+.okm-mid p{margin:0 0 4.5cqw;font-size:7.4cqw;line-height:1.12;max-width:none;color:inherit}
+.okm-mid b{color:#c8102e;font-weight:900}
+.okm-st{display:inline-block;border:1cqw solid #c8102e;color:#c8102e;font-size:5.6cqw;letter-spacing:.06em;padding:1.6cqw 2.4cqw;transform:rotate(-3deg)}
+.okm-dol{bottom:0;height:22cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#141210;color:#ffd400;font-size:7.8cqw}
+.okm-dol small{font-size:5.4cqw;font-weight:800;color:#fff;margin-bottom:1.6cqw}
+.okl-page-m{max-width:460px}
+/* Ściągnij aplikację: pasek pod menu i instrukcja obrazkowa na iPhonie */
+.app-top{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 16px;border:0;background:var(--red);color:#fff;text-decoration:none;font-size:clamp(20px,5.600vw,24px);line-height:1.1}
+.app-top b{font-size:inherit;font-weight:800;letter-spacing:.03em}.app-top svg{width:28px;height:28px;flex:none}
+.app-top:hover{background:#f0263b}
+.app-now{font-size:18px;font-weight:800;padding:15px 22px}
+.app-inapp{border:2px solid var(--gold);margin-bottom:16px}
+.ios-guide{display:grid;gap:14px;margin:0 0 26px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.ios-guide .card{text-align:center;padding:22px 18px}
+.ios-guide i{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:800;font-size:28px}
+.ios-guide h3{font-size:26px;margin:12px 0 16px}.ios-guide p{font-size:18px;margin:12px 0 0}
+.ig-ico{width:130px;height:130px;margin:0 auto;border-radius:28px;background:#fff;color:#0a66d8;display:flex;align-items:center;justify-content:center}.ig-ico svg{width:88px;height:88px}
+.ig-dots{letter-spacing:.1em;font-size:24px;vertical-align:-2px}
+.ig-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;color:#111;border-radius:14px;padding:18px;font-size:20px;font-weight:700;text-align:left}
+.ig-row b{border:2.500px solid #111;border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;flex:none}
+.ig-add{display:inline-block;background:#0a66d8;color:#fff;font-size:26px;font-weight:800;border-radius:999px;padding:14px 40px}

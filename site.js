@@ -38,7 +38,7 @@ function header(top) {
     <div class="mast-social">${socialsHtml('socials')}${ytBtn()}</div>
     <a class="btn-informator" href="#/informator"><i aria-hidden="true"></i>INFORMATOR</a>
   </div>
-  <nav class="nav" aria-label="Działy"><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav></header>`;
+  <nav class="nav" aria-label="Działy"><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>${appTop(top)}</header>`;
 }
 function footer() {
   return `<footer class="foot"><div class="wrap">
@@ -247,6 +247,12 @@ const statusAkt = t => okl(t) ? okl(t).status : t.status;
 const longWord = s => Math.max(...String(s).split(/[\s-]+/).map(w => w.length));
 function okladka(t) {
   const o = okl(t); if (!o) return '';
+  if (o.mega) return `<div class="okl okl-m">
+    <div class="okm-top">Tylko u nas</div>
+    <div class="okm-kiedy">W styczniu</div><div class="okm-u">Ujawniamy</div>
+    <div class="okm-m">macki profesorskiej</div><div class="okm-k">Kamorry</div>
+    <div class="okm-mid"><img src="${esc(o.foto)}" alt="" width="320" height="400"><div><p>Działała w Polsce <b>od kilku dekad</b></p><span class="okm-st">${esc(o.status)}</span></div></div>
+    <div class="okm-dol"><small>Sprawa ma związek z</small>Collegium Humanum</div></div>`;
   const lw = longWord(o.nazwa), size = lw > 12 ? 'xs' : lw > 9 ? 's' : '';
   return `<div class="okl${o.kolor === '#e6c200' ? ' okl-y' : ''}" style="--c:${esc(o.kolor)}">
     <div class="okl-st">${[o.status, o.status2].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>
@@ -358,7 +364,7 @@ function teczka(id, sub, slug) {
       <div class="cover-main">
         <p class="eyebrow">${t.group ? esc(t.group) + ' · ' : ''}Akta sprawy</p>
         <h1>${esc(t.title)}</h1>
-        ${okl(t) ? `<div class="okl-page">${okladka(t)}${okl(t).autor ? `<p class="xs faint">Zdjęcie: ${esc(okl(t).autor)}</p>` : ''}</div>` : ''}
+        ${okl(t) ? `<div class="okl-page${okl(t).mega ? ' okl-page-m' : ''}">${okladka(t)}${okl(t).autor ? `<p class="xs faint">Zdjęcie: ${esc(okl(t).autor)}</p>` : ''}</div>` : ''}
         <p><span class="tag">${esc(statusAkt(t))}</span> <span class="xs faint">Ostatnia zmiana: ${fmtD(t.updated)}</span></p>
         ${counters(t)}
         <p class="lead">${esc(t.lead)}</p>
@@ -704,7 +710,17 @@ const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); INSTALL = e; });
 window.addEventListener('appinstalled', () => { INSTALL = null; document.querySelectorAll('.app-btn').forEach(b => b.remove()); const m = document.querySelector('.app-msg'); if (m) m.textContent = 'Aplikacja jest zainstalowana. Ikona Bez Maski jest na ekranie telefonu.'; });
 const PHONE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v7m-3-3 3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function appBtn(cls) { return isStandalone() ? '' : `<a class="btn app-btn ${cls || ''}" href="#/aplikacja" data-install>${PHONE}<span><b>APLIKACJA NA TELEFON</b><small>Ściągnij</small></span></a>`; }
+function appBtn(cls) { return isStandalone() ? '' : `<a class="btn app-btn ${cls || ''}" href="#/aplikacja" data-install>${PHONE}<span><b>ŚCIĄGNIJ APLIKACJĘ</b><small>Bezpłatna, na telefon</small></span></a>`; }
+/* duży przycisk na samej górze, pod menu */
+function appTop(top) { return isStandalone() || top === 'aplikacja' ? '' : `<a class="app-btn app-top" href="#/aplikacja" data-install>${PHONE}<b>ŚCIĄGNIJ APLIKACJĘ</b></a>`; }
+const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.500 21h11a1.500 1.500 0 0 0 1.500-1.500v-9A1.500 1.500 0 0 0 17.500 9H16M12 15V3m-3.500 3.500L12 3l3.500 3.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* przeglądarka wbudowana w Facebooka, Instagram, TikToka: stamtąd aplikacji nie da się dodać */
+const inApp = () => /FBAN|FBAV|Instagram|TikTok|musical_ly|BytedanceWebview/i.test(navigator.userAgent);
+const inAppNote = () => inApp() ? `<div class="card app-inapp"><h3>Najpierw otwórz stronę w ${isIOS() ? 'Safari' : 'Chrome'}</h3><p>Stuknij trzy kropki w rogu ekranu i wybierz otwarcie w przeglądarce. Możesz też wpisać tam <b>bezmaski.me</b>.</p></div>` : '';
+const iosGuide = () => `<div class="ios-guide" id="ios-guide">
+    <div class="card"><i>1</i><h3>Stuknij ten znaczek</h3><div class="ig-ico">${SHARE}</div><p>Jest na pasku przeglądarki, na dole albo na górze ekranu.</p><p>Nie ma go? Stuknij najpierw trzy kropki <b class="ig-dots">•••</b></p></div>
+    <div class="card"><i>2</i><h3>Przewiń listę i wybierz</h3><div class="ig-row"><span>Do ekranu początkowego</span><b>+</b></div></div>
+    <div class="card"><i>3</i><h3>Stuknij</h3><div class="ig-add">Dodaj</div><p>Gotowe. Ikona Bez Maski jest w telefonie.</p></div></div>`;
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-install]'); if (!b || !INSTALL) return;
   e.preventDefault(); INSTALL.prompt(); const r = await INSTALL.userChoice.catch(() => null); if (r && r.outcome === 'accepted') INSTALL = null;
@@ -712,14 +728,14 @@ document.addEventListener('click', async e => {
 function aplikacja() {
   const ios = isIOS();
   const steps = (h, li) => `<div class="card app-step"><h3>${h}</h3><ol>${li.map(x => `<li>${x}</li>`).join('')}</ol></div>`;
-  const iphone = steps('iPhone i iPad (Safari)', ['Otwórz <b>bezmaski.me</b> w przeglądarce Safari.', 'Naciśnij przycisk <b>Udostępnij</b> (kwadrat ze strzałką w górę, na dole ekranu).', 'Przewiń listę i wybierz <b>Do ekranu początkowego</b>.', 'Naciśnij <b>Dodaj</b> w prawym górnym rogu.']);
-  const android = steps('Android (Chrome)', ['Otwórz <b>bezmaski.me</b> w przeglądarce Chrome.', 'Naciśnij przycisk <b>Zainstaluj</b> powyżej albo menu (trzy kropki w prawym górnym rogu).', 'Wybierz <b>Zainstaluj aplikację</b> lub <b>Dodaj do ekranu głównego</b>.', 'Potwierdź <b>Zainstaluj</b>.']);
-  const pc = steps('Komputer (Chrome lub Edge)', ['Otwórz <b>bezmaski.me</b>.', 'Naciśnij przycisk <b>Zainstaluj</b> powyżej albo ikonę instalacji na końcu paska adresu.', 'Potwierdź <b>Zainstaluj</b>. Ikona pojawi się na pulpicie.']);
-  const body = isStandalone() ? `<p class="app-msg card">Korzystasz już z aplikacji Bez Maski.</p>` : `
+  const iphone = steps('iPhone i iPad (Safari)', ['Otwórz <b>bezmaski.me</b> w przeglądarce Safari.', 'Naciśnij przycisk <b>Udostępnij</b> (kwadrat ze strzałką w górę). Nie ma go? Najpierw trzy kropki.', 'Przewiń listę i wybierz <b>Do ekranu początkowego</b>.', 'Naciśnij <b>Dodaj</b> w prawym górnym rogu.']);
+  const android = steps('Android (Chrome)', ['Otwórz <b>bezmaski.me</b> w przeglądarce Chrome.', 'Naciśnij przycisk <b>Ściągnij aplikację</b> powyżej albo menu (trzy kropki w prawym górnym rogu).', 'Wybierz <b>Zainstaluj aplikację</b> lub <b>Dodaj do ekranu głównego</b>.', 'Potwierdź <b>Zainstaluj</b>.']);
+  const pc = steps('Komputer (Chrome lub Edge)', ['Otwórz <b>bezmaski.me</b>.', 'Naciśnij przycisk <b>Ściągnij aplikację</b> powyżej albo ikonę instalacji na końcu paska adresu.', 'Potwierdź <b>Zainstaluj</b>. Ikona pojawi się na pulpicie.']);
+  const body = isStandalone() ? `<p class="app-msg card">Korzystasz już z aplikacji Bez Maski.</p>` : `${inAppNote()}
     <div class="app-hero card"><div class="app-ico"><img src="icons/icon-192.png" width="96" height="96" alt=""></div>
       <div><h2 style="margin:0 0 6px">Bez Maski na telefonie</h2><p class="muted small" style="margin:0 0 14px">Bezpłatna. Bez sklepu z aplikacjami. Ikona na ekranie, pełny ekran, treści aktualizują się same. Ostatnio otwarte strony działają też bez internetu.</p>
-      <button class="btn red" type="button" data-install-now>${PHONE} Zainstaluj</button><p class="app-msg small muted" aria-live="polite"></p></div></div>
-    <div class="app-steps">${ios ? iphone + android : android + iphone}${pc}</div>
+      ${ios ? '<b>Trzy stuknięcia i gotowe:</b>' : `<button class="btn red app-now" type="button" data-install-now>${PHONE} ŚCIĄGNIJ APLIKACJĘ</button>`}<p class="app-msg small muted" aria-live="polite"></p></div></div>
+    ${ios ? iosGuide() : ''}<div class="app-steps">${ios ? android : android + iphone}${pc}</div>
     <p class="small muted">Aplikacja nie prosi o dostęp do kontaktów, zdjęć ani lokalizacji. Usuwa się ją jak każdą inną: przytrzymaj ikonę i wybierz Usuń.</p>`;
   return page('Aplikacja', 'Aplikacja na telefon', '', body);
 }

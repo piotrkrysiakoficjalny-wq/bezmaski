@@ -197,7 +197,8 @@
    "krypt": "Profesorska Kamorra",
    "foto": "okladki/styczen.jpg",
    "autor": "grafika, nie przedstawia prawdziwych osób",
-   "status2": "EXCLUSIVE"
+   "status2": "EXCLUSIVE",
+   "mega": true
   }
  }
 }
