@@ -257,12 +257,8 @@ const statusAkt = t => okl(t) ? okl(t).status : t.status;
 const longWord = s => Math.max(...String(s).split(/[\s-]+/).map(w => w.length));
 function okladka(t) {
   const o = okl(t); if (!o) return '';
-  if (o.mega) return `<div class="okl okl-m">
-    <p class="okm-tag">Tylko u nas</p>
-    <p class="okm-l1">Śledztwo stycznia</p>
-    <p class="okm-h">Profesorska Kamorra</p>
-    <p class="okm-p">Ujawniamy macki grupy, która działała w&nbsp;Polsce od kilku dekad.</p>
-    <p class="okm-dol">Sprawa ma związek z&nbsp;Collegium Humanum</p></div>`;
+  if (o.mega) return `<div class="okl okl-m"><img src="${esc(o.foto)}" alt="Tablica śledcza: portrety ludzi w maskach połączone czerwoną nicią, pod nimi stosy dyplomów" width="1000" height="1400">
+    <div class="okm-t"><p class="okm-tag">Tylko u nas</p><p class="okm-h">Profesorska Kamorra</p><p class="okm-p">Ujawniamy w styczniu</p></div></div>`;
   const lw = longWord(o.nazwa), size = lw > 12 ? 'xs' : lw > 9 ? 's' : '';
   return `<div class="okl${o.kolor === '#e6c200' ? ' okl-y' : ''}" style="--c:${esc(o.kolor)}">
     <div class="okl-st">${[o.status, o.status2].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>

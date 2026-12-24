@@ -562,14 +562,14 @@ html.font-press .bm-logo{font-family:'Montserrat','Archivo',sans-serif}
 .okl-leg{margin-top:18px}
 .okl-r.s{font-size:3.7cqw;line-height:1.2}
 .vip-bud{margin:12px 0 16px;max-width:680px}
-/* okładka zapowiedzi (pole "mega" w data/okladki.json): sama typografia, bez efektów */
-.okl-m{background:#101012;border:1px solid #3a3a40;color:#f3efe7;text-shadow:none;display:flex;flex-direction:column;padding:9% 8% 8%;box-sizing:border-box}
+/* okładka zapowiedzi (pole "mega" w data/okladki.json): ilustracja na całą okładkę, tytuł na dole */
+.okl-m{background:#0a0807;border:1px solid #3a3a40;color:#f3efe7;text-shadow:none;box-sizing:border-box;overflow:hidden}
+.okl-m>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;padding:0;border:0;box-shadow:none;transform:none}
+.okl-m .okm-t{position:absolute;left:0;right:0;bottom:0;padding:0 5% 5%;text-align:center}
 .okl-m p{margin:0;max-width:none}
-.okl-m .okm-tag{align-self:flex-start;background:var(--red);color:#fff;font-family:var(--sans);font-weight:800;font-size:6.2cqw;line-height:1;letter-spacing:.05em;text-transform:uppercase;padding:2.6cqw 3.4cqw}
-.okl-m .okm-l1{margin-top:12cqw;font-family:var(--sans);font-weight:600;font-size:6.2cqw;line-height:1.2;color:#cfc9bf}
-.okl-m .okm-h{margin-top:2.5cqw;font-family:var(--serif);font-weight:600;font-size:14.2cqw;line-height:1.05;letter-spacing:-.01em}
-.okl-m .okm-p{margin-top:7cqw;font-family:var(--serif);font-size:7.8cqw;line-height:1.28;color:#f3efe7}
-.okl-m .okm-dol{margin-top:auto;border-top:1px solid #55555c;padding-top:5cqw;font-family:var(--sans);font-weight:700;font-size:6.2cqw;line-height:1.3;color:#f3efe7}
+.okl-m .okm-tag{display:inline-block;background:var(--red);color:#fff;font-family:var(--sans);font-weight:800;font-size:5.4cqw;line-height:1;letter-spacing:.06em;text-transform:uppercase;padding:1.8cqw 2.8cqw}
+.okl-m .okm-h{margin-top:2.6cqw;font-family:var(--serif);font-weight:700;font-size:9.2cqw;line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
+.okl-m .okm-p{margin-top:1.4cqw;font-family:var(--sans);font-weight:600;font-size:6.2cqw;line-height:1.2;color:#e2dccf}
 .okl-page-m{max-width:460px}
 /* Zainstaluj aplikację: pasek pod menu i instrukcja obrazkowa na iPhonie */
 .app-top{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 16px;border:0;background:var(--red);color:#fff;text-decoration:none;font-size:clamp(20px,5.600vw,24px);line-height:1.1}
