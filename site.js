@@ -120,24 +120,12 @@ function top5() {
       <p class="xs faint">Wyświetlenia na YouTube, stan na ${fmtD(window.TOP5_STAN)}.</p></div></section>`;
 }
 
-/* ---------- zapowiedź śledztwa: osobna sekcja na stronie głównej (akta z polem "mega" w data/okladki.json) ---------- */
-const zapT = () => allT().find(t => okl(t) && okl(t).mega);
-function zapowiedzHome() {
-  const t = zapT(); if (!t) return '';
-  return `<section class="section zap" id="zapowiedz"><div class="wrap zap-g">
-      <a class="zap-o" href="#/teczka/${t.id}" aria-label="Otwórz akta: ${esc(t.title)}">${okladka(t)}</a>
-      <div class="zap-t"><p class="eyebrow">Akta · śledztwo stycznia</p><h2>Profesorska Kamorra</h2>
-        <p>W styczniu ujawniamy macki profesorskiej kamorry, która działała w Polsce od kilku dekad.</p><p>Sprawa ma związek z Collegium Humanum.</p>
-        <a class="btn red" href="#/teczka/${t.id}">Otwórz akta</a></div></div></section>`;
-}
-
 /* ---------- strona główna ---------- */
 function home() {
   // Najnowszy materiał stoi na górze tylko przez 7 dni od publikacji; potem trafia do „Najnowszych odcinków”.
   const swiezy = VIDEOS[0] && Date.now() - new Date(VIDEOS[0].at) < 7 * 864e5;
   const latest = swiezy ? VIDEOS.slice(1, 7) : VIDEOS.slice(0, 6);
   return `${newsBar() ? `<div class="wrap" style="padding-top:14px">${newsBar()}</div>` : ''}${swiezy ? `<section class="section first-film"><div class="wrap"><a class="card ff-card" href="#/film/${VIDEOS[0].id}"><div class="thumb-wrap"><img class="thumb-img" src="https://i.ytimg.com/vi/${VIDEOS[0].id}/hqdefault.jpg" alt="" width="480" height="360"></div><div class="ff-body"><p class="eyebrow"><span class="tag red">Najnowszy materiał</span> ${fmtD(VIDEOS[0].at)}</p><h2 class="ff-h">${esc(VIDEOS[0].title)}</h2><span class="btn sm primary">Oglądaj</span></div></a></div></section>` : ''}
-    ${zapowiedzHome()}
     ${top5()}
 
     <section class="section radar-sec"><div class="wrap"><div class="radar-box"><div class="rb-head"><div><p class="eyebrow">Info dnia</p><h2>Trzy wydania dnia</h2></div><a class="btn sm" href="#/info-dnia">Całe Info dnia</a></div>${liveBanner()}${radarSlots()}<h3 class="fmt-h">Formaty uzupełniające</h3>${formatyCards()}</div><div class="push-home">${pushCard()}</div></div></section>
@@ -152,7 +140,7 @@ function home() {
     <section class="section"><div class="wrap">
       <div class="sect-head"><h2>Akta Bez Maski</h2><a class="link small" href="#/teczki">Wszystkie akta</a></div>
       <p class="muted small" style="margin-top:-10px">Materiał się kończy. Sprawa trwa.</p>
-      <div class="grid g4">${allT().filter(t => t.group !== 'Moje sprawy sądowe' && t !== zapT()).slice(0, 8).map(teczkaCard).join('')}</div>
+      <div class="grid g4">${allT().filter(t => t.group !== 'Moje sprawy sądowe' && t.group !== 'Zapowiedź').slice(0, 8).map(teczkaCard).join('')}</div>
     </div></section>
 
     <section class="hero"><div class="wrap">
@@ -271,8 +259,6 @@ const statusAkt = t => okl(t) ? okl(t).status : t.status;
 const longWord = s => Math.max(...String(s).split(/[\s-]+/).map(w => w.length));
 function okladka(t) {
   const o = okl(t); if (!o) return '';
-  if (o.mega) return `<div class="okl okl-m"><img src="${esc(o.foto)}" alt="Tablica śledcza: portrety ludzi w maskach połączone czerwoną nicią, pod nimi stosy dyplomów" width="1000" height="1400">
-    <div class="okm-t"><p class="okm-tag">Tylko u nas</p><p class="okm-h">Profesorska Kamorra</p><p class="okm-p">Ujawniamy w styczniu</p></div></div>`;
   const lw = longWord(o.nazwa), size = lw > 12 ? 'xs' : lw > 9 ? 's' : '';
   return `<div class="okl${o.kolor === '#e6c200' ? ' okl-y' : ''}" style="--c:${esc(o.kolor)}">
     <div class="okl-st">${[o.status, o.status2].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>
@@ -350,8 +336,8 @@ function counters(t) {
 function teczkaCard(t) {
   if (okl(t)) return `<a class="okl-card" href="#/teczka/${t.id}" aria-label="Akta: ${esc(t.title)}${okl(t).krypt ? `, ${esc(okl(t).rodzaj)} ${esc(okl(t).krypt)}` : ''}">${okladka(t)}${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}</a>`;
   const v = (t.videos || [])[0];
-  return `<a class="card tcard" href="#/teczka/${t.id}">${v ? `<div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"></div>` : t.group === 'Książki' ? `<div class="thumb-wrap"><div class="book-cover tbook" aria-hidden="true"><span>${esc(t.title)}</span><small>PIOTR KRYSIAK</small></div></div>` : '<div class="thumb-wrap"><div class="thumb">AKTA</div></div>'}
-    ${t.group === 'Książki' ? '' : `<span class="tag">${esc(t.status)}</span>`}${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}${t.group ? `<p class="eyebrow" style="margin:8px 0 0">${esc(t.group)}</p>` : ''}<h3>${esc(t.title)}</h3></a>`;
+  return `<a class="card tcard" href="#/teczka/${t.id}">${v ? `<div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"></div>` : t.group === 'Książki' ? `<div class="thumb-wrap"><div class="book-cover tbook" aria-hidden="true"><span>${esc(t.title)}</span><small>PIOTR KRYSIAK</small></div></div>` : t.group === 'Zapowiedź' ? '' : '<div class="thumb-wrap"><div class="thumb">AKTA</div></div>'}
+    ${t.group === 'Książki' ? '' : `<span class="tag">${esc(t.status)}</span>`}${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}${t.group && t.group !== t.status ? `<p class="eyebrow" style="margin:8px 0 0">${esc(t.group)}</p>` : ''}<h3>${esc(t.title)}</h3></a>`;
 }
 function teczki() {
   const T = allT(), groups = [['Zapowiedź', 'Pierwsze śledztwo nowego roku.'], ['Collegium Humanum', 'Osiem osobnych spraw. Każda osoba ma własną okładkę, adres i spis treści.'], ['Polskie wątki Epsteina', null], ['Książki', 'Akta książek autora. Ustalenia opierają się na publikacjach prasowych i katalogowych, z linkami do źródeł.']];
@@ -384,7 +370,7 @@ function teczka(id, sub, slug) {
       <div class="cover-main">
         <p class="eyebrow">${t.group ? esc(t.group) + ' · ' : ''}Akta sprawy</p>
         <h1>${esc(t.title)}</h1>
-        ${okl(t) ? `<div class="okl-page${okl(t).mega ? ' okl-page-m' : ''}">${okladka(t)}${okl(t).autor && !okl(t).mega ? `<p class="xs faint">Zdjęcie: ${esc(okl(t).autor)}</p>` : ''}</div>` : ''}
+        ${okl(t) ? `<div class="okl-page">${okladka(t)}${okl(t).autor ? `<p class="xs faint">Zdjęcie: ${esc(okl(t).autor)}</p>` : ''}</div>` : ''}
         <p><span class="tag">${esc(statusAkt(t))}</span> <span class="xs faint">Ostatnia zmiana: ${fmtD(t.updated)}</span></p>
         ${counters(t)}
         <p class="lead">${esc(t.lead)}</p>

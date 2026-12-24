@@ -186,19 +186,6 @@
    "krypt": "Niby jego dziecko",
    "foto": "okladki/sylwetka.jpg",
    "autor": ""
-  },
-  "sledztwo-stycznia-2027": {
-   "sygn": "B_M 18/01/01/27",
-   "nazwa": "Śledztwo stycznia",
-   "rola": "nieujawniane nazwiska profesorów i wykładowców",
-   "status": "TOP SECRET",
-   "kolor": "#e6c200",
-   "rodzaj": "kryptonim",
-   "krypt": "Profesorska Kamorra",
-   "foto": "okladki/styczen-tablica.jpg",
-   "autor": "grafika, nie przedstawia prawdziwych osób",
-   "status2": "EXCLUSIVE",
-   "mega": true
   }
  }
 }
