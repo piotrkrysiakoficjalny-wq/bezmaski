@@ -463,7 +463,7 @@ function teczka(id, sub, slug) {
         <p><span class="tag">${esc(statusAkt(t))}</span> <span class="xs faint">Ostatnia zmiana: ${fmtD(t.updated)}</span></p>
         ${counters(t)}
         <p class="lead">${esc(t.lead)}</p>
-        <div class="row"><a class="btn primary" href="#/teczka/${t.id}/spis">Spis treści</a><a class="btn red" href="#/informator">Wiesz coś w tej sprawie?</a></div>
+        <div class="row">${chapters(t)[0] ? `<a class="btn primary" href="#/teczka/${t.id}/r/${esc(chapters(t)[0].slug)}">Przeczytaj cały tekst</a>` : ''}<a class="btn${chapters(t).length ? '' : ' primary'}" href="#/teczka/${t.id}/spis">Spis treści</a><a class="btn red" href="#/informator">Wiesz coś w tej sprawie?</a></div>
         <p class="xs faint" style="margin-top:14px">Strona 1 z 2 · okładka</p>
       </div>
       ${main ? `<div class="cover-film">${player(main.id)}<p class="small" style="margin:8px 0 0">${esc(main.title)}</p></div>` : ''}
@@ -496,11 +496,35 @@ function teczkaSekcja(t, k) {
   return `<section class="page"><div class="wrap">${tCrumbs(t, p[1])}<p class="eyebrow">${esc(t.title)} · przekładka</p><h1>${esc(p[1])}</h1>
     <div class="prose">${list.map(e => `<div class="card entry">${e.when ? `<p class="xs faint" style="margin:0 0 4px">${esc(e.when)}</p>` : ''}<p style="margin:0">${esc(e.text)}</p>${srcLine(e)}</div>`).join('')}</div>${pager(t, `#/teczka/${t.id}/${k}`)}</div></section>`;
 }
+function videoCredit(t, r, id) {
+  const v = (t.videos || []).find(x => x.id === id);
+  const tagged = v && /\(([^)]+)\)\s*$/.exec(v.title || '');
+  if (tagged) return tagged[1];
+  return String(r.outlet || '').replace(/\.(pl|com|eu|tv)$/i, '');
+}
+function chapterBody(body, t, r) {
+  return String(body || '').split(/\n\s*\n/).map(x => {
+    const p = String(x).trim();
+    if (p.startsWith('## ')) return `<h2>${esc(p.slice(3))}</h2>`;
+    const film = /^\[\[film:([A-Za-z0-9_-]{11})\]\]$/.exec(p);
+    if (film) {
+      const credit = videoCredit(t, r, film[1]);
+      return `${player(film[1])}${credit ? `<p class="film-cap">Wideo: ${esc(credit)}</p>` : ''}`;
+    }
+    return `<p>${esc(x)}</p>`;
+  }).join('');
+}
+function chapterMeta(r) {
+  if (r.author && r.outlet && r.url) {
+    return `<p class="chapter-src">Materiał z ${esc(r.outlet)}. Autor: ${esc(r.author)}${r.date ? ', ' + fmtD(r.date) : ''}. Tekst opisuje stan z dnia publikacji. <a class="link" href="${esc(r.url)}" ${ext}>Oryginał w Gońcu</a></p>`;
+  }
+  return r.date ? `<p class="xs faint">${fmtD(r.date)}</p>` : '';
+}
 function teczkaRozdzial(t, slug) {
   const r = chapters(t).find(x => x.slug === slug); if (!r) return notFound();
   const body = r.paid && !r.body ? `<div class="card vip-card locked">${lockBadge()}<p class="small muted" style="margin-top:10px">Ten rozdział jest dla Klubowiczów. Odblokuje się automatycznie po potwierdzeniu płatności, gdy uruchomimy płatności w Klubie.</p></div>`
-    : `<div class="prose">${String(r.body || '').split(/\n\s*\n/).map(x => `<p>${esc(x)}</p>`).join('')}</div>`;
-  return `<section class="page"><div class="wrap">${tCrumbs(t, r.title)}<p class="eyebrow">${esc(t.title)} · rozdział</p><h1>${esc(r.title)}</h1>${r.date ? `<p class="xs faint">${fmtD(r.date)}</p>` : ''}${body}${pager(t, `#/teczka/${t.id}/r/${r.slug}`)}</div></section>`;
+    : `<div class="prose">${chapterBody(r.body, t, r)}</div>`;
+  return `<section class="page"><div class="wrap">${tCrumbs(t, r.title)}<p class="eyebrow">${esc(t.title)} · rozdział</p><h1>${esc(r.title)}</h1>${chapterMeta(r)}${body}${pager(t, `#/teczka/${t.id}/r/${r.slug}`)}</div></section>`;
 }
 
 /* ---------- procesy ---------- */
