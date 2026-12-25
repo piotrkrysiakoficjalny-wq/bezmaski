@@ -10,6 +10,10 @@ const C = window.CONTENT;
 const YT = YOUTUBE.url;
 const ext = 'target="_blank" rel="noopener noreferrer"';
 const PAY_ON = !!(window.PAYMENT && window.PAYMENT.enabled);
+// Film na stronie książek. Włącz dopiero po wgraniu pliku: BOOKS_FILM.on = true. Podgląd: ?film=1 (przed #).
+const BOOKS_FILM = { on: false, src: 'ksiazki-film.mp4', poster: 'ksiazki-film.jpg', title: 'Film o moich książkach', note: 'Czyta lektor AI.' };
+const booksFilmPreview = () => /[?&]film=1(&|$)/.test(location.search);
+const booksFilmWanted = () => !!(BOOKS_FILM && BOOKS_FILM.src && (BOOKS_FILM.on || booksFilmPreview()));
 // Czcionki w stylu prasowym (Source Serif 4 + Inter, licencja SIL OFL) — domyślne od 6.12.2026. Powrót do starych: ?font=0, ponowne włączenie: ?font=lemonde.
 const FONT_PRESS = (() => { try { const q = new URLSearchParams(location.search).get('font'); if (q === '0') localStorage.setItem('bm_font', 'old'); if (q === 'lemonde') localStorage.removeItem('bm_font'); return localStorage.getItem('bm_font') !== 'old'; } catch (e) { return true; } })();
 if (FONT_PRESS) { document.documentElement.classList.add('font-press'); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap'; document.head.appendChild(l); }
@@ -603,12 +607,32 @@ function bookCover(b, cls = '') {
   if (b.img) return `<img class="book-photo ${cls}" loading="lazy" src="${esc(b.img)}" alt="Okładka książki: ${esc(b.title)}">`;
   return `<div class="book-cover ${cls}" aria-hidden="true"><span>${esc(b.title)}</span><small>PIOTR KRYSIAK</small></div>`;
 }
+function booksFilmHtml() {
+  if (!booksFilmWanted()) return '';
+  const poster = BOOKS_FILM.poster ? ` poster="${esc(BOOKS_FILM.poster)}"` : '';
+  return `<section class="books-film" aria-labelledby="books-film-title">
+    <h2 id="books-film-title">${esc(BOOKS_FILM.title)}</h2>
+    <div class="books-film-player"><video controls playsinline webkit-playsinline preload="none"${poster} width="960" height="540" src="${esc(BOOKS_FILM.src)}"></video></div>
+    ${BOOKS_FILM.note ? `<p class="books-film-note">${esc(BOOKS_FILM.note)}</p>` : ''}
+    <button class="btn" type="button" data-books-scroll>Zobacz książki</button>
+  </section>`;
+}
+function stopBooksFilm() {
+  $$('.books-film video').forEach(v => { try { v.pause(); } catch (e) {} });
+}
+function bindBooksFilm() {
+  const box = $('.books-film'); if (!box) return;
+  const v = $('video', box), hide = () => { stopBooksFilm(); box.remove(); };
+  if (v) v.addEventListener('error', hide);
+  fetch(BOOKS_FILM.src, { method: 'HEAD', cache: 'no-store' }).then(r => { if (!r.ok) hide(); }).catch(() => {});
+}
 function ksiazki() {
   const c = cart.get(), live = priced();
   return page('Książki', 'MOJE KSIĄŻKI', 'Kup bezpośrednio u autora. Na życzenie z dedykacją.', `
+    ${booksFilmHtml()}
     ${live ? '' : '<div class="notice"><strong>Sprzedaż rusza wkrótce.</strong> Już teraz możesz zarezerwować egzemplarz. Rezerwacja jest bezpłatna i do niczego nie zobowiązuje: gdy sprzedaż ruszy, wyślemy cenę i link do płatności.</div>'}
     <div class="packs card"><h2 style="margin:0 0 6px">Ceny</h2><div class="packs-row"><div><b>${zl(BOOK_PACKS[1])}</b><span>1 książka</span></div><div><b>${zl(BOOK_PACKS[2])}</b><span>pakiet 2 książek</span></div><div><b>${zl(BOOK_PACKS[3])}</b><span>pakiet 3 książek</span></div><div><b>${zl(BOOK_PACKS[4])}</b><span>pakiet 4 książek</span></div></div><p class="xs faint" style="margin:8px 0 0">Ceny brutto, zawierają 5% VAT. Dowolne tytuły, tylko wydania papierowe. Pakiet nalicza się w koszyku sam. Koszt wysyłki podamy w potwierdzeniu.</p></div>
-    <div class="books">${BOOKS.map(b => `<div class="card book">
+    <div class="books" id="ksiazki-lista">${BOOKS.map(b => `<div class="card book">
       ${bookCover(b)}
       <div class="book-body"><h3>${esc(b.title)}</h3><p class="small muted" style="margin:0 0 8px">${b.year} · ${esc(b.pub)}${BOOK_TECZKA[b.id] ? ` · <a class="link" href="#/teczka/${BOOK_TECZKA[b.id]}">akta</a>` : ''}</p>
       ${b.desc ? `<p class="book-desc">${esc(b.desc)}</p>` : ''}
@@ -1114,6 +1138,7 @@ function sonda() {
 /* ---------- router ---------- */
 function route() { return (location.hash.replace(/^#\/?/, '') || window.BM_ROUTE || '').split('?')[0]; }
 function render() {
+  stopBooksFilm();
   const p = route().split('/');
   if (p[0] === 'poznaj-mnie' || p[0] === 'o-mnie') { location.replace('#/poznaj'); return; }
   if (p[0] === 'radar') { location.replace('#/info-dnia'); return; }
@@ -1130,6 +1155,7 @@ function render() {
   else html = (views[p[0]] || notFound)();
   $('#app').innerHTML = header(p[0]) + `<div class="with-side"><aside class="side" aria-label="Menu i wiadomości">${sideMenu(p[0])}${PASEK || newsList(1).length ? sideFeed() : ''}</aside><main id="main">${html}</main></div>` + footer() + fontPill();
   { const m = document.querySelector('.mast'); if (m) document.documentElement.style.setProperty('--mast-h', m.offsetHeight + 'px'); }
+  bindBooksFilm();
   if (p[0] === 'sonda' && window.BMSonda) BMSonda.mount(document.getElementById('sonda-root'));
   const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-biezaco': 'NA BIEŻĄCO', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — jedyny oficjalny serwis Piotra Krysiaka', rentgen: 'RTG LIVE — Rentgen na żywo', 'info-dnia': 'Info dnia', teczki: 'Akta', wideo: 'Bez Maski — odcinki', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', 'w-mediach': 'W mediach', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu', sonda: 'Anonimowa sonda' };
   if (p[0] === 'watek') { const u = (window.HUBY || []).find(x => x.id === p[1]); document.title = (u ? (u.seoTitle || u.title) : 'Wątek') + ' · Bez Maski'; return; }
@@ -1137,8 +1163,8 @@ function render() {
   document.title = p[0] === '' ? titles[''] : (titles[p[0]] || 'Bez Maski') + ' · Bez Maski';
 }
 document.addEventListener('submit', e => { const f = e.target.closest('.nlf'); if (f) { e.preventDefault(); submitNl(f); } const o = e.target.closest('.order'); if (o) { e.preventDefault(); submitOrder(o); } });
-document.addEventListener('click', e => { const q = e.target.closest('.qty [data-q]'); if (q) bumpQty(q); const d = e.target.closest('[data-dig]'); if (d) toggleDigital(d); });
-window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+document.addEventListener('click', e => { const q = e.target.closest('.qty [data-q]'); if (q) bumpQty(q); const d = e.target.closest('[data-dig]'); if (d) toggleDigital(d); const s = e.target.closest('[data-books-scroll]'); if (s) { const list = $('#ksiazki-lista'); if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+window.addEventListener('hashchange', () => { stopBooksFilm(); render(); window.scrollTo(0, 0); });
 const getJ = u => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
 async function refreshStats() {
   const s = await getJ('data/stats.json'); if (!s || !s.videos) return;
