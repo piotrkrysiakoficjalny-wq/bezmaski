@@ -19,7 +19,7 @@ const PAY_SOON = '<p class="small muted" style="margin-top:12px">Płatności w K
 function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3600); }
 
 /* ---------- elementy wspólne ---------- */
-const NAV = [['info-dnia', 'INFO DNIA'], ['teczki', 'AKTA'], ['wideo', 'BEZ MASKI'], ['rentgen', 'RTG LIVE'], ['ksiazki', 'KSIĄŻKI'], ['vip', 'VIP'], ['wesprzyj', 'WESPRZYJ'], ['poznaj', 'POZNAJ MNIE']];
+const NAV = [['info-dnia', 'INFO DNIA'], ['teczki', 'AKTA'], ['wideo', 'BEZ MASKI YOUTUBE'], ['rentgen', 'RTG LIVE'], ['ksiazki', 'KSIĄŻKI'], ['vip', 'VIP'], ['wesprzyj', 'WESPRZYJ'], ['poznaj', 'POZNAJ MNIE']];
 const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON_PATHS[id]}"/></svg>`;
 function ytBtn(cls = '') { return `<a class="yt-btn ${cls}" href="${YT}" ${ext} aria-label="Kanał na YouTube (otwiera nową kartę)">${icon('youtube')}<span>YouTube</span></a>`; }
 function socialsHtml(cls) {
@@ -266,6 +266,35 @@ function okladka(t) {
     <div class="okl-a">AKTA</div><div class="okl-sub">Bez Maski</div>
     <div class="okl-k">${o.krypt ? `<small>${esc(o.rodzaj)}</small><div>„${esc(o.krypt)}”</div>` : ''}</div></div>`;
 }
+/* ---------- subskrypcja teczki ---------- */
+const SUB_BTN = 'Subskrybuj teczkę';
+const SUB_ON = 'Subskrybujesz';
+const SUB_DESC = 'Zasubskrybuj tę teczkę. Kiedy w aktach pojawi się coś nowego, dostaniesz powiadomienie e-mailem.';
+const SUB_LIST = 'Wybierz sprawę, która Cię interesuje. Kiedy w jej aktach pojawi się coś nowego, dostaniesz powiadomienie e-mailem.';
+const SUB_EX = 'Na przykład: jeśli Szymon Hołownia zostanie ambasadorem, dostaniesz powiadomienie. A w aktach przeczytasz nie tylko, że nim został, ale też co to oznacza dla Polski i dla samego Hołowni. I czy nowa funkcja wiąże ręce prokuratorowi, który prowadzi śledztwo w sprawie Collegium Humanum, czy wręcz przeciwnie.';
+const SUB_ZGODA = 'Chcę dostawać e-maile o nowościach w tych aktach. Mogę wypisać się w każdej chwili.';
+const subKey = id => 'bm_sub_' + id;
+const isSub = id => { try { return localStorage.getItem(subKey(id)) === '1'; } catch (e) { return false; } };
+const markSub = id => { try { localStorage.setItem(subKey(id), '1'); } catch (e) {} };
+const subBell = () => `<svg class="okl-bell" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 9.4a5.8 5.8 0 0 1 11.6 0c0 4.1 1.5 5.4 1.5 5.4H4.7s1.5-1.3 1.5-5.4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 18.2a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M12 3.4v1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+function subBtn(t, cls = '') {
+  const on = isSub(t.id);
+  return `<button type="button" class="okl-subbtn${on ? ' is-on' : ''}${cls ? ' ' + cls : ''}" data-sub="${esc(t.id)}" data-title="${esc(t.title)}" aria-haspopup="dialog" aria-label="${esc(on ? SUB_ON : SUB_BTN)}: ${esc(t.title)}">${subBell()}<span>${on ? SUB_ON : SUB_BTN}</span></button>`;
+}
+function subIntro() {
+  return `<div class="sub-intro"><h2>${SUB_BTN}</h2><p>${SUB_LIST}</p><p>${SUB_EX}</p></div>`;
+}
+function subAside(t) {
+  return `<aside class="sub-aside"><p>${SUB_DESC}</p>${t.id === 'szymon-holownia' ? `<p>${SUB_EX}</p>` : ''}</aside>`;
+}
+function fileCoverBlock(t) {
+  if (okl(t)) return `<div class="okl-page"><div class="okl-shell" style="--c:${esc(okl(t).kolor)}">${okladka(t)}${subBtn(t)}</div>${okl(t).autor ? `<p class="xs faint">Zdjęcie: ${esc(okl(t).autor)}</p>` : ''}</div>`;
+  if (t.group === 'Książki') {
+    const b = BOOKS.find(x => BOOK_TECZKA[x.id] === t.id);
+    return `<div class="okl-page"><div class="plain-cover bookish">${b ? bookCover(b) : ''}${subBtn(t, 'on-book')}</div></div>`;
+  }
+  return `<div class="okl-page"><div class="plain-cover"><div class="plain-akta" aria-hidden="true">AKTA</div>${subBtn(t)}</div></div>`;
+}
 /* ---------- akta: sygnatura i zbiór informacji zastrzeżonych ---------- */
 const GRP_SYG = { 'Collegium Humanum': 'CH', 'Polskie wątki Epsteina': 'EPS', 'Książki': 'KS', 'Moje sprawy sądowe': 'MS' };
 function sygn(t) {
@@ -334,16 +363,18 @@ function counters(t) {
   return `<div class="counters" data-video="${v.id}"><span><b>${nf(s.views)}</b> wyświetleń</span>${s.comments != null ? `<span><b>${nf(s.comments)}</b> komentarzy</span>` : ''}<span class="xs faint">film na YouTube, stan z ${new Date(window.STATS.updated).toLocaleString('pl-PL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</span></div>`;
 }
 function teczkaCard(t) {
-  if (okl(t)) return `<a class="okl-card" href="#/teczka/${t.id}" aria-label="Akta: ${esc(t.title)}${okl(t).krypt ? `, ${esc(okl(t).rodzaj)} ${esc(okl(t).krypt)}` : ''}">${okladka(t)}${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}</a>`;
+  if (okl(t)) return `<div class="okl-wrap"><div class="okl-shell" style="--c:${esc(okl(t).kolor)}"><a class="okl-card" href="#/teczka/${t.id}" aria-label="Akta: ${esc(t.title)}${okl(t).krypt ? `, ${esc(okl(t).rodzaj)} ${esc(okl(t).krypt)}` : ''}">${okladka(t)}</a>${subBtn(t)}</div>${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}</div>`;
   const v = (t.videos || [])[0];
-  return `<a class="card tcard" href="#/teczka/${t.id}">${v ? `<div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"></div>` : t.group === 'Książki' ? `<div class="thumb-wrap">${bookCover(BOOKS.find(b => BOOK_TECZKA[b.id] === t.id) || t, 'tbook')}</div>` : t.group === 'Zapowiedź' ? '' : '<div class="thumb-wrap"><div class="thumb">AKTA</div></div>'}
-    ${t.group === 'Książki' ? '' : `<span class="tag">${esc(t.status)}</span>`}${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}${t.group && t.group !== t.status ? `<p class="eyebrow" style="margin:8px 0 0">${esc(t.group)}</p>` : ''}<h3>${esc(t.title)}</h3></a>`;
+  const media = t.group === 'Książki' ? `<div class="thumb-wrap book-shell"><a class="tcard-hit" href="#/teczka/${t.id}">${bookCover(BOOKS.find(b => BOOK_TECZKA[b.id] === t.id) || t, 'tbook')}</a>${subBtn(t, 'on-book')}</div>` : v ? `<div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"></div>` : '<div class="thumb-wrap"><div class="thumb">AKTA</div></div>';
+  const top = t.group === 'Książki' ? media : `<a class="tcard-hit" href="#/teczka/${t.id}">${media}</a>${subBtn(t, 'on-plain')}`;
+  return `<div class="card tcard tcard-shell">${top}<a class="tcard-hit tcard-body" href="#/teczka/${t.id}">${t.group === 'Książki' ? '' : `<span class="tag">${esc(t.status)}</span>`}${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}${t.group && t.group !== t.status ? `<p class="eyebrow" style="margin:8px 0 0">${esc(t.group)}</p>` : ''}<h3>${esc(t.title)}</h3></a></div>`;
 }
 function teczki() {
   const T = allT(), groups = [['Zapowiedź', 'Pierwsze śledztwo nowego roku.'], ['Collegium Humanum', 'Osiem osobnych spraw. Każda osoba ma własną okładkę, adres i spis treści.'], ['Polskie wątki Epsteina', null], ['Książki', 'Akta książek autora. Ustalenia opierają się na publikacjach prasowych i katalogowych, z linkami do źródeł.']];
   const known = groups.map(g => g[0]), rest = T.filter(t => !known.includes(t.group));
   const grid = a => `<div class="grid g4">${a.map(teczkaCard).join('')}</div>`;
   return page('Akta Bez Maski', 'Akta Bez Maski', 'Akta to żywe archiwum sprawy: ustalenia, dokumenty, chronologia, stanowiska stron i transkrypcje. Materiał się kończy. Sprawa trwa.', `
+    ${subIntro()}
     ${groups.filter(([g]) => T.some(t => t.group === g)).map(([g, d]) => `<h2 class="grp">${g}</h2>${d ? `<p class="small muted">${d}</p>` : ''}${hubFor(g) ? `<p class="small"><a class="link" href="/teczki/${hubFor(g).id}/">Przegląd wątku: ${esc(hubFor(g).title)} →</a></p>` : ''}${grid(T.filter(t => t.group === g))}`).join('')}
     <h2 class="grp">Pozostałe akta</h2>${grid(rest)}
     <p class="xs faint okl-leg">Kolor paska: czerwony, sprawa w toku; niebieski, zakończona; złoty, ważna sprawa; żółty, TOP SECRET. Kolor i status nie przesądzają o niczyjej winie.</p>
@@ -367,10 +398,12 @@ function teczka(id, sub, slug) {
   return `<section class="page"><div class="wrap">${tCrumbs(t)}
     <article class="cover dossier">
       <div class="dossier-bar" aria-label="Metryka akt"><span>SYGN. ${esc(sygn(t))}</span><span>OSTATNI WPIS ${esc(fmtD(t.updated)).toUpperCase()}</span><span>STATUS: ${esc(statusAkt(t)).toUpperCase()}</span>${okl(t) && okl(t).status === 'TOP SECRET' ? '' : '<span class="dossier-jawne">AKTA JAWNE</span>'}</div>
-      <div class="cover-main">
+      <div class="teczka-head">
         <p class="eyebrow">${t.group ? esc(t.group) + ' · ' : ''}Akta sprawy</p>
         <h1>${esc(t.title)}</h1>
-        ${okl(t) ? `<div class="okl-page">${okladka(t)}${okl(t).autor ? `<p class="xs faint">Zdjęcie: ${esc(okl(t).autor)}</p>` : ''}</div>` : ''}
+      </div>
+      <div class="teczka-sub">${fileCoverBlock(t)}${subAside(t)}</div>
+      <div class="cover-main">
         <p><span class="tag">${esc(statusAkt(t))}</span> <span class="xs faint">Ostatnia zmiana: ${fmtD(t.updated)}</span></p>
         ${counters(t)}
         <p class="lead">${esc(t.lead)}</p>
@@ -382,7 +415,6 @@ function teczka(id, sub, slug) {
     ${zbSection(t, false)}
     ${v.length > 1 ? `<h2 style="margin-top:30px">Filmy w tej sprawie</h2><div class="grid g3">${v.map(x => `<a class="card vcard" href="https://www.youtube.com/watch?v=${x.id}" ${ext}><div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${x.id}/hqdefault.jpg" alt="" width="480" height="360"><span class="play" aria-hidden="true">▶</span></div>${x.date ? `<p class="xs faint" style="margin:0 0 4px">${fmtD(x.date)}</p>` : ''}<h3>${esc(x.title)}</h3></a>`).join('')}</div>` : ''}
     ${(t.external || []).length ? `<h2 style="margin-top:30px">Materiały innych redakcji</h2><ul class="srcs">${t.external.map(e => `<li><a class="link" href="${esc(e.url)}" ${ext}>${esc(e.title)}</a> <span class="xs faint">· ${esc(e.outlet)}</span></li>`).join('')}</ul>` : ''}
-    <div class="card" style="margin-top:30px"><h3>Obserwuj akta</h3><p class="small muted">Bezpłatnie. Wyślemy wiadomość, gdy w tej sprawie pojawi się istotna aktualizacja.</p>${newsletterForm('akta-' + t.id, t.title)}</div>
   </div></section>`;
 }
 function teczkaSpis(t) {
@@ -510,7 +542,7 @@ function bookCover(b, cls = '') {
 }
 function ksiazki() {
   const c = cart.get(), live = priced();
-  return page('Książki', 'Książki Piotra Krysiaka', 'Kup bezpośrednio u autora. Na życzenie z dedykacją.', `
+  return page('Książki', 'MOJE KSIĄŻKI', 'Kup bezpośrednio u autora. Na życzenie z dedykacją.', `
     ${live ? '' : '<div class="notice"><strong>Sprzedaż rusza wkrótce.</strong> Już teraz możesz zarezerwować egzemplarz. Rezerwacja jest bezpłatna i do niczego nie zobowiązuje: gdy sprzedaż ruszy, wyślemy cenę i link do płatności.</div>'}
     <div class="packs card"><h2 style="margin:0 0 6px">Ceny</h2><div class="packs-row"><div><b>${zl(BOOK_PACKS[1])}</b><span>1 książka</span></div><div><b>${zl(BOOK_PACKS[2])}</b><span>pakiet 2 książek</span></div><div><b>${zl(BOOK_PACKS[3])}</b><span>pakiet 3 książek</span></div><div><b>${zl(BOOK_PACKS[4])}</b><span>pakiet 4 książek</span></div></div><p class="xs faint" style="margin:8px 0 0">Ceny brutto, zawierają 5% VAT. Dowolne tytuły, tylko wydania papierowe. Pakiet nalicza się w koszyku sam. Koszt wysyłki podamy w potwierdzeniu.</p></div>
     <div class="books">${BOOKS.map(b => `<div class="card book">
@@ -705,6 +737,100 @@ async function submitNl(f) {
   } catch (e) { err.textContent = 'Nie udało się zapisać. Spróbuj ponownie za chwilę.'; err.hidden = false; }
   btn.disabled = false; btn.textContent = 'Zapisz się';
 }
+
+/* ---------- dialog subskrypcji teczki ---------- */
+let SUB_OPENER = null;
+function subDialog() {
+  let d = $('#subdlg');
+  if (d) return d;
+  d = document.createElement('div');
+  d.id = 'subdlg';
+  d.className = 'subdlg';
+  d.hidden = true;
+  d.innerHTML = `<div class="subdlg-back" data-sub-close tabindex="-1"></div>
+    <div class="subdlg-panel" role="dialog" aria-modal="true" aria-labelledby="subdlg-h" tabindex="-1">
+      <button type="button" class="subdlg-x" data-sub-close aria-label="Zamknij">×</button>
+      <p class="subdlg-kicker">Akta sprawy</p>
+      <h2 id="subdlg-h"></h2>
+      <div class="subdlg-done" hidden><p>${SUB_ON}</p></div>
+      <form class="subdlg-form" novalidate>
+        <label class="sr" for="subdlg-email">E-mail</label>
+        <input id="subdlg-email" type="email" name="email" placeholder="Twój e-mail" autocomplete="email" inputmode="email" enterkeyhint="send" required>
+        <label class="check"><input type="checkbox" name="zgoda" required> <span>${SUB_ZGODA} <a class="link" href="#/informacje">Prywatność</a></span></label>
+        <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="err" hidden></p>
+        <button class="subdlg-go" type="submit">${SUB_BTN}</button>
+      </form>
+    </div>`;
+  document.body.appendChild(d);
+  return d;
+}
+function closeSubDlg() {
+  const d = $('#subdlg'); if (!d || d.hidden) return;
+  d.hidden = true;
+  document.documentElement.classList.remove('subdlg-open');
+  const back = SUB_OPENER; SUB_OPENER = null;
+  if (back && document.contains(back)) back.focus();
+}
+function openSubDlg(btn) {
+  const id = btn.dataset.sub, title = btn.dataset.title;
+  const d = subDialog();
+  SUB_OPENER = btn;
+  d.hidden = false;
+  document.documentElement.classList.add('subdlg-open');
+  d.dataset.id = id;
+  d.dataset.title = title;
+  $('#subdlg-h', d).textContent = title;
+  const form = $('.subdlg-form', d), done = $('.subdlg-done', d), err = $('.err', form);
+  err.hidden = true; err.textContent = '';
+  form.email.value = ''; form.zgoda.checked = false;
+  const already = isSub(id);
+  form.hidden = already; done.hidden = !already;
+  const focusEl = already ? $('.subdlg-x', d) : form.email;
+  setTimeout(() => focusEl.focus(), 0);
+}
+function refreshSubBtns(id) {
+  $$(`[data-sub="${CSS.escape(id)}"]`).forEach(b => {
+    b.classList.add('is-on');
+    const span = $('span', b); if (span) span.textContent = SUB_ON;
+    b.setAttribute('aria-label', SUB_ON + ': ' + (b.dataset.title || ''));
+  });
+}
+async function submitSub(f) {
+  const d = $('#subdlg'), id = d.dataset.id, title = d.dataset.title;
+  const email = f.email.value.trim(), err = $('.err', f);
+  err.hidden = true;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Wpisz poprawny adres e-mail.'; err.hidden = false; f.email.focus(); return; }
+  if (!f.zgoda.checked) { err.textContent = 'Zaznacz zgodę na otrzymywanie e-maili.'; err.hidden = false; f.zgoda.focus(); return; }
+  if (f._honey.value) return;
+  if (!FORM_ENDPOINT) { err.textContent = 'Zapisy uruchomimy za chwilę. Spróbuj ponownie wkrótce.'; err.hidden = false; return; }
+  const btn = $('button[type=submit]', f); btn.disabled = true; btn.textContent = 'Wysyłam…';
+  try {
+    const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, miejsce: 'akta-' + id, akta: title || '-', _subject: 'Bez Maski: nowy zapis na newsletter', _template: 'table', _captcha: 'false' }) });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok || j.success === 'false' || j.success === false) throw new Error(j.message || 'Błąd');
+    markSub(id); refreshSubBtns(id);
+    f.hidden = true; $('.subdlg-done', d).hidden = false;
+    f.email.value = ''; f.zgoda.checked = false;
+  } catch (e) { err.textContent = 'Nie udało się zapisać. Spróbuj ponownie za chwilę.'; err.hidden = false; }
+  btn.disabled = false; btn.textContent = SUB_BTN;
+}
+document.addEventListener('click', e => {
+  const open = e.target.closest('[data-sub]');
+  if (open) { e.preventDefault(); e.stopPropagation(); openSubDlg(open); return; }
+  if (e.target.closest('[data-sub-close]')) { e.preventDefault(); closeSubDlg(); }
+});
+document.addEventListener('submit', e => { const f = e.target.closest('.subdlg-form'); if (f) { e.preventDefault(); submitSub(f); } });
+document.addEventListener('keydown', e => {
+  const d = $('#subdlg'); if (!d || d.hidden) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeSubDlg(); return; }
+  if (e.key !== 'Tab') return;
+  const list = $$('a,button,input,textarea,select,[tabindex]:not([tabindex="-1"])', d).filter(x => !x.disabled && x.offsetParent !== null);
+  if (!list.length) return;
+  const i = list.indexOf(document.activeElement);
+  if (e.shiftKey && (i <= 0)) { e.preventDefault(); list[list.length - 1].focus(); }
+  else if (!e.shiftKey && (i === list.length - 1 || i === -1)) { e.preventDefault(); list[0].focus(); }
+});
 
 /* ---------- informator, kontakt, prawo ---------- */
 function informator() {

@@ -12,6 +12,11 @@ def short(s, n=158):
     return s if len(s) <= n else s[:n].rsplit(' ', 1)[0].rstrip(',;:—-') + '…'
 
 src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+# Chrome nie powinien tłumaczyć polskiej strony: html translate=no i meta notranslate z index.html.
+if 'translate="no"' not in src.split('>', 1)[0]:
+    src = src.replace('<html lang="pl">', '<html lang="pl" translate="no">', 1)
+if 'name="google" content="notranslate"' not in src:
+    src = src.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="google" content="notranslate">', 1)
 # statyczna treść strony głównej (między <div id="app"> a <!--/app-->) nie trafia do stron teczek
 src = re.sub(r'<div id="app">.*?<!--/app--></div>', '<div id="app"></div>', src, count=1, flags=re.S)
 data = json.load(open(os.path.join(ROOT, 'data', 'teczki.json'), encoding='utf-8'))
