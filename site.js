@@ -14,6 +14,11 @@ const PAY_ON = !!(window.PAYMENT && window.PAYMENT.enabled);
 const BOOKS_FILM = { on: false, src: 'ksiazki-film.mp4', poster: 'ksiazki-film.jpg', title: 'Film o moich książkach', note: 'Czyta lektor AI.' };
 const booksFilmPreview = () => /[?&]film=1(&|$)/.test(location.search);
 const booksFilmWanted = () => !!(BOOKS_FILM && BOOKS_FILM.src && (BOOKS_FILM.on || booksFilmPreview()));
+// Nagrania opisów książek. Włącz dopiero po wgraniu plików: BOOKS_AUDIO.on = true. Podgląd: ?audio=1 (przed #).
+const BOOKS_AUDIO = { on: false };
+const booksAudioPreview = () => /[?&]audio=1(&|$)/.test(location.search);
+const booksAudioWanted = () => !!(BOOKS_AUDIO && (BOOKS_AUDIO.on || booksAudioPreview()));
+const BOOK_SPEAKER = '<svg class="book-listen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm11.2 3a3.2 3.2 0 0 0-1.7-2.8v5.6A3.2 3.2 0 0 0 15.2 12zm-1.7-6.6v2a5.6 5.6 0 0 1 0 9.2v2a7.6 7.6 0 0 0 0-13.2z"/></svg>';
 // Czcionki w stylu prasowym (Source Serif 4 + Inter, licencja SIL OFL) — domyślne od 6.12.2026. Powrót do starych: ?font=0, ponowne włączenie: ?font=lemonde.
 const FONT_PRESS = (() => { try { const q = new URLSearchParams(location.search).get('font'); if (q === '0') localStorage.setItem('bm_font', 'old'); if (q === 'lemonde') localStorage.removeItem('bm_font'); return localStorage.getItem('bm_font') !== 'old'; } catch (e) { return true; } })();
 if (FONT_PRESS) { document.documentElement.classList.add('font-press'); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap'; document.head.appendChild(l); }
@@ -620,11 +625,65 @@ function booksFilmHtml() {
 function stopBooksFilm() {
   $$('.books-film video').forEach(v => { try { v.pause(); } catch (e) {} });
 }
+let bookAudio = null;
+let bookAudioId = null;
+function bookAudioLabel(btn, playing) {
+  const book = BOOKS.find(b => b.id === btn.dataset.bookAudio);
+  const title = book ? book.title : '';
+  const text = playing ? 'Zatrzymaj' : 'Posłuchaj opisu książki';
+  const span = btn.querySelector('[data-book-audio-label]');
+  if (span) span.textContent = text;
+  btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  btn.setAttribute('aria-label', text + (title ? ': ' + title : ''));
+}
+function stopBooksAudio() {
+  if (bookAudio) {
+    try { bookAudio.pause(); } catch (e) {}
+    bookAudio.onended = null;
+    bookAudio.onerror = null;
+    bookAudio.removeAttribute('src');
+    try { bookAudio.load(); } catch (e) {}
+  }
+  bookAudioId = null;
+  $$('[data-book-audio]').forEach(btn => bookAudioLabel(btn, false));
+}
+function showBookAudioError(id) {
+  const err = document.querySelector('[data-book-audio-err="' + id + '"]');
+  if (!err) return;
+  err.hidden = false;
+  err.textContent = 'Nagranie jest chwilowo niedostępne.';
+}
+function toggleBookAudio(btn) {
+  const id = btn.dataset.bookAudio;
+  if (!id) return;
+  if (bookAudioId === id && bookAudio && !bookAudio.paused) { stopBooksAudio(); return; }
+  stopBooksAudio();
+  stopBooksFilm();
+  const err = document.querySelector('[data-book-audio-err="' + id + '"]');
+  if (err) err.hidden = true;
+  if (!bookAudio) bookAudio = new Audio();
+  bookAudio.preload = 'none';
+  bookAudioId = id;
+  bookAudioLabel(btn, true);
+  const fail = () => { if (bookAudioId !== id) return; stopBooksAudio(); showBookAudioError(id); };
+  bookAudio.onerror = fail;
+  bookAudio.onended = () => { if (bookAudioId === id) stopBooksAudio(); };
+  bookAudio.src = 'ksiazki-audio/' + id + '.mp3';
+  const play = bookAudio.play();
+  if (play && play.catch) play.catch(fail);
+}
 function bindBooksFilm() {
   const box = $('.books-film'); if (!box) return;
   const v = $('video', box), hide = () => { stopBooksFilm(); box.remove(); };
-  if (v) v.addEventListener('error', hide);
+  if (v) {
+    v.addEventListener('error', hide);
+    v.addEventListener('play', () => stopBooksAudio());
+  }
   fetch(BOOKS_FILM.src, { method: 'HEAD', cache: 'no-store' }).then(r => { if (!r.ok) hide(); }).catch(() => {});
+}
+function bookAudioHtml(b) {
+  if (!booksAudioWanted()) return '';
+  return `<div class="book-audio"><button class="btn book-listen" type="button" data-book-audio="${esc(b.id)}" aria-pressed="false" aria-label="Posłuchaj opisu książki: ${esc(b.title)}">${BOOK_SPEAKER}<span data-book-audio-label>Posłuchaj opisu książki</span></button><p class="book-audio-err" data-book-audio-err="${esc(b.id)}" hidden></p></div>`;
 }
 function ksiazki() {
   const c = cart.get(), live = priced();
@@ -636,10 +695,12 @@ function ksiazki() {
       ${bookCover(b)}
       <div class="book-body"><h3>${esc(b.title)}</h3><p class="small muted" style="margin:0 0 8px">${b.year} · ${esc(b.pub)}${BOOK_TECZKA[b.id] ? ` · <a class="link" href="#/teczka/${BOOK_TECZKA[b.id]}">akta</a>` : ''}</p>
       ${b.desc ? `<p class="book-desc">${esc(b.desc)}</p>` : ''}
+      ${bookAudioHtml(b)}
       ${b.unavailable ? `<p class="small muted" style="margin:4px 0 0">${esc(b.unavailable)}</p>` : `<div class="book-buy"><p class="price" style="margin:0">${typeof b.price === 'number' ? zl(b.price) : '<span class="small muted">Cena wkrótce</span>'}</p>
       <div class="qty" data-id="${b.id}"><button class="btn sm ghost" type="button" data-q="-1" aria-label="Mniej: ${esc(b.title)}">−</button><output aria-live="polite">${c[b.id] || 0}</output><button class="btn sm primary" type="button" data-q="1" aria-label="Dodaj: ${esc(b.title)}">${c[b.id] ? '+' : (typeof b.price === 'number' ? 'Do koszyka' : 'Zarezerwuj')}</button></div></div>`}
       ${DIGITAL.some(d => d.book === b.id) ? `<ul class="book-dig">${DIGITAL.filter(d => d.book === b.id).map(d => `<li><span><b>${esc(d.kind)}</b> <span class="xs muted">${esc(d.format)}</span><br><span class="small">${typeof d.price === 'number' ? zl(d.price) : 'Cena wkrótce'}</span></span><button class="btn sm ghost" type="button" data-dig="${d.id}" aria-pressed="${c[d.id] ? 'true' : 'false'}" aria-label="${esc(d.kind)}: ${esc(b.title)}">${digLabel(d, c[d.id])}</button></li>`).join('')}</ul>` : ''}</div>
     </div>`).join('')}</div>
+    ${booksAudioWanted() ? '<p class="book-audio-note">Czyta lektor AI.</p>' : ''}
     <div class="layout" style="margin-top:30px"><div>
       <h2 id="zamowienie">${live ? 'Zamówienie' : 'Rezerwacja'}</h2>
       <form class="order" novalidate>
@@ -1139,6 +1200,7 @@ function sonda() {
 function route() { return (location.hash.replace(/^#\/?/, '') || window.BM_ROUTE || '').split('?')[0]; }
 function render() {
   stopBooksFilm();
+  stopBooksAudio();
   const p = route().split('/');
   if (p[0] === 'poznaj-mnie' || p[0] === 'o-mnie') { location.replace('#/poznaj'); return; }
   if (p[0] === 'radar') { location.replace('#/info-dnia'); return; }
@@ -1163,8 +1225,8 @@ function render() {
   document.title = p[0] === '' ? titles[''] : (titles[p[0]] || 'Bez Maski') + ' · Bez Maski';
 }
 document.addEventListener('submit', e => { const f = e.target.closest('.nlf'); if (f) { e.preventDefault(); submitNl(f); } const o = e.target.closest('.order'); if (o) { e.preventDefault(); submitOrder(o); } });
-document.addEventListener('click', e => { const q = e.target.closest('.qty [data-q]'); if (q) bumpQty(q); const d = e.target.closest('[data-dig]'); if (d) toggleDigital(d); const s = e.target.closest('[data-books-scroll]'); if (s) { const list = $('#ksiazki-lista'); if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
-window.addEventListener('hashchange', () => { stopBooksFilm(); render(); window.scrollTo(0, 0); });
+document.addEventListener('click', e => { const q = e.target.closest('.qty [data-q]'); if (q) bumpQty(q); const d = e.target.closest('[data-dig]'); if (d) toggleDigital(d); const s = e.target.closest('[data-books-scroll]'); if (s) { const list = $('#ksiazki-lista'); if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' }); } const a = e.target.closest('[data-book-audio]'); if (a) toggleBookAudio(a); });
+window.addEventListener('hashchange', () => { stopBooksFilm(); stopBooksAudio(); render(); window.scrollTo(0, 0); });
 const getJ = u => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
 async function refreshStats() {
   const s = await getJ('data/stats.json'); if (!s || !s.videos) return;
