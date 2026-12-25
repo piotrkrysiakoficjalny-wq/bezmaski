@@ -47,7 +47,7 @@ window.VIP_ACCESS = {
 // Książki autora: lista na podstawie katalogu lubimyczytac.pl i wydawnictwa (stan 1.12.2026), do potwierdzenia przez autora.
 // price: cena brutto w zł (liczba). null = książka widoczna, zamówienie nieaktywne do podania ceny.
 window.BOOKS = [
-  { id: 'dzd2', img: 'okladki/ksiazki/dzd2.jpg?v=41', desc: 'Kontynuacja „Dziewczyn z Dubaju”. Nowe historie polskich kobiet z zagranicznych seks-wyjazdów i trop haremu arabskiego księcia z jednego z krajów Afryki Północnej, do którego przez jedenaście lat trafiło kilkaset Polek. Autor wraca do wątków porzuconych w śledztwie prokuratury i opisuje rolę prostytutek w aferze podsłuchowej.', price: 30, title: 'Dziewczyny z Dubaju 2', year: 2023, pub: 'Deadline', shop: null },
+  { id: 'dzd2', img: 'okladki/ksiazki/dzd2.jpg?v=42', desc: 'Kontynuacja „Dziewczyn z Dubaju”. Nowe historie polskich kobiet z zagranicznych seks-wyjazdów i trop haremu arabskiego księcia z jednego z krajów Afryki Północnej, do którego przez jedenaście lat trafiło kilkaset Polek. Autor wraca do wątków porzuconych w śledztwie prokuratury i opisuje rolę prostytutek w aferze podsłuchowej.', price: null, title: 'Dziewczyny z Dubaju 2', year: 2023, pub: 'Deadline', shop: null, unavailable: 'Książka jest obecnie niedostępna z powodu toczącego się postępowania sądowego.' },
   { id: 'chzd', img: 'okladki/ksiazki/chzd.jpg', desc: 'Reportaż o męskiej prostytucji, oparty na trzech latach obserwacji tego środowiska. Berlin, Ibiza, Katar, Dubaj, Szwajcaria. Historie młodych mężczyzn, ich klientów i narkotyków, które towarzyszą tej pracy. W przeciwieństwie do „Dziewczyn z Dubaju” książka nie opiera się na aktach, lecz na tym, co autor zobaczył i usłyszał.', price: 30, title: 'Chłopaki z Dubaju', year: 2021, pub: 'Deadline', shop: null },
   { id: 'dzd', img: 'okladki/ksiazki/dzd.jpg', desc: 'Reportaż o zorganizowanych seks-wyjazdach polskich modelek, celebrytek i hostess do Dubaju, Cannes i Saint-Tropez. Opiera się na aktach śledztwa i zeznaniach. Pokazuje mechanizm werbunku, rolę sutenerek i podwójne życie bohaterek. Na podstawie książki powstał film „Dziewczyny z Dubaju”.', price: 30, title: 'Dziewczyny z Dubaju', year: 2018, pub: 'Deadline', shop: null },
   { id: 'diler', img: 'okladki/ksiazki/diler.jpg', desc: 'Sprawa Cezarego P., nazywanego dilerem gwiazd, byłego pracownika warszawskiego MPO. Jego proces ruszył w listopadzie 2017 roku przed warszawskim sądem. Autor dotarł do akt i stenogramów podsłuchanych rozmów z klientami, wśród których byli politycy, dziennikarze, artyści i prawnicy. Opisuje też, kto doprowadził do jego wpadki.', price: 30, title: 'Diler gwiazd', year: 2018, pub: 'Deadline', shop: null },
@@ -60,8 +60,6 @@ window.BOOKS = [
 window.BOOK_DIGITAL = [
   { id: 'dzd-ebook', book: 'dzd', kind: 'E-book', format: 'EPUB, MOBI, PDF', price: null },
   { id: 'dzd-audio', book: 'dzd', kind: 'Audiobook', format: 'MP3', price: null },
-  { id: 'dzd2-ebook', book: 'dzd2', kind: 'E-book', format: 'EPUB, MOBI, PDF', price: null },
-  { id: 'dzd2-audio', book: 'dzd2', kind: 'Audiobook', format: 'MP3', price: null },
   { id: 'chzd-ebook', book: 'chzd', kind: 'E-book', format: 'EPUB, MOBI, PDF', price: null },
   { id: 'chzd-audio', book: 'chzd', kind: 'Audiobook', format: 'MP3', price: null }
 ];
