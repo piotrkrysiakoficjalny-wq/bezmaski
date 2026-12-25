@@ -1,0 +1,37 @@
+{
+ "glowna": {
+  "id": "szymon-holownia",
+  "opis": "Do Sejmu nie trafił wniosek o uchylenie immunitetu byłego marszałka Sejmu w sprawie Collegium Humanum, ale do Stolicy Apostolskiej wpłynął wniosek z kandydaturą na nowego polskiego ambasadora.",
+  "pytanie": "Czy Hołownia wyjedzie do Rzymu?",
+  "stanowisko": "Szymon Hołownia zaprzecza, że studiował w Collegium Humanum.",
+  "stan": "Stan na 25 grudnia 2026"
+ },
+ "ostatnie": [
+  {"id": "krzysztof-rutkowski", "opis": "Odcinki o publicznej działalności Krzysztofa RUTKOWSKIEGO, jego służbie w ZOMO i Milicji Obywatelskiej oraz dokumentach z archiwów. Akta obejmują też relację z procesu, który wytoczył Piotrowi Krysiakowi z prywatnego aktu oskarżenia."},
+  {"id": "krysiak-na-indeksie", "opis": "Piotr Krysiak opowiada o dniu, w którym znalazł w szafie na korytarzu własnego mieszkania ukryty, włączony telefon. Odcinek pokazuje też sprzęt podsłuchowy ukryty w atrapie czujnika dymu i czynności policji."}
+ ],
+ "pozostale": [
+  {"id": "sledztwo-stycznia-2027", "opis": "W styczniu ujawniamy profesorską kamorrę, która działała w Polsce od kilku dekad. Zobaczycie niepublikowane dotąd nazwiska profesorów i wykładowców."},
+  {"id": "michal-kobosko", "opis": "Według materiałów śledztwa, na które powołuje się Piotr Krysiak, Michał Kobosko prosił o bezpłatne studia w Collegium Humanum dla siebie i Szymona Hołowni. W aktach jest też odcinek o jego esemesach z rektorem uczelni."},
+  {"id": "krzysztof-bosak", "opis": "Materiały o Krzysztofie Bosaku w kontekście śledztwa w sprawie Collegium Humanum. W aktach są odcinek Bez Maski i materiał Gońca."},
+  {"id": "jaroslaw-szymczyk", "opis": "Akta w przygotowaniu. Materiały pojawią się po ich sprawdzeniu."},
+  {"id": "daniel-gorgosz", "opis": "Piotr Krysiak sprawdza przebieg edukacji szefa TVP, od licencjatu do doktoratu. Według zeznań świadków Daniel Gorgosz miał zdobyć dyplomy nielegalnie, on sam temu zaprzecza."},
+  {"id": "adrian-klarenbach", "opis": "Akta dotyczą starań żony dziennikarza o dyplom MBA w Collegium Humanum. Piotr Krysiak zestawia jej relację z wersjami pracowników uczelni i materiałami śledztwa."},
+  {"id": "lucyna-klein-klarenbach", "opis": "Akta dotyczą jej starań o dyplom MBA w Collegium Humanum i różnic między wersjami wydarzeń. W marcu 2023 roku, według materiału, była przesłuchana w CBA jako świadek."},
+  {"id": "michal-kolodziejczak", "opis": "Według ustaleń prokuratury były wiceminister rolnictwa miał załatwiać sobie dyplom w Collegium Humanum. Michał Kołodziejczak zaprzecza, że go kupił."},
+  {"id": "proces-dody-i-emila-stepnia", "opis": "W nagraniu znalezionym przez prokuraturę w telefonie Dody Emil S. opisuje plan wyprowadzenia pieniędzy z maltańskiej spółki. Akta obejmują też zarzuty wobec Emila S. i jeden zarzut wobec Dody."},
+  {"id": "julia-dybowska", "opis": "Niepublikowane wcześniej zdjęcie Julii Dybowskiej z Ghislaine Maxwell i pytania o jego kontekst. Piotr Krysiak nie stawia jej żadnych zarzutów."},
+  {"id": "adrianna-mucinska-ross", "opis": "Warszawska modelka, która znalazła się w otoczeniu Jeffreya Epsteina. W aktach są zeznania ofiar i pytanie, dlaczego, według autora, nie usłyszała dotąd zarzutów."},
+  {"id": "janusz-banasiak", "opis": "Od 2005 roku był menedżerem domu Jeffreya Epsteina w Palm Beach. W aktach jest odcinek o tym, co zeznał."},
+  {"id": "antoni-macierewicz", "opis": "Materiały Bez Maski o Antonim Macierewiczu. W aktach są dwa odcinki."},
+  {"id": "zbigniew-s-prosionek", "opis": "Materiały Bez Maski o Zbigniewie S., w odcinku nazwanym „Prosionkiem”. W aktach jest odcinek z 22 października 2024 roku."},
+  {"id": "dziewczyna-z-dubaju", "opis": "Historia mężczyzny, któremu prostytutka urodziła rzekomo jego dziecko. Opowiada ją sam w filmie z 26 września 2024 roku."},
+  {"id": "dziewczyny-z-dubaju", "opis": "Reportaż o zorganizowanych wyjazdach polskich modelek, celebrytek i hostess do Dubaju, Cannes i Saint-Tropez. Na podstawie książki powstał film."},
+  {"id": "dziewczyny-z-dubaju-2", "opis": "Kontynuacja reportażu o polskim seks-biznesie nastawionym na rynek arabski. Książka ukazała się w 2023 roku."},
+  {"id": "chlopaki-z-dubaju", "opis": "Reportaż o męskiej prostytucji, oparty na trzyletniej obserwacji środowiska. Książka ukazała się w 2021 roku."},
+  {"id": "diler-gwiazd", "opis": "Sprawa Cezarego P., nazywanego dilerem gwiazd. Reportaż z 2018 roku opiera się na aktach procesu i stenogramach podsłuchów."},
+  {"id": "wyspa-slepcow", "opis": "Sprawa ks. Wojciecha G. i abp. Józefa Wesołowskiego na Dominikanie. Reportaż ukazał się w 2017 roku."},
+  {"id": "agent-tomek-spowiedz", "opis": "Wywiad-rzeka z Tomaszem Kaczmarkiem, byłym funkcjonariuszem CBA. Książka ukazała się w 2010 roku."},
+  {"id": "edyta-gorniak-bez-cenzury", "opis": "Pierwsza książka Piotra Krysiaka, nieautoryzowana biografia wokalistki z 2005 roku. Sąd zakazał jej rozpowszechniania."}
+ ]
+}

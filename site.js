@@ -19,7 +19,9 @@ const PAY_SOON = '<p class="small muted" style="margin-top:12px">Płatności w K
 function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3600); }
 
 /* ---------- elementy wspólne ---------- */
-const NAV = [['info-dnia', 'INFO DNIA'], ['teczki', 'AKTA'], ['wideo', 'BEZ MASKI'], ['rentgen', 'RTG LIVE'], ['ksiazki', 'KSIĄŻKI'], ['vip', 'VIP'], ['wesprzyj', 'WESPRZYJ'], ['poznaj', 'POZNAJ MNIE']];
+const NAV = [['info-dnia', 'INFO DNIA'], ['teczki', 'AKTA'], ['wideo', 'BEZ MASKI YOUTUBE'], ['rentgen', 'RTG LIVE'], ['ksiazki', 'KSIĄŻKI'], ['newsletter', 'NEWSLETTER'], ['vip', 'STREFA VIP'], ['procesy', 'MOJE SPRAWY SĄDOWE'], ['wesprzyj', 'WESPRZYJ'], ['poznaj', 'POZNAJ MNIE'], ['w-mediach', 'W MEDIACH']];
+const navLock = '<svg class="nav-lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1.5v11h-13V10H7zm2 0h6V8a3 3 0 0 0-6 0v2z"/></svg>';
+const navLabel = (id, l) => id === 'procesy' ? `MOJE SPRAWY<wbr> SĄDOWE${navLock}` : l;
 const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON_PATHS[id]}"/></svg>`;
 function ytBtn(cls = '') { return `<a class="yt-btn ${cls}" href="${YT}" ${ext} aria-label="Kanał na YouTube (otwiera nową kartę)">${icon('youtube')}<span>YouTube</span></a>`; }
 function socialsHtml(cls) {
@@ -30,7 +32,7 @@ function socialsHtml(cls) {
 function navCls(id) { return id === 'vip' ? 'vip' : id === 'rentgen' && NW().live && NW().live.on ? 'live' : ''; }
 const navTop = t => t === 'radar' ? 'info-dnia' : t === 'film' ? 'wideo' : t;
 function sideMenu(top) {
-  return `<nav class="side-nav" aria-label="Działy (menu boczne)"><p class="sn-h">MENU</p><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>`;
+  return `<nav class="side-nav" aria-label="Działy (menu boczne)"><p class="sn-h">MENU</p><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${navLabel(id, l)}</a></li>`).join('')}</ul></nav>`;
 }
 function header(top) {
   return `<header class="mast"><div class="wrap mast-row">
@@ -38,7 +40,7 @@ function header(top) {
     <div class="mast-social">${socialsHtml('socials')}${ytBtn()}</div>
     <a class="btn-informator" href="#/informator"><i aria-hidden="true"></i>INFORMATOR</a>
   </div>
-  <nav class="nav" aria-label="Działy"><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav></header>${appTop(top)}`;
+  <nav class="nav" aria-label="Działy"><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${navLabel(id, l)}</a></li>`).join('')}</ul></nav></header>${appTop(top)}`;
 }
 function footer() {
   return `<footer class="foot"><div class="wrap">
@@ -158,7 +160,10 @@ function home() {
 
     <section class="section"><div class="wrap grid g2" style="align-items:start">
       <div class="nl-box"><h2>Newsletter</h2><p class="muted">Bezpłatny. Nowe odcinki, aktualizacje akt i wydania Info dnia w jednej wiadomości.</p>${newsletterForm('home')}</div>
-      <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Strefa VIP</p><h2>Wspierasz — masz wcześniej</h2><p class="muted small">Większość materiałów jest bezpłatna. Wspierający dostają wybrane odcinki wcześniej, komentarz autorski po odcinku i spotkania na żywo.</p>${vipBudowa}<div class="row"><a class="btn gold" href="#/vip">Wejdź do Strefy VIP</a><a class="btn ghost" href="#/wesprzyj">Progi wsparcia</a></div></div>
+      <div class="home-vip-stack">
+        <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Strefa VIP</p><h2>Wspierasz — masz wcześniej</h2><p class="muted small">Większość materiałów jest bezpłatna. Wspierający dostają wybrane odcinki wcześniej, komentarz autorski po odcinku i spotkania na żywo.</p>${vipBudowa}<div class="row"><a class="btn gold" href="#/vip">Wejdź do Strefy VIP</a><a class="btn ghost" href="#/wesprzyj">Progi wsparcia</a></div></div>
+        <div class="card vip-card ms-home"><p class="eyebrow ms-home-kicker"><svg class="nav-lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1.5v11h-13V10H7zm2 0h6V8a3 3 0 0 0-6 0v2z"/></svg>Tylko dla VIP</p><h2>Moje sprawy sądowe</h2><p class="muted small">Postępowania, w których autor jest stroną: dokumenty, terminy i stan spraw.</p><a class="btn gold" href="#/procesy">Wejdź</a></div>
+      </div>
     </div></section>`;
 }
 
@@ -266,6 +271,35 @@ function okladka(t) {
     <div class="okl-a">AKTA</div><div class="okl-sub">Bez Maski</div>
     <div class="okl-k">${o.krypt ? `<small>${esc(o.rodzaj)}</small><div>„${esc(o.krypt)}”</div>` : ''}</div></div>`;
 }
+/* ---------- subskrypcja teczki ---------- */
+const SUB_BTN = 'Subskrybuj teczkę';
+const SUB_ON = 'Subskrybujesz';
+const SUB_DESC = 'Zasubskrybuj tę teczkę. Kiedy w aktach pojawi się coś nowego, dostaniesz powiadomienie e-mailem.';
+const SUB_LIST = 'Wybierz sprawę, która Cię interesuje. Kiedy w jej aktach pojawi się coś nowego, dostaniesz powiadomienie e-mailem.';
+const SUB_EX = 'Na przykład: jeśli Szymon Hołownia zostanie ambasadorem, dostaniesz powiadomienie. A w aktach przeczytasz nie tylko, że nim został, ale też co to oznacza dla Polski i dla samego Hołowni. I czy nowa funkcja wiąże ręce prokuratorowi, który prowadzi śledztwo w sprawie Collegium Humanum, czy wręcz przeciwnie.';
+const SUB_ZGODA = 'Chcę dostawać e-maile o nowościach w tych aktach. Mogę wypisać się w każdej chwili.';
+const subKey = id => 'bm_sub_' + id;
+const isSub = id => { try { return localStorage.getItem(subKey(id)) === '1'; } catch (e) { return false; } };
+const markSub = id => { try { localStorage.setItem(subKey(id), '1'); } catch (e) {} };
+const subBell = () => `<svg class="okl-bell" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 9.4a5.8 5.8 0 0 1 11.6 0c0 4.1 1.5 5.4 1.5 5.4H4.7s1.5-1.3 1.5-5.4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 18.2a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M12 3.4v1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+function subBtn(t, cls = '') {
+  const on = isSub(t.id);
+  return `<button type="button" class="okl-subbtn${on ? ' is-on' : ''}${cls ? ' ' + cls : ''}" data-sub="${esc(t.id)}" data-title="${esc(t.title)}" aria-haspopup="dialog" aria-label="${esc(on ? SUB_ON : SUB_BTN)}: ${esc(t.title)}">${subBell()}<span>${on ? SUB_ON : SUB_BTN}</span></button>`;
+}
+function subIntro() {
+  return `<div class="sub-intro"><h2>${SUB_BTN}</h2><p>${SUB_LIST}</p><p>${SUB_EX}</p></div>`;
+}
+function subAside(t) {
+  return `<aside class="sub-aside"><p>${SUB_DESC}</p>${t.id === 'szymon-holownia' ? `<p>${SUB_EX}</p>` : ''}</aside>`;
+}
+function fileCoverBlock(t) {
+  if (okl(t)) return `<div class="okl-page"><div class="okl-shell" style="--c:${esc(okl(t).kolor)}">${okladka(t)}${subBtn(t)}</div>${okl(t).autor ? `<p class="xs faint">Zdjęcie: ${esc(okl(t).autor)}</p>` : ''}</div>`;
+  if (t.group === 'Książki') {
+    const b = BOOKS.find(x => BOOK_TECZKA[x.id] === t.id);
+    return `<div class="okl-page"><div class="plain-cover bookish">${b ? bookCover(b) : ''}${subBtn(t, 'on-book')}</div></div>`;
+  }
+  return `<div class="okl-page"><div class="plain-cover"><div class="plain-akta" aria-hidden="true">AKTA</div>${subBtn(t)}</div></div>`;
+}
 /* ---------- akta: sygnatura i zbiór informacji zastrzeżonych ---------- */
 const GRP_SYG = { 'Collegium Humanum': 'CH', 'Polskie wątki Epsteina': 'EPS', 'Książki': 'KS', 'Moje sprawy sądowe': 'MS' };
 function sygn(t) {
@@ -334,18 +368,71 @@ function counters(t) {
   return `<div class="counters" data-video="${v.id}"><span><b>${nf(s.views)}</b> wyświetleń</span>${s.comments != null ? `<span><b>${nf(s.comments)}</b> komentarzy</span>` : ''}<span class="xs faint">film na YouTube, stan z ${new Date(window.STATS.updated).toLocaleString('pl-PL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</span></div>`;
 }
 function teczkaCard(t) {
-  if (okl(t)) return `<a class="okl-card" href="#/teczka/${t.id}" aria-label="Akta: ${esc(t.title)}${okl(t).krypt ? `, ${esc(okl(t).rodzaj)} ${esc(okl(t).krypt)}` : ''}">${okladka(t)}${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}</a>`;
+  if (okl(t)) return `<div class="okl-wrap"><div class="okl-shell" style="--c:${esc(okl(t).kolor)}"><a class="okl-card" href="#/teczka/${t.id}" aria-label="Akta: ${esc(t.title)}${okl(t).krypt ? `, ${esc(okl(t).rodzaj)} ${esc(okl(t).krypt)}` : ''}">${okladka(t)}</a>${subBtn(t)}</div>${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}</div>`;
   const v = (t.videos || [])[0];
-  return `<a class="card tcard" href="#/teczka/${t.id}">${v ? `<div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"></div>` : t.group === 'Książki' ? `<div class="thumb-wrap">${bookCover(BOOKS.find(b => BOOK_TECZKA[b.id] === t.id) || t, 'tbook')}</div>` : t.group === 'Zapowiedź' ? '' : '<div class="thumb-wrap"><div class="thumb">AKTA</div></div>'}
-    ${t.group === 'Książki' ? '' : `<span class="tag">${esc(t.status)}</span>`}${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}${t.group && t.group !== t.status ? `<p class="eyebrow" style="margin:8px 0 0">${esc(t.group)}</p>` : ''}<h3>${esc(t.title)}</h3></a>`;
+  const media = t.group === 'Książki' ? `<div class="thumb-wrap book-shell"><a class="tcard-hit" href="#/teczka/${t.id}">${bookCover(BOOKS.find(b => BOOK_TECZKA[b.id] === t.id) || t, 'tbook')}</a>${subBtn(t, 'on-book')}</div>` : v ? `<div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360"></div>` : '<div class="thumb-wrap"><div class="thumb">AKTA</div></div>';
+  const top = t.group === 'Książki' ? media : `<a class="tcard-hit" href="#/teczka/${t.id}">${media}</a>${subBtn(t, 'on-plain')}`;
+  return `<div class="card tcard tcard-shell">${top}<a class="tcard-hit tcard-body" href="#/teczka/${t.id}">${t.group === 'Książki' ? '' : `<span class="tag">${esc(t.status)}</span>`}${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}${t.group && t.group !== t.status ? `<p class="eyebrow" style="margin:8px 0 0">${esc(t.group)}</p>` : ''}<h3>${esc(t.title)}</h3></a></div>`;
+}
+const OPISY = () => window.OPISY_AKT || { glowna: {}, ostatnie: [], pozostale: [] };
+function tById(id) { return allT().find(t => t.id === id); }
+function aktaCover(t, withSub) {
+  const open = `href="#/teczka/${t.id}" aria-label="Akta: ${esc(t.title)}"`;
+  if (okl(t)) return `<div class="okl-shell" style="--c:${esc(okl(t).kolor)}"><a class="okl-card" ${open}>${okladka(t)}</a>${withSub ? subBtn(t) : ''}</div>`;
+  if (t.group === 'Książki') {
+    const b = BOOKS.find(x => BOOK_TECZKA[x.id] === t.id);
+    return `<div class="plain-cover bookish"><a class="okl-card" ${open}>${b ? bookCover(b) : ''}</a>${withSub ? subBtn(t, 'on-book') : ''}</div>`;
+  }
+  const v = (t.videos || [])[0];
+  const media = v ? `<img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360">` : '<div class="plain-akta" aria-hidden="true">AKTA</div>';
+  return `<div class="plain-cover"><a class="okl-card" ${open}>${media}</a>${withSub ? subBtn(t, 'on-plain') : ''}</div>`;
+}
+function aktaLead(entry) {
+  const t = tById(entry.id); if (!t) return '';
+  return `<section class="akta-lead">
+    <div class="akta-lead-cover">${aktaCover(t, true)}</div>
+    <div class="akta-lead-text">
+      <h2>${esc(t.title)}</h2>
+      <p>${esc(entry.opis)}</p>
+      <p class="akta-pytanie">${esc(entry.pytanie)}</p>
+      <p class="akta-muted">${esc(entry.stanowisko)}</p>
+      <p class="akta-muted">${esc(entry.stan)}</p>
+      <p class="akta-open"><a class="link" href="#/teczka/${t.id}">Otwórz akta</a></p>
+    </div>
+  </section>`;
+}
+function aktaRecent(entry) {
+  const t = tById(entry.id); if (!t) return '';
+  return `<article class="akta-recent-card">
+    <div class="akta-recent-cover">${aktaCover(t, true)}</div>
+    <h3><a href="#/teczka/${t.id}">${esc(t.title)}</a></h3>
+    <p>${esc(entry.opis)}</p>
+    <p class="akta-open"><a class="link" href="#/teczka/${t.id}">Otwórz akta</a></p>
+  </article>`;
+}
+function aktaRow(entry) {
+  const t = tById(entry.id); if (!t) return '';
+  return `<article class="akta-row">
+    <div class="akta-row-cover">${aktaCover(t, false)}</div>
+    <div class="akta-row-body">
+      ${t.group ? `<p class="eyebrow">${esc(t.group)}</p>` : ''}
+      <h3><a href="#/teczka/${t.id}">${esc(t.title)}</a></h3>
+      <p>${esc(entry.opis)}</p>
+      <div class="akta-row-actions"><a class="link" href="#/teczka/${t.id}">Otwórz akta</a>${subBtn(t, 'in-text')}</div>
+    </div>
+  </article>`;
 }
 function teczki() {
-  const T = allT(), groups = [['Zapowiedź', 'Pierwsze śledztwo nowego roku.'], ['Collegium Humanum', 'Osiem osobnych spraw. Każda osoba ma własną okładkę, adres i spis treści.'], ['Polskie wątki Epsteina', null], ['Książki', 'Akta książek autora. Ustalenia opierają się na publikacjach prasowych i katalogowych, z linkami do źródeł.']];
-  const known = groups.map(g => g[0]), rest = T.filter(t => !known.includes(t.group));
-  const grid = a => `<div class="grid g4">${a.map(teczkaCard).join('')}</div>`;
+  const A = OPISY();
+  const hub = hubFor('Polskie wątki Epsteina');
   return page('Akta Bez Maski', 'Akta Bez Maski', 'Akta to żywe archiwum sprawy: ustalenia, dokumenty, chronologia, stanowiska stron i transkrypcje. Materiał się kończy. Sprawa trwa.', `
-    ${groups.filter(([g]) => T.some(t => t.group === g)).map(([g, d]) => `<h2 class="grp">${g}</h2>${d ? `<p class="small muted">${d}</p>` : ''}${hubFor(g) ? `<p class="small"><a class="link" href="/teczki/${hubFor(g).id}/">Przegląd wątku: ${esc(hubFor(g).title)} →</a></p>` : ''}${grid(T.filter(t => t.group === g))}`).join('')}
-    <h2 class="grp">Pozostałe akta</h2>${grid(rest)}
+    ${aktaLead(A.glowna || {})}
+    <h2 class="grp">Ostatnio ujawnione akta</h2>
+    <div class="akta-recent">${(A.ostatnie || []).map(aktaRecent).join('')}</div>
+    ${subIntro()}
+    <h2 class="grp">Pozostałe akta</h2>
+    <div class="akta-list">${(A.pozostale || []).map(aktaRow).join('')}</div>
+    ${hub ? `<p class="small"><a class="link" href="/teczki/${hub.id}/">Przegląd wątku: ${esc(hub.title)} →</a></p>` : ''}
     <p class="xs faint okl-leg">Kolor paska: czerwony, sprawa w toku; niebieski, zakończona; złoty, ważna sprawa; żółty, TOP SECRET. Kolor i status nie przesądzają o niczyjej winie.</p>
     <h2 class="grp">Moje sprawy sądowe</h2><p class="small muted">Tylko dla wspierających i patronów. ${MS_BUDOWA} <a class="link" href="#/procesy">Przejdź do działu</a>.</p>`);
 }
@@ -367,10 +454,12 @@ function teczka(id, sub, slug) {
   return `<section class="page"><div class="wrap">${tCrumbs(t)}
     <article class="cover dossier">
       <div class="dossier-bar" aria-label="Metryka akt"><span>SYGN. ${esc(sygn(t))}</span><span>OSTATNI WPIS ${esc(fmtD(t.updated)).toUpperCase()}</span><span>STATUS: ${esc(statusAkt(t)).toUpperCase()}</span>${okl(t) && okl(t).status === 'TOP SECRET' ? '' : '<span class="dossier-jawne">AKTA JAWNE</span>'}</div>
-      <div class="cover-main">
+      <div class="teczka-head">
         <p class="eyebrow">${t.group ? esc(t.group) + ' · ' : ''}Akta sprawy</p>
         <h1>${esc(t.title)}</h1>
-        ${okl(t) ? `<div class="okl-page">${okladka(t)}${okl(t).autor ? `<p class="xs faint">Zdjęcie: ${esc(okl(t).autor)}</p>` : ''}</div>` : ''}
+      </div>
+      <div class="teczka-sub">${fileCoverBlock(t)}${subAside(t)}</div>
+      <div class="cover-main">
         <p><span class="tag">${esc(statusAkt(t))}</span> <span class="xs faint">Ostatnia zmiana: ${fmtD(t.updated)}</span></p>
         ${counters(t)}
         <p class="lead">${esc(t.lead)}</p>
@@ -382,7 +471,6 @@ function teczka(id, sub, slug) {
     ${zbSection(t, false)}
     ${v.length > 1 ? `<h2 style="margin-top:30px">Filmy w tej sprawie</h2><div class="grid g3">${v.map(x => `<a class="card vcard" href="https://www.youtube.com/watch?v=${x.id}" ${ext}><div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${x.id}/hqdefault.jpg" alt="" width="480" height="360"><span class="play" aria-hidden="true">▶</span></div>${x.date ? `<p class="xs faint" style="margin:0 0 4px">${fmtD(x.date)}</p>` : ''}<h3>${esc(x.title)}</h3></a>`).join('')}</div>` : ''}
     ${(t.external || []).length ? `<h2 style="margin-top:30px">Materiały innych redakcji</h2><ul class="srcs">${t.external.map(e => `<li><a class="link" href="${esc(e.url)}" ${ext}>${esc(e.title)}</a> <span class="xs faint">· ${esc(e.outlet)}</span></li>`).join('')}</ul>` : ''}
-    <div class="card" style="margin-top:30px"><h3>Obserwuj akta</h3><p class="small muted">Bezpłatnie. Wyślemy wiadomość, gdy w tej sprawie pojawi się istotna aktualizacja.</p>${newsletterForm('akta-' + t.id, t.title)}</div>
   </div></section>`;
 }
 function teczkaSpis(t) {
@@ -462,16 +550,23 @@ function kim() {
 /* ---------- autor ---------- */
 function poznaj() {
   return page('Poznaj mnie', 'Poznaj mnie', 'Piotr Krysiak — dziennikarz śledczy i pisarz, autor i prowadzący Bez Maski.', `
-    <div class="layout"><div class="prose">
-      ${C.bio.map(p => `<p>${esc(p)}</p>`).join('')}
-      <a class="card kim-teaser" href="#/kim"><p class="eyebrow">25 lat w reportażu</p><h3>Kim jest Piotr Krysiak? Oś czasu 1998–2023</h3><p class="small muted">Dziesięć przystanków na podstawie artykułu Wirtualnemedia.pl z 17 lipca 2023.</p></a>
-      <h2 style="margin-top:30px">W mediach</h2>
-      <ul class="srcs">${C.media.map(m => `<li><a class="link" href="${esc(m.url)}" ${ext}>${esc(m.title)}</a> <span class="xs faint">· ${esc(m.outlet)}, ${esc(m.date)}</span></li>`).join('')}</ul>
+    <div class="poznaj-top">
+      <figure class="poznaj-portret"><img src="okladki/piotr-krysiak.jpg" alt="Piotr Krysiak" width="1200" height="1125"></figure>
+      <div class="prose">
+        ${C.bio.map(p => `<p>${esc(p)}</p>`).join('')}
+        <a class="card kim-teaser" href="#/kim"><p class="eyebrow">25 lat w reportażu</p><h3>Kim jest Piotr Krysiak? Oś czasu 1998–2023</h3><p class="small muted">Dziesięć przystanków na podstawie artykułu Wirtualnemedia.pl z 17 lipca 2023.</p></a>
+      </div>
     </div>
+    <div class="layout poznaj-more"><div></div>
     <aside class="aside">
       <div class="card"><h3>Kanały</h3>${ytBtn()}${socialsHtml('socials-f')}</div>
       <div class="card"><h3>Książki</h3><p class="small muted">Reportaże i śledztwa w formie książkowej.</p><a class="btn sm" href="#/ksiazki">Zobacz książki</a></div>
     </aside></div>`);
+}
+function mediaWhen(d) { const [dd, mm, yy] = String(d || '').split('.').map(Number); return (yy || 0) * 10000 + (mm || 0) * 100 + (dd || 0); }
+function wMediach() {
+  const items = [...(C.media || [])].sort((a, b) => mediaWhen(b.date) - mediaWhen(a.date));
+  return page('W mediach', 'W mediach', '', `<ul class="srcs">${items.map(m => `<li><a class="link" href="${esc(m.url)}" ${ext}>${esc(m.title)}</a> <span class="xs faint">· ${esc(m.outlet)}, ${esc(m.date)}</span></li>`).join('')}</ul>`);
 }
 /* ---------- książki: koszyk i zamówienie ---------- */
 const zl = n => n.toFixed(2).replace('.', ',') + ' zł';
@@ -510,7 +605,7 @@ function bookCover(b, cls = '') {
 }
 function ksiazki() {
   const c = cart.get(), live = priced();
-  return page('Książki', 'Książki Piotra Krysiaka', 'Kup bezpośrednio u autora. Na życzenie z dedykacją.', `
+  return page('Książki', 'MOJE KSIĄŻKI', 'Kup bezpośrednio u autora. Na życzenie z dedykacją.', `
     ${live ? '' : '<div class="notice"><strong>Sprzedaż rusza wkrótce.</strong> Już teraz możesz zarezerwować egzemplarz. Rezerwacja jest bezpłatna i do niczego nie zobowiązuje: gdy sprzedaż ruszy, wyślemy cenę i link do płatności.</div>'}
     <div class="packs card"><h2 style="margin:0 0 6px">Ceny</h2><div class="packs-row"><div><b>${zl(BOOK_PACKS[1])}</b><span>1 książka</span></div><div><b>${zl(BOOK_PACKS[2])}</b><span>pakiet 2 książek</span></div><div><b>${zl(BOOK_PACKS[3])}</b><span>pakiet 3 książek</span></div><div><b>${zl(BOOK_PACKS[4])}</b><span>pakiet 4 książek</span></div></div><p class="xs faint" style="margin:8px 0 0">Ceny brutto, zawierają 5% VAT. Dowolne tytuły, tylko wydania papierowe. Pakiet nalicza się w koszyku sam. Koszt wysyłki podamy w potwierdzeniu.</p></div>
     <div class="books">${BOOKS.map(b => `<div class="card book">
@@ -588,7 +683,7 @@ async function submitOrder(f) {
 function regulamin() {
   return page('Regulamin sklepu', 'Regulamin sklepu', 'Obowiązuje od 7 grudnia 2026 r.', `<div class="legal prose">
     <h2>1. Sprzedawca</h2><p>Sprzedawcą i operatorem sklepu jest Investigation Production sp. z o.o. z siedzibą w Warszawie, al. Jana Pawła II 27, 00-867 Warszawa, wpisana do rejestru przedsiębiorców Krajowego Rejestru Sądowego pod numerem KRS 0001182733 przez Sąd Rejonowy dla m.st. Warszawy w Warszawie, XIII Wydział Gospodarczy KRS, NIP 5273172547, REGON 542190765, kapitał zakładowy 5000,00 zł. Adres do korespondencji: al. Jana Pawła II 27, 00-867 Warszawa. Kontakt: ${mail('link')} oraz formularz w zakładce <a class="link" href="#/kontakt">Kontakt</a>.</p>
-    <h2>2. Przedmiot sprzedaży</h2><p>Sklep sprzedaje książki papierowe autorstwa Piotra Krysiaka, wymienione w zakładce <a class="link" href="#/ksiazki">Książki</a>, wraz z opisem, rokiem wydania i wydawcą. Cena jednej książki wynosi 25 zł. Przy zakupie kilku książek obowiązują ceny pakietowe podane w zakładce Książki.</p>
+    <h2>2. Przedmiot sprzedaży</h2><p>Sklep sprzedaje książki papierowe autorstwa Piotra Krysiaka, wymienione w zakładce <a class="link" href="#/ksiazki">Książki</a>, wraz z opisem, rokiem wydania i wydawcą. Cena jednej książki wynosi 30 zł. Przy zakupie kilku książek obowiązują ceny pakietowe podane w zakładce Książki.</p>
     <h2>3. Zamówienia</h2><p>Zamówienie składa się przez formularz w zakładce Książki, po zaakceptowaniu niniejszego regulaminu. Umowa zostaje zawarta z chwilą wysłania przez sprzedawcę e-maila z potwierdzeniem zamówienia, ceną łączną z kosztem dostawy i linkiem do płatności. Rezerwacja złożona przed uruchomieniem sprzedaży nie jest zamówieniem i nie rodzi obowiązku zapłaty.</p>
     <h2>4. Ceny i płatności</h2><p>Ceny podane są w złotych polskich (PLN) i są cenami końcowymi brutto: zawierają podatek VAT, dla książek drukowanych z numerem ISBN w stawce 5%. Do każdej sprzedaży wystawiamy paragon fiskalny albo, na życzenie zgłoszone w formularzu zamówienia, fakturę VAT na podany NIP. Całkowity koszt zamówienia, z kosztem dostawy, podawany jest w potwierdzeniu zamówienia przed zapłatą. Płatności przyjmowane są online (szybki przelew, BLIK). Rozliczenia transakcji e-przelewem przeprowadzane są za pośrednictwem HotPay, operatora płatności ePłatności sp. z o.o. sp. k., ul. 27 Stycznia 9, 34-120 Andrychów.</p>
     <h2>5. Dostawa</h2><p>Wysyłka wyłącznie na terenie Polski: do punktu odbioru lub automatu paczkowego albo kurierem pod adres, przewoźnikiem wskazanym w potwierdzeniu zamówienia, w ciągu maksymalnie 2 dni roboczych od zaksięgowania płatności, zwykle tego samego dnia. Możliwy bezpłatny odbiór osobisty w Warszawie po uzgodnieniu terminu. Koszt dostawy podawany jest w potwierdzeniu zamówienia, przed zapłatą.</p>
@@ -616,7 +711,7 @@ function tierCards() {
   </div>`).join('')}</div>`;
 }
 function wesprzyj() {
-  return page('Wesprzyj', 'Wesprzyj', 'Większość treści Bez Maski jest i pozostanie bezpłatna. Każdy próg wsparcia daje dostęp do Strefy VIP na stronie i w aplikacji.', `${vipBudowa}
+  return page('Wesprzyj', 'WESPRZYJ KANAŁ BEZ MASKI', 'Większość treści Bez Maski jest i pozostanie bezpłatna. Każdy próg wsparcia daje dostęp do Strefy VIP na stronie i w aplikacji.', `${vipBudowa}
     <h2>Trzy progi wsparcia</h2>
     ${tierCards()}
     ${PAY_ON ? '<p class="small muted" style="margin-top:12px">Wsparcie obsługuje YouTube (członkostwo kanału) lub Patronite. Tam wybierasz próg, płacisz i w każdej chwili możesz zrezygnować. Bez Maski nie przetwarza Twoich danych płatniczych.</p>' : PAY_SOON}
@@ -705,6 +800,100 @@ async function submitNl(f) {
   } catch (e) { err.textContent = 'Nie udało się zapisać. Spróbuj ponownie za chwilę.'; err.hidden = false; }
   btn.disabled = false; btn.textContent = 'Zapisz się';
 }
+
+/* ---------- dialog subskrypcji teczki ---------- */
+let SUB_OPENER = null;
+function subDialog() {
+  let d = $('#subdlg');
+  if (d) return d;
+  d = document.createElement('div');
+  d.id = 'subdlg';
+  d.className = 'subdlg';
+  d.hidden = true;
+  d.innerHTML = `<div class="subdlg-back" data-sub-close tabindex="-1"></div>
+    <div class="subdlg-panel" role="dialog" aria-modal="true" aria-labelledby="subdlg-h" tabindex="-1">
+      <button type="button" class="subdlg-x" data-sub-close aria-label="Zamknij">×</button>
+      <p class="subdlg-kicker">Akta sprawy</p>
+      <h2 id="subdlg-h"></h2>
+      <div class="subdlg-done" hidden><p>${SUB_ON}</p></div>
+      <form class="subdlg-form" novalidate>
+        <label class="sr" for="subdlg-email">E-mail</label>
+        <input id="subdlg-email" type="email" name="email" placeholder="Twój e-mail" autocomplete="email" inputmode="email" enterkeyhint="send" required>
+        <label class="check"><input type="checkbox" name="zgoda" required> <span>${SUB_ZGODA} <a class="link" href="#/informacje">Prywatność</a></span></label>
+        <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="err" hidden></p>
+        <button class="subdlg-go" type="submit">${SUB_BTN}</button>
+      </form>
+    </div>`;
+  document.body.appendChild(d);
+  return d;
+}
+function closeSubDlg() {
+  const d = $('#subdlg'); if (!d || d.hidden) return;
+  d.hidden = true;
+  document.documentElement.classList.remove('subdlg-open');
+  const back = SUB_OPENER; SUB_OPENER = null;
+  if (back && document.contains(back)) back.focus();
+}
+function openSubDlg(btn) {
+  const id = btn.dataset.sub, title = btn.dataset.title;
+  const d = subDialog();
+  SUB_OPENER = btn;
+  d.hidden = false;
+  document.documentElement.classList.add('subdlg-open');
+  d.dataset.id = id;
+  d.dataset.title = title;
+  $('#subdlg-h', d).textContent = title;
+  const form = $('.subdlg-form', d), done = $('.subdlg-done', d), err = $('.err', form);
+  err.hidden = true; err.textContent = '';
+  form.email.value = ''; form.zgoda.checked = false;
+  const already = isSub(id);
+  form.hidden = already; done.hidden = !already;
+  const focusEl = already ? $('.subdlg-x', d) : form.email;
+  setTimeout(() => focusEl.focus(), 0);
+}
+function refreshSubBtns(id) {
+  $$(`[data-sub="${CSS.escape(id)}"]`).forEach(b => {
+    b.classList.add('is-on');
+    const span = $('span', b); if (span) span.textContent = SUB_ON;
+    b.setAttribute('aria-label', SUB_ON + ': ' + (b.dataset.title || ''));
+  });
+}
+async function submitSub(f) {
+  const d = $('#subdlg'), id = d.dataset.id, title = d.dataset.title;
+  const email = f.email.value.trim(), err = $('.err', f);
+  err.hidden = true;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Wpisz poprawny adres e-mail.'; err.hidden = false; f.email.focus(); return; }
+  if (!f.zgoda.checked) { err.textContent = 'Zaznacz zgodę na otrzymywanie e-maili.'; err.hidden = false; f.zgoda.focus(); return; }
+  if (f._honey.value) return;
+  if (!FORM_ENDPOINT) { err.textContent = 'Zapisy uruchomimy za chwilę. Spróbuj ponownie wkrótce.'; err.hidden = false; return; }
+  const btn = $('button[type=submit]', f); btn.disabled = true; btn.textContent = 'Wysyłam…';
+  try {
+    const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, miejsce: 'akta-' + id, akta: title || '-', _subject: 'Bez Maski: nowy zapis na newsletter', _template: 'table', _captcha: 'false' }) });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok || j.success === 'false' || j.success === false) throw new Error(j.message || 'Błąd');
+    markSub(id); refreshSubBtns(id);
+    f.hidden = true; $('.subdlg-done', d).hidden = false;
+    f.email.value = ''; f.zgoda.checked = false;
+  } catch (e) { err.textContent = 'Nie udało się zapisać. Spróbuj ponownie za chwilę.'; err.hidden = false; }
+  btn.disabled = false; btn.textContent = SUB_BTN;
+}
+document.addEventListener('click', e => {
+  const open = e.target.closest('[data-sub]');
+  if (open) { e.preventDefault(); e.stopPropagation(); openSubDlg(open); return; }
+  if (e.target.closest('[data-sub-close]')) { e.preventDefault(); closeSubDlg(); }
+});
+document.addEventListener('submit', e => { const f = e.target.closest('.subdlg-form'); if (f) { e.preventDefault(); submitSub(f); } });
+document.addEventListener('keydown', e => {
+  const d = $('#subdlg'); if (!d || d.hidden) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeSubDlg(); return; }
+  if (e.key !== 'Tab') return;
+  const list = $$('a,button,input,textarea,select,[tabindex]:not([tabindex="-1"])', d).filter(x => !x.disabled && x.offsetParent !== null);
+  if (!list.length) return;
+  const i = list.indexOf(document.activeElement);
+  if (e.shiftKey && (i <= 0)) { e.preventDefault(); list[list.length - 1].focus(); }
+  else if (!e.shiftKey && (i === list.length - 1 || i === -1)) { e.preventDefault(); list[0].focus(); }
+});
 
 /* ---------- informator, kontakt, prawo ---------- */
 function informator() {
@@ -926,7 +1115,7 @@ function render() {
   if (p[0] === 'poznaj-mnie' || p[0] === 'o-mnie') { location.replace('#/poznaj'); return; }
   if (p[0] === 'radar') { location.replace('#/info-dnia'); return; }
   if (p[0] === 'rtg-live') { location.replace('#/rentgen'); return; }
-  const views = { aplikacja, kim, '': home, rentgen, 'info-dnia': radar, teczki, wideo, procesy, poznaj, ksiazki, regulamin, warsztat, newsletter, wesprzyj, klubowicze, vip, informator, kontakt, informacje };
+  const views = { aplikacja, kim, '': home, rentgen, 'info-dnia': radar, teczki, wideo, procesy, poznaj, 'w-mediach': wMediach, ksiazki, regulamin, warsztat, newsletter, wesprzyj, klubowicze, vip, informator, kontakt, informacje };
   let html;
   if (p[0] === 'teczka') html = teczka(p[1], p[2], p[3]);
   else if (p[0] === 'film') html = film(p[1]);
@@ -938,7 +1127,7 @@ function render() {
   else html = (views[p[0]] || notFound)();
   $('#app').innerHTML = header(p[0]) + `<div class="with-side"><aside class="side" aria-label="Menu i wiadomości">${sideMenu(p[0])}${PASEK || newsList(1).length ? sideFeed() : ''}</aside><main id="main">${html}</main></div>` + footer() + fontPill();
   { const m = document.querySelector('.mast'); if (m) document.documentElement.style.setProperty('--mast-h', m.offsetHeight + 'px'); }
-  const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-biezaco': 'NA BIEŻĄCO', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — jedyny oficjalny serwis Piotra Krysiaka', rentgen: 'RTG LIVE — Rentgen na żywo', 'info-dnia': 'Info dnia', teczki: 'Akta', wideo: 'Bez Maski — odcinki', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu' };
+  const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-biezaco': 'NA BIEŻĄCO', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — jedyny oficjalny serwis Piotra Krysiaka', rentgen: 'RTG LIVE — Rentgen na żywo', 'info-dnia': 'Info dnia', teczki: 'Akta', wideo: 'Bez Maski — odcinki', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', 'w-mediach': 'W mediach', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu' };
   if (p[0] === 'watek') { const u = (window.HUBY || []).find(x => x.id === p[1]); document.title = (u ? (u.seoTitle || u.title) : 'Wątek') + ' · Bez Maski'; return; }
   if (p[0] === 'teczka') { const t = allT().find(x => x.id === p[1]); document.title = (t ? t.title + (t.group === 'Książki' ? ' — książka Piotra Krysiaka' : ' — akta sprawy') : 'Akta') + ' · Bez Maski'; return; }
   document.title = p[0] === '' ? titles[''] : (titles[p[0]] || 'Bez Maski') + ' · Bez Maski';
@@ -952,7 +1141,7 @@ async function refreshStats() {
   const changed = JSON.stringify(s) !== JSON.stringify(window.STATS); window.STATS = s;
   if (changed && route().startsWith('teczka/') && !document.querySelector('.cover-film iframe:focus')) { const y = window.scrollY; const c = document.querySelector('.cover-main'); if (c) { const t = allT().find(x => x.id === route().split('/')[1]); const old = c.querySelector('.counters'); const n = t ? counters(t) : ''; if (old) old.outerHTML = n || ''; else if (n) c.querySelector('p:nth-of-type(2)').insertAdjacentHTML('afterend', n); } window.scrollTo(0, y); }
 }
-Promise.all([getJ('data/teczki.json'), getJ('data/stats.json'), getJ('data/radar.json'), getJ('data/news.json'), getJ('data/zastrzezone.json'), getJ('data/huby.json'), getJ('data/okladki.json')]).then(async ([t, s, r, n, z, hb, ok]) => { if (ok) window.OKLADKI = ok; if (hb) window.HUBY = hb.huby || []; if (t) window.TECZKI = t; if (s) window.STATS = s; if (r) window.RADAR = r; if (n) window.NEWS = n; if (z) { window.ZASTRZEZONE = z; await zbRestore(); } render(); });
+Promise.all([getJ('data/teczki.json'), getJ('data/stats.json'), getJ('data/radar.json'), getJ('data/news.json'), getJ('data/zastrzezone.json'), getJ('data/huby.json'), getJ('data/okladki.json'), getJ('data/opisy-akt.json')]).then(async ([t, s, r, n, z, hb, ok, op]) => { if (ok) window.OKLADKI = ok; if (hb) window.HUBY = hb.huby || []; if (op) window.OPISY_AKT = op; if (t) window.TECZKI = t; if (s) window.STATS = s; if (r) window.RADAR = r; if (n) window.NEWS = n; if (z) { window.ZASTRZEZONE = z; await zbRestore(); } render(); });
 setInterval(async () => { const n = await getJ('data/news.json'); if (n && JSON.stringify(n) !== JSON.stringify(window.NEWS)) { window.NEWS = n; if (!document.querySelector('iframe:focus, input:focus')) { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 2 * 60 * 1000);
 setInterval(async () => { const r = await getJ('data/radar.json'); if (r && JSON.stringify(r) !== JSON.stringify(window.RADAR)) { window.RADAR = r; if (route() === '' || route() === 'info-dnia') { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 5 * 60 * 1000);
 setInterval(refreshStats, 10 * 60 * 1000);
