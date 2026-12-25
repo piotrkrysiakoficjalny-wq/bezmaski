@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pl" translate="no">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<script>
+/* Wewnętrzny podgląd: pamięć przeglądarki oddzielona od publicznej strony; odnośniki zostają w podglądzie. */
+(function () {
+  var PFX = 'podglad-8dojt8aang0b0pblu2yu:';
+  var P = '/8dojt8aang0b0pblu2yu';
+  try {
+    var L = window.localStorage, S = window.sessionStorage;
+    var g = Storage.prototype.getItem, s = Storage.prototype.setItem, r = Storage.prototype.removeItem;
+    var mine = function (o) { return o === L || o === S; };
+    Storage.prototype.getItem = function (k) { return g.call(this, mine(this) ? PFX + k : k); };
+    Storage.prototype.setItem = function (k, v) { return s.call(this, mine(this) ? PFX + k : k, v); };
+    Storage.prototype.removeItem = function (k) { return r.call(this, mine(this) ? PFX + k : k); };
+  } catch (e) {}
+  function fix(a) {
+    var h = a.getAttribute('href');
+    if (!h) return;
+    if (h === '/' || /^\/(#|[?]|$|2027(\/|$|[?#])|teczki(\/|$|[?#])|index\.html)/.test(h)) {
+      a.setAttribute('href', P + h);
+    }
+  }
+  function scan(n) {
+    if (!n || n.nodeType !== 1) return;
+    if (n.tagName === 'A') fix(n);
+    var l = n.querySelectorAll ? n.querySelectorAll('a[href]') : [];
+    for (var i = 0; i < l.length; i++) fix(l[i]);
+  }
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      if (m.type === 'attributes') fix(m.target);
+      for (var i = 0; i < m.addedNodes.length; i++) scan(m.addedNodes[i]);
+    });
+  }).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+  document.addEventListener('DOMContentLoaded', function () { scan(document.documentElement); });
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (a) fix(a); }, true);
+})();
+</script>
+<base href="/8dojt8aang0b0pblu2yu/">
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<title>Koperta dla widzów Bez Maski</title>
+<meta name="description" content="Złam pieczęć i zobacz, co jest w środku.">
+<link rel="canonical" href="https://bezmaski.me/2027/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bez Maski">
+<meta property="og:title" content="Koperta dla widzów Bez Maski">
+<meta property="og:description" content="Złam pieczęć i zobacz, co jest w środku.">
+<meta property="og:url" content="https://bezmaski.me/2027/">
+<meta property="og:image" content="https://bezmaski.me/2027/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pl_PL">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="2027/koperta.css?v=46">
+</head>
+<body class="k-page">
+<header class="k-top"><a href="/8dojt8aang0b0pblu2yu/" id="logo-home" aria-label="Bez Maski — strona główna"></a></header>
+<main class="k-wrap">
+  <h1>Koperta dla widzów Bez Maski</h1>
+  <div class="k-stage" id="scena">
+    <div class="k-scene">
+      <div class="k-env" aria-hidden="true">
+        <div class="k-back"></div>
+        <div class="k-letter-peek"></div>
+        <div class="k-flap-back"></div>
+        <div class="k-flap"></div>
+        <div class="k-pocket"></div>
+      </div>
+      <button type="button" class="k-seal" id="seal" aria-label="Złam pieczęć i otwórz kopertę">
+        <span class="k-seal-half l" aria-hidden="true"></span>
+        <span class="k-seal-half r" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="k-hint">Złam pieczęć, żeby otworzyć</p>
+  </div>
+  <p class="k-live" id="k-live" aria-live="polite"></p>
+  <div class="k-body" id="tresc" hidden inert aria-hidden="true">
+    <section class="k-block k-letter" aria-labelledby="list">
+      <h2 id="list" class="k-sr" tabindex="-1">List od Piotra Krysiaka</h2>
+      <div id="list-body"></div>
+    </section>
+    <section class="k-block">
+      <div class="k-actions"><a class="btn primary" href="/8dojt8aang0b0pblu2yu/#/teczka/sledztwo-stycznia-2027">Otwórz akta na styczeń</a></div>
+    </section>
+    <section class="k-block k-call">
+      <p class="k-call-text">Nie zapomnij o przycisku prowadzącym do sondy ;) Albo do zobaczenia w zakładce SONDA.</p>
+      <div class="k-actions"><a class="btn gold k-sonda-btn" href="/8dojt8aang0b0pblu2yu/#/sonda">OTWÓRZ SONDĘ</a></div>
+    </section>
+    <section class="k-block" aria-labelledby="aplikacja-tytul">
+      <h2 id="aplikacja-tytul">Aplikacja Bez Maski na telefon</h2>
+      <div class="k-actions"><a class="btn primary" href="/8dojt8aang0b0pblu2yu/#/aplikacja">Jak zainstalować aplikację</a></div>
+    </section>
+    <section class="k-block">
+      <div class="k-actions"><a class="btn gold" href="https://youtube.com/@piotr_krysiak?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subskrybuj Bez Maski na YouTube</a></div>
+      <p class="k-note">Subskrypcja jest bezpłatna.</p>
+      <p><a class="k-quiet" href="/8dojt8aang0b0pblu2yu/">Przejdź na bezmaski.me</a></p>
+    </section>
+  </div>
+  <noscript><p>Włącz obsługę JavaScript, żeby otworzyć kopertę.</p></noscript>
+</main>
+<script src="logo.js?v=46"></script>
+<script src="data.js?v=46"></script>
+<script>
+  (function () {
+    var a = document.getElementById('logo-home');
+    if (a && window.BMLogo) a.innerHTML = BMLogo();
+  })();
+</script>
+<script src="2027/koperta.js?v=46"></script>
+</body>
+</html>
