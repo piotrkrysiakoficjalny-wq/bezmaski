@@ -68,11 +68,26 @@ def index():
     h = re.sub(r'<title>.*?</title>', '<title>Akta Bez Maski · Piotr Krysiak</title>', h, count=1, flags=re.S)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{BASE}/teczki/">', h, count=1)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{BASE}/teczki/">', h, count=1)
-    groups = {}
-    for t in teczki: groups.setdefault(t.get('group') or 'Inne sprawy', []).append(t)
+    opisy_path = os.path.join(ROOT, 'data', 'opisy-akt.json')
+    opisy = json.load(open(opisy_path, encoding='utf-8')) if os.path.exists(opisy_path) else None
+    titles = {t['id']: t['title'] for t in teczki}
     body = '<main id="main" style="max-width:780px;margin:0 auto;padding:24px 18px"><p><a href="/">Bez Maski</a></p><h1>Akta Bez Maski</h1>'
-    for g, ts in groups.items():
-        body += f'<h2>{E(g)}</h2><ul>' + ''.join(f'<li><a href="/teczki/{E(t["id"])}/">{E(t["title"])}</a></li>' for t in ts) + '</ul>'
+    if opisy:
+        g = opisy.get('glowna') or {}
+        gid = g.get('id')
+        body += f'<h2>{E(titles.get(gid, gid))}</h2><p>{E(g.get("opis"))}</p><p><strong>{E(g.get("pytanie"))}</strong></p><p>{E(g.get("stanowisko"))}</p><p>{E(g.get("stan"))}</p><p><a href="/teczki/{E(gid)}/">Otwórz akta</a></p>'
+        body += '<h2>Ostatnio ujawnione akta</h2>'
+        for item in opisy.get('ostatnie') or []:
+            body += f'<h3><a href="/teczki/{E(item["id"])}/">{E(titles.get(item["id"], item["id"]))}</a></h3><p>{E(item.get("opis"))}</p>'
+        body += '<h2>Pozostałe akta</h2><ul>'
+        for item in opisy.get('pozostale') or []:
+            body += f'<li><a href="/teczki/{E(item["id"])}/">{E(titles.get(item["id"], item["id"]))}</a> — {E(item.get("opis"))}</li>'
+        body += '</ul>'
+    else:
+        groups = {}
+        for t in teczki: groups.setdefault(t.get('group') or 'Inne sprawy', []).append(t)
+        for g, ts in groups.items():
+            body += f'<h2>{E(g)}</h2><ul>' + ''.join(f'<li><a href="/teczki/{E(t["id"])}/">{E(t["title"])}</a></li>' for t in ts) + '</ul>'
     body += '</main>'
     h = h.replace('<div id="app"></div>', '<div id="app">' + body + '</div>', 1)
     h = h.replace('<script src="logo.js"></script>', '<script>window.BM_ROUTE="teczki";</script>\n<script src="logo.js"></script>', 1)

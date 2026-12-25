@@ -19,7 +19,9 @@ const PAY_SOON = '<p class="small muted" style="margin-top:12px">Płatności w K
 function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3600); }
 
 /* ---------- elementy wspólne ---------- */
-const NAV = [['info-dnia', 'INFO DNIA'], ['teczki', 'AKTA'], ['wideo', 'BEZ MASKI YOUTUBE'], ['rentgen', 'RTG LIVE'], ['ksiazki', 'KSIĄŻKI'], ['newsletter', 'NEWSLETTER'], ['vip', 'STREFA VIP'], ['wesprzyj', 'WESPRZYJ'], ['poznaj', 'POZNAJ MNIE']];
+const NAV = [['info-dnia', 'INFO DNIA'], ['teczki', 'AKTA'], ['wideo', 'BEZ MASKI YOUTUBE'], ['rentgen', 'RTG LIVE'], ['ksiazki', 'KSIĄŻKI'], ['newsletter', 'NEWSLETTER'], ['vip', 'STREFA VIP'], ['procesy', 'MOJE SPRAWY SĄDOWE'], ['wesprzyj', 'WESPRZYJ'], ['poznaj', 'POZNAJ MNIE'], ['w-mediach', 'W MEDIACH']];
+const navLock = '<svg class="nav-lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1.5v11h-13V10H7zm2 0h6V8a3 3 0 0 0-6 0v2z"/></svg>';
+const navLabel = (id, l) => id === 'procesy' ? `MOJE SPRAWY<wbr> SĄDOWE${navLock}` : l;
 const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON_PATHS[id]}"/></svg>`;
 function ytBtn(cls = '') { return `<a class="yt-btn ${cls}" href="${YT}" ${ext} aria-label="Kanał na YouTube (otwiera nową kartę)">${icon('youtube')}<span>YouTube</span></a>`; }
 function socialsHtml(cls) {
@@ -30,7 +32,7 @@ function socialsHtml(cls) {
 function navCls(id) { return id === 'vip' ? 'vip' : id === 'rentgen' && NW().live && NW().live.on ? 'live' : ''; }
 const navTop = t => t === 'radar' ? 'info-dnia' : t === 'film' ? 'wideo' : t;
 function sideMenu(top) {
-  return `<nav class="side-nav" aria-label="Działy (menu boczne)"><p class="sn-h">MENU</p><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>`;
+  return `<nav class="side-nav" aria-label="Działy (menu boczne)"><p class="sn-h">MENU</p><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${navLabel(id, l)}</a></li>`).join('')}</ul></nav>`;
 }
 function header(top) {
   return `<header class="mast"><div class="wrap mast-row">
@@ -38,7 +40,7 @@ function header(top) {
     <div class="mast-social">${socialsHtml('socials')}${ytBtn()}</div>
     <a class="btn-informator" href="#/informator"><i aria-hidden="true"></i>INFORMATOR</a>
   </div>
-  <nav class="nav" aria-label="Działy"><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav></header>${appTop(top)}`;
+  <nav class="nav" aria-label="Działy"><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${navLabel(id, l)}</a></li>`).join('')}</ul></nav></header>${appTop(top)}`;
 }
 function footer() {
   return `<footer class="foot"><div class="wrap">
@@ -369,14 +371,65 @@ function teczkaCard(t) {
   const top = t.group === 'Książki' ? media : `<a class="tcard-hit" href="#/teczka/${t.id}">${media}</a>${subBtn(t, 'on-plain')}`;
   return `<div class="card tcard tcard-shell">${top}<a class="tcard-hit tcard-body" href="#/teczka/${t.id}">${t.group === 'Książki' ? '' : `<span class="tag">${esc(t.status)}</span>`}${zbMeta(t) ? `<span class="tag zb-tag">Zastrzeżone · ${zbMeta(t).n}</span>` : ''}${t.group && t.group !== t.status ? `<p class="eyebrow" style="margin:8px 0 0">${esc(t.group)}</p>` : ''}<h3>${esc(t.title)}</h3></a></div>`;
 }
+const OPISY = () => window.OPISY_AKT || { glowna: {}, ostatnie: [], pozostale: [] };
+function tById(id) { return allT().find(t => t.id === id); }
+function aktaCover(t, withSub) {
+  const open = `href="#/teczka/${t.id}" aria-label="Akta: ${esc(t.title)}"`;
+  if (okl(t)) return `<div class="okl-shell" style="--c:${esc(okl(t).kolor)}"><a class="okl-card" ${open}>${okladka(t)}</a>${withSub ? subBtn(t) : ''}</div>`;
+  if (t.group === 'Książki') {
+    const b = BOOKS.find(x => BOOK_TECZKA[x.id] === t.id);
+    return `<div class="plain-cover bookish"><a class="okl-card" ${open}>${b ? bookCover(b) : ''}</a>${withSub ? subBtn(t, 'on-book') : ''}</div>`;
+  }
+  const v = (t.videos || [])[0];
+  const media = v ? `<img class="thumb-img" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360">` : '<div class="plain-akta" aria-hidden="true">AKTA</div>';
+  return `<div class="plain-cover"><a class="okl-card" ${open}>${media}</a>${withSub ? subBtn(t, 'on-plain') : ''}</div>`;
+}
+function aktaLead(entry) {
+  const t = tById(entry.id); if (!t) return '';
+  return `<section class="akta-lead">
+    <div class="akta-lead-cover">${aktaCover(t, true)}</div>
+    <div class="akta-lead-text">
+      <h2>${esc(t.title)}</h2>
+      <p>${esc(entry.opis)}</p>
+      <p class="akta-pytanie">${esc(entry.pytanie)}</p>
+      <p class="akta-muted">${esc(entry.stanowisko)}</p>
+      <p class="akta-muted">${esc(entry.stan)}</p>
+      <p class="akta-open"><a class="link" href="#/teczka/${t.id}">Otwórz akta</a></p>
+    </div>
+  </section>`;
+}
+function aktaRecent(entry) {
+  const t = tById(entry.id); if (!t) return '';
+  return `<article class="akta-recent-card">
+    <div class="akta-recent-cover">${aktaCover(t, true)}</div>
+    <h3><a href="#/teczka/${t.id}">${esc(t.title)}</a></h3>
+    <p>${esc(entry.opis)}</p>
+    <p class="akta-open"><a class="link" href="#/teczka/${t.id}">Otwórz akta</a></p>
+  </article>`;
+}
+function aktaRow(entry) {
+  const t = tById(entry.id); if (!t) return '';
+  return `<article class="akta-row">
+    <div class="akta-row-cover">${aktaCover(t, false)}</div>
+    <div class="akta-row-body">
+      ${t.group ? `<p class="eyebrow">${esc(t.group)}</p>` : ''}
+      <h3><a href="#/teczka/${t.id}">${esc(t.title)}</a></h3>
+      <p>${esc(entry.opis)}</p>
+      <div class="akta-row-actions"><a class="link" href="#/teczka/${t.id}">Otwórz akta</a>${subBtn(t, 'in-text')}</div>
+    </div>
+  </article>`;
+}
 function teczki() {
-  const T = allT(), groups = [['Zapowiedź', 'Pierwsze śledztwo nowego roku.'], ['Collegium Humanum', 'Osiem osobnych spraw. Każda osoba ma własną okładkę, adres i spis treści.'], ['Polskie wątki Epsteina', null], ['Książki', 'Akta książek autora. Ustalenia opierają się na publikacjach prasowych i katalogowych, z linkami do źródeł.']];
-  const known = groups.map(g => g[0]), rest = T.filter(t => !known.includes(t.group));
-  const grid = a => `<div class="grid g4">${a.map(teczkaCard).join('')}</div>`;
+  const A = OPISY();
+  const hub = hubFor('Polskie wątki Epsteina');
   return page('Akta Bez Maski', 'Akta Bez Maski', 'Akta to żywe archiwum sprawy: ustalenia, dokumenty, chronologia, stanowiska stron i transkrypcje. Materiał się kończy. Sprawa trwa.', `
+    ${aktaLead(A.glowna || {})}
+    <h2 class="grp">Ostatnio ujawnione akta</h2>
+    <div class="akta-recent">${(A.ostatnie || []).map(aktaRecent).join('')}</div>
     ${subIntro()}
-    ${groups.filter(([g]) => T.some(t => t.group === g)).map(([g, d]) => `<h2 class="grp">${g}</h2>${d ? `<p class="small muted">${d}</p>` : ''}${hubFor(g) ? `<p class="small"><a class="link" href="/teczki/${hubFor(g).id}/">Przegląd wątku: ${esc(hubFor(g).title)} →</a></p>` : ''}${grid(T.filter(t => t.group === g))}`).join('')}
-    <h2 class="grp">Pozostałe akta</h2>${grid(rest)}
+    <h2 class="grp">Pozostałe akta</h2>
+    <div class="akta-list">${(A.pozostale || []).map(aktaRow).join('')}</div>
+    ${hub ? `<p class="small"><a class="link" href="/teczki/${hub.id}/">Przegląd wątku: ${esc(hub.title)} →</a></p>` : ''}
     <p class="xs faint okl-leg">Kolor paska: czerwony, sprawa w toku; niebieski, zakończona; złoty, ważna sprawa; żółty, TOP SECRET. Kolor i status nie przesądzają o niczyjej winie.</p>
     <h2 class="grp">Moje sprawy sądowe</h2><p class="small muted">Tylko dla wspierających i patronów. ${MS_BUDOWA} <a class="link" href="#/procesy">Przejdź do działu</a>.</p>`);
 }
@@ -494,16 +547,23 @@ function kim() {
 /* ---------- autor ---------- */
 function poznaj() {
   return page('Poznaj mnie', 'Poznaj mnie', 'Piotr Krysiak — dziennikarz śledczy i pisarz, autor i prowadzący Bez Maski.', `
-    <div class="layout"><div class="prose">
-      ${C.bio.map(p => `<p>${esc(p)}</p>`).join('')}
-      <a class="card kim-teaser" href="#/kim"><p class="eyebrow">25 lat w reportażu</p><h3>Kim jest Piotr Krysiak? Oś czasu 1998–2023</h3><p class="small muted">Dziesięć przystanków na podstawie artykułu Wirtualnemedia.pl z 17 lipca 2023.</p></a>
-      <h2 style="margin-top:30px">W mediach</h2>
-      <ul class="srcs">${C.media.map(m => `<li><a class="link" href="${esc(m.url)}" ${ext}>${esc(m.title)}</a> <span class="xs faint">· ${esc(m.outlet)}, ${esc(m.date)}</span></li>`).join('')}</ul>
+    <div class="poznaj-top">
+      <figure class="poznaj-portret"><img src="okladki/piotr-krysiak.jpg" alt="Piotr Krysiak" width="1200" height="1125"></figure>
+      <div class="prose">
+        ${C.bio.map(p => `<p>${esc(p)}</p>`).join('')}
+        <a class="card kim-teaser" href="#/kim"><p class="eyebrow">25 lat w reportażu</p><h3>Kim jest Piotr Krysiak? Oś czasu 1998–2023</h3><p class="small muted">Dziesięć przystanków na podstawie artykułu Wirtualnemedia.pl z 17 lipca 2023.</p></a>
+      </div>
     </div>
+    <div class="layout poznaj-more"><div></div>
     <aside class="aside">
       <div class="card"><h3>Kanały</h3>${ytBtn()}${socialsHtml('socials-f')}</div>
       <div class="card"><h3>Książki</h3><p class="small muted">Reportaże i śledztwa w formie książkowej.</p><a class="btn sm" href="#/ksiazki">Zobacz książki</a></div>
     </aside></div>`);
+}
+function mediaWhen(d) { const [dd, mm, yy] = String(d || '').split('.').map(Number); return (yy || 0) * 10000 + (mm || 0) * 100 + (dd || 0); }
+function wMediach() {
+  const items = [...(C.media || [])].sort((a, b) => mediaWhen(b.date) - mediaWhen(a.date));
+  return page('W mediach', 'W mediach', '', `<ul class="srcs">${items.map(m => `<li><a class="link" href="${esc(m.url)}" ${ext}>${esc(m.title)}</a> <span class="xs faint">· ${esc(m.outlet)}, ${esc(m.date)}</span></li>`).join('')}</ul>`);
 }
 /* ---------- książki: koszyk i zamówienie ---------- */
 const zl = n => n.toFixed(2).replace('.', ',') + ' zł';
@@ -648,7 +708,7 @@ function tierCards() {
   </div>`).join('')}</div>`;
 }
 function wesprzyj() {
-  return page('Wesprzyj', 'Wesprzyj', 'Większość treści Bez Maski jest i pozostanie bezpłatna. Każdy próg wsparcia daje dostęp do Strefy VIP na stronie i w aplikacji.', `${vipBudowa}
+  return page('Wesprzyj', 'WESPRZYJ KANAŁ BEZ MASKI', 'Większość treści Bez Maski jest i pozostanie bezpłatna. Każdy próg wsparcia daje dostęp do Strefy VIP na stronie i w aplikacji.', `${vipBudowa}
     <h2>Trzy progi wsparcia</h2>
     ${tierCards()}
     ${PAY_ON ? '<p class="small muted" style="margin-top:12px">Wsparcie obsługuje YouTube (członkostwo kanału) lub Patronite. Tam wybierasz próg, płacisz i w każdej chwili możesz zrezygnować. Bez Maski nie przetwarza Twoich danych płatniczych.</p>' : PAY_SOON}
@@ -1052,7 +1112,7 @@ function render() {
   if (p[0] === 'poznaj-mnie' || p[0] === 'o-mnie') { location.replace('#/poznaj'); return; }
   if (p[0] === 'radar') { location.replace('#/info-dnia'); return; }
   if (p[0] === 'rtg-live') { location.replace('#/rentgen'); return; }
-  const views = { aplikacja, kim, '': home, rentgen, 'info-dnia': radar, teczki, wideo, procesy, poznaj, ksiazki, regulamin, warsztat, newsletter, wesprzyj, klubowicze, vip, informator, kontakt, informacje };
+  const views = { aplikacja, kim, '': home, rentgen, 'info-dnia': radar, teczki, wideo, procesy, poznaj, 'w-mediach': wMediach, ksiazki, regulamin, warsztat, newsletter, wesprzyj, klubowicze, vip, informator, kontakt, informacje };
   let html;
   if (p[0] === 'teczka') html = teczka(p[1], p[2], p[3]);
   else if (p[0] === 'film') html = film(p[1]);
@@ -1064,7 +1124,7 @@ function render() {
   else html = (views[p[0]] || notFound)();
   $('#app').innerHTML = header(p[0]) + `<div class="with-side"><aside class="side" aria-label="Menu i wiadomości">${sideMenu(p[0])}${PASEK || newsList(1).length ? sideFeed() : ''}</aside><main id="main">${html}</main></div>` + footer() + fontPill();
   { const m = document.querySelector('.mast'); if (m) document.documentElement.style.setProperty('--mast-h', m.offsetHeight + 'px'); }
-  const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-biezaco': 'NA BIEŻĄCO', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — jedyny oficjalny serwis Piotra Krysiaka', rentgen: 'RTG LIVE — Rentgen na żywo', 'info-dnia': 'Info dnia', teczki: 'Akta', wideo: 'Bez Maski — odcinki', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu' };
+  const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-biezaco': 'NA BIEŻĄCO', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — jedyny oficjalny serwis Piotra Krysiaka', rentgen: 'RTG LIVE — Rentgen na żywo', 'info-dnia': 'Info dnia', teczki: 'Akta', wideo: 'Bez Maski — odcinki', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', 'w-mediach': 'W mediach', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu' };
   if (p[0] === 'watek') { const u = (window.HUBY || []).find(x => x.id === p[1]); document.title = (u ? (u.seoTitle || u.title) : 'Wątek') + ' · Bez Maski'; return; }
   if (p[0] === 'teczka') { const t = allT().find(x => x.id === p[1]); document.title = (t ? t.title + (t.group === 'Książki' ? ' — książka Piotra Krysiaka' : ' — akta sprawy') : 'Akta') + ' · Bez Maski'; return; }
   document.title = p[0] === '' ? titles[''] : (titles[p[0]] || 'Bez Maski') + ' · Bez Maski';
@@ -1078,7 +1138,7 @@ async function refreshStats() {
   const changed = JSON.stringify(s) !== JSON.stringify(window.STATS); window.STATS = s;
   if (changed && route().startsWith('teczka/') && !document.querySelector('.cover-film iframe:focus')) { const y = window.scrollY; const c = document.querySelector('.cover-main'); if (c) { const t = allT().find(x => x.id === route().split('/')[1]); const old = c.querySelector('.counters'); const n = t ? counters(t) : ''; if (old) old.outerHTML = n || ''; else if (n) c.querySelector('p:nth-of-type(2)').insertAdjacentHTML('afterend', n); } window.scrollTo(0, y); }
 }
-Promise.all([getJ('data/teczki.json'), getJ('data/stats.json'), getJ('data/radar.json'), getJ('data/news.json'), getJ('data/zastrzezone.json'), getJ('data/huby.json'), getJ('data/okladki.json')]).then(async ([t, s, r, n, z, hb, ok]) => { if (ok) window.OKLADKI = ok; if (hb) window.HUBY = hb.huby || []; if (t) window.TECZKI = t; if (s) window.STATS = s; if (r) window.RADAR = r; if (n) window.NEWS = n; if (z) { window.ZASTRZEZONE = z; await zbRestore(); } render(); });
+Promise.all([getJ('data/teczki.json'), getJ('data/stats.json'), getJ('data/radar.json'), getJ('data/news.json'), getJ('data/zastrzezone.json'), getJ('data/huby.json'), getJ('data/okladki.json'), getJ('data/opisy-akt.json')]).then(async ([t, s, r, n, z, hb, ok, op]) => { if (ok) window.OKLADKI = ok; if (hb) window.HUBY = hb.huby || []; if (op) window.OPISY_AKT = op; if (t) window.TECZKI = t; if (s) window.STATS = s; if (r) window.RADAR = r; if (n) window.NEWS = n; if (z) { window.ZASTRZEZONE = z; await zbRestore(); } render(); });
 setInterval(async () => { const n = await getJ('data/news.json'); if (n && JSON.stringify(n) !== JSON.stringify(window.NEWS)) { window.NEWS = n; if (!document.querySelector('iframe:focus, input:focus')) { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 2 * 60 * 1000);
 setInterval(async () => { const r = await getJ('data/radar.json'); if (r && JSON.stringify(r) !== JSON.stringify(window.RADAR)) { window.RADAR = r; if (route() === '' || route() === 'info-dnia') { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 5 * 60 * 1000);
 setInterval(refreshStats, 10 * 60 * 1000);
