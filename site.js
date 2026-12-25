@@ -570,7 +570,7 @@ function wMediach() {
 }
 /* ---------- książki: koszyk i zamówienie ---------- */
 const zl = n => n.toFixed(2).replace('.', ',') + ' zł';
-const cart = { get() { try { return JSON.parse(localStorage.getItem('bm-cart') || '{}'); } catch (e) { return {}; } }, set(c) { try { localStorage.setItem('bm-cart', JSON.stringify(c)); } catch (e) {} } };
+const cart = { get() { try { const raw = JSON.parse(localStorage.getItem('bm-cart') || '{}'), books = window.BOOKS || [], digital = window.BOOK_DIGITAL || [], out = {}; for (const id of Object.keys(raw)) { const n = raw[id]; if (!(n > 0)) continue; const b = books.find(x => x.id === id); if (b) { if (!b.unavailable) out[id] = n; continue; } if (digital.some(d => d.id === id)) out[id] = n; } return out; } catch (e) { return {}; } }, set(c) { try { localStorage.setItem('bm-cart', JSON.stringify(c)); } catch (e) {} } };
 const priced = () => BOOKS.some(b => typeof b.price === 'number');
 function packTotal(n) {
   const P = window.BOOK_PACKS || {}, sizes = Object.keys(P).map(Number), best = [0];
