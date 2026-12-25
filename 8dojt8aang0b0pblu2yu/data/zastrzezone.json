@@ -1,0 +1,23 @@
+{
+ "v": 1,
+ "meta": {
+  "moje-sprawy": {
+   "n": 3,
+   "typy": [
+    "sprawa",
+    "ustalenie",
+    "ustalenie"
+   ]
+  }
+ },
+ "salt": "DEnNOpLqTFAj+ZbljOh3QA==",
+ "iter": 210000,
+ "keys": [
+  {
+   "iv": "Xv40vTEW0di8QFP1",
+   "wk": "FIZpfDwG5DXpTziRPX6yO8w/rC7wbXsm59JTY9zE60jNcjX1A//iLU4L/PF5K/WS"
+  }
+ ],
+ "iv": "r2tP/PZyT+2pHViZ",
+ "ct": "hGtcBUFDOzvFMY28fNGz6peo8tZqZm49tdIUFNL849fSnR/htH/npv/JstTcKmTdd+JSmV/uVo321FeplfDiN2tDmUKpOH0baxK59pfpMlOM2iTWUvHpoHBz+CrXQH+D60eohviMKjlwYRMi3y390b9OEAlGBfXlCU9lzgpnXKidZ9hGk/UdEAqk7H4GlTnkuW5SPwzjArllYKbMjYJYBA4hbMsK1telMY4HtvyfpJamwXELiwo798Vs7fawuCt0BUNeYan/PzMFJMlsSu9ozdC3p51tUgjHk1PaxPTfeGoX9smv3Jtx6oD5GxHEFeGozc9bp3wRWXKaK8pTMmtGrkwfS5K04Nd3TagtOmTeoe9TcDfkHEGydMx7FZUB1uRonzYFSHVvPRPlx3GzbD0++eneQC+NxyD1qm0pDdXp60+yT/9Xd5LHqIeyxH/1aRpCv6zBNpVBdwKLicdhNgN6AtouTkonvVhD8aEk+mKOUrtT0Qcy6qECXlhylLVkgaLXCIzPRgMKR3Z3sBVRupxDAw7i2EHPbNkZ6ApVzshrX1zCIQmf1QkGrYeVBetFQC9O+ov4CuOlpc0ZdocbJi+CKYJ67Ue4u3txKR5qQQFktFA1N6Vn55xtY2fHD6gYe5m5YwJxFK6QqFw2ppBpwWHeP6SCUE9et2o+SSBzZFfZFI+1Ojv5AJuOFQWJXGxcL3Q19rNqJSdlfIHVO3paJt1X6Kz12IpubQZfVd1nJTVZK0NpCY3Ch7mallSYoNcbEde4z9r89JEhZ6i3QgkDbPjo/sqZNiLB5COTcznLHlsslC0e4rWuha29n0ewkgg3OWQSkHdqskgvgHiICRoYldfoRmRQsMTizxVPI+SdPdGFTrNy9ciYIDjW4dxQfbrdDWrpDtBqXDeEMrqNXFw9mHR+weh/4wB/Kl0HwLxUWytiOV1+dsB1LfZCnymMOaTTmKsV78CQnpxtP4XIOS1NMoMvU91a9ZTFHpwP1Uxo4N8Ln8ocUZ1n1+oxiv5yHBnuKDqJOAss8zyILbq/XYfz6Mi42t2BpA8yNw3BBYypC/p0if7KYsP6tC7lS4eY1Abk8l7MXKn6SJ7hjIxEwjUfvLIIlr5v+IqRZrM8pxsRcb0CcQUTi0BwYb2lsdp8IHQFFDT+s7x/03defzovge/n/FnuFV+94luNf++ogghJID4Pwxh5Os3w+ljtsIL7Oots19iCXtE8YjBoSrpf2rh/mxHBkBUExg4/wvUyaRW+dGKc77Uq5hTCyGwvv+IxdtJSSs2S8EKw3d9TUfuj2bSR9w=="
+}

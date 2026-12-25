@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pl" translate="no">
+<head>
+<base href="/8dojt8aang0b0pblu2yu/">
+<meta name="robots" content="noindex,nofollow">
+<script>
+/* Wewnętrzny podgląd: pamięć przeglądarki oddzielona od publicznej strony; odnośniki zostają w podglądzie. */
+(function () {
+  var PFX = 'podglad-8dojt8aang0b0pblu2yu:';
+  var P = '/8dojt8aang0b0pblu2yu';
+  try {
+    var L = window.localStorage, S = window.sessionStorage;
+    var g = Storage.prototype.getItem, s = Storage.prototype.setItem, r = Storage.prototype.removeItem;
+    var mine = function (o) { return o === L || o === S; };
+    Storage.prototype.getItem = function (k) { return g.call(this, mine(this) ? PFX + k : k); };
+    Storage.prototype.setItem = function (k, v) { return s.call(this, mine(this) ? PFX + k : k, v); };
+    Storage.prototype.removeItem = function (k) { return r.call(this, mine(this) ? PFX + k : k); };
+  } catch (e) {}
+  function fix(a) {
+    var h = a.getAttribute('href');
+    if (!h) return;
+    if (h === '/' || /^\/(#|[?]|$|2027(\/|$|[?#])|teczki(\/|$|[?#])|index\.html)/.test(h)) {
+      a.setAttribute('href', P + h);
+    }
+  }
+  function scan(n) {
+    if (!n || n.nodeType !== 1) return;
+    if (n.tagName === 'A') fix(n);
+    var l = n.querySelectorAll ? n.querySelectorAll('a[href]') : [];
+    for (var i = 0; i < l.length; i++) fix(l[i]);
+  }
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      if (m.type === 'attributes') fix(m.target);
+      for (var i = 0; i < m.addedNodes.length; i++) scan(m.addedNodes[i]);
+    });
+  }).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+  document.addEventListener('DOMContentLoaded', function () { scan(document.documentElement); });
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (a) fix(a); }, true);
+})();
+</script>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<title>Bez Maski — jedyny oficjalny serwis Piotra Krysiaka</title>
+<meta name="description" content="Jedyny oficjalny serwis Piotra Krysiaka. Bez clickbaitów i medialnej papki. Rzeczywiste newsy i clou tematu. Akta spraw, Radar i odcinki Piotra Krysiaka.">
+<link rel="canonical" href="https://bezmaski.me/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bez Maski">
+<meta property="og:title" content="Bez Maski — Piotr Krysiak">
+<meta property="og:description" content="Bez clickbaitów i medialnej papki. Rzeczywiste newsy i clou tematu.">
+<meta property="og:url" content="https://bezmaski.me/">
+<meta property="og:locale" content="pl_PL">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Bez Maski">
+<link rel="stylesheet" href="style.css?v=46">
+<script src="elfy-wejscie.js"></script>
+</head>
+<body>
+<a class="sr" href="#main">Przejdź do treści</a>
+<div id="app">
+<main id="main">
+<h1>Bez Maski — serwis śledczy Piotra Krysiaka</h1>
+<p>Akta spraw, dokumenty i odcinki dziennikarza śledczego Piotra Krysiaka. Źródła i ustalenia.</p>
+<h2>Akta Bez Maski</h2>
+<ul>
+<li><a href="/8dojt8aang0b0pblu2yu/teczki/adrianna-mucinska-ross/">Polskie wątki Epsteina: Adrianna Mucińska-Ross</a></li>
+<li><a href="/8dojt8aang0b0pblu2yu/teczki/janusz-banasiak/">Janusz Banasiak i dom Epsteina w Palm Beach</a></li>
+<li><a href="/8dojt8aang0b0pblu2yu/teczki/szymon-holownia/">Collegium Humanum: Szymon Hołownia</a></li>
+<li><a href="/8dojt8aang0b0pblu2yu/teczki/michal-kobosko/">Collegium Humanum: Michał Kobosko</a></li>
+<li><a href="/8dojt8aang0b0pblu2yu/teczki/proces-dody-i-emila-stepnia/">Proces Dody i Emila Stępnia</a></li>
+<li><a href="/8dojt8aang0b0pblu2yu/teczki/krysiak-na-indeksie/">28% Krysiak na indeksie</a></li>
+<li><a href="/8dojt8aang0b0pblu2yu/teczki/">Wszystkie akta</a></li>
+</ul>
+<h2>Książki</h2>
+<ul>
+<li><a href="/8dojt8aang0b0pblu2yu/teczki/dziewczyny-z-dubaju/">Dziewczyny z Dubaju</a></li>
+<li><a href="/8dojt8aang0b0pblu2yu/teczki/chlopaki-z-dubaju/">Chłopaki z Dubaju</a></li>
+<li><a href="/8dojt8aang0b0pblu2yu/teczki/diler-gwiazd/">Diler gwiazd</a></li>
+<li><a href="/8dojt8aang0b0pblu2yu/teczki/agent-tomek-spowiedz/">Agent Tomek. Spowiedź</a></li>
+</ul>
+<p><a href="https://www.youtube.com/@Piotr_Krysiak">Kanał YouTube</a> · <a href="https://patronite.pl/krysiak">Wesprzyj na Patronite</a></p>
+</main>
+<!--/app--></div>
+<noscript><p style="padding:20px">Bez Maski wymaga włączonej obsługi JavaScript. Kanał: <a href="https://www.youtube.com/@Piotr_Krysiak">YouTube</a>.</p></noscript>
+<script src="logo.js?v=46"></script>
+<script src="data.js?v=46"></script>
+<script src="videos.js?v=46"></script>
+<script src="content.js?v=46"></script>
+<script src="sonda.js?v=46"></script>
+<script src="site.js?v=46"></script>
+</body>
+</html>
