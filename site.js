@@ -579,26 +579,7 @@ function wMediach() {
 }
 /* ---------- książki: koszyk i zamówienie ---------- */
 const zl = n => n.toFixed(2).replace('.', ',') + ' zł';
-function cartClean(c) {
-  const out = {};
-  if (!c || typeof c !== 'object') return out;
-  BOOKS.forEach(b => { if (!b.unavailable && c[b.id] > 0) out[b.id] = c[b.id]; });
-  (window.BOOK_DIGITAL || []).forEach(d => {
-    const b = BOOKS.find(x => x.id === d.book);
-    if (b && !b.unavailable && c[d.id] > 0) out[d.id] = 1;
-  });
-  return out;
-}
-const cart = {
-  get() {
-    let raw = {};
-    try { raw = JSON.parse(localStorage.getItem('bm-cart') || '{}'); } catch (e) { raw = {}; }
-    const clean = cartClean(raw);
-    if (JSON.stringify(clean) !== JSON.stringify(raw)) { try { localStorage.setItem('bm-cart', JSON.stringify(clean)); } catch (e) {} }
-    return clean;
-  },
-  set(c) { try { localStorage.setItem('bm-cart', JSON.stringify(cartClean(c))); } catch (e) {} }
-};
+const cart = { get() { try { const raw = JSON.parse(localStorage.getItem('bm-cart') || '{}'), books = window.BOOKS || [], digital = window.BOOK_DIGITAL || [], out = {}; for (const id of Object.keys(raw)) { const n = raw[id]; if (!(n > 0)) continue; const b = books.find(x => x.id === id); if (b) { if (!b.unavailable) out[id] = n; continue; } if (digital.some(d => d.id === id)) out[id] = n; } return out; } catch (e) { return {}; } }, set(c) { try { localStorage.setItem('bm-cart', JSON.stringify(c)); } catch (e) {} } };
 const priced = () => BOOKS.some(b => typeof b.price === 'number');
 function packTotal(n) {
   const P = window.BOOK_PACKS || {}, sizes = Object.keys(P).map(Number), best = [0];
@@ -715,7 +696,7 @@ function ksiazki() {
       <div class="book-body"><h3>${esc(b.title)}</h3><p class="small muted" style="margin:0 0 8px">${b.year} · ${esc(b.pub)}${BOOK_TECZKA[b.id] ? ` · <a class="link" href="#/teczka/${BOOK_TECZKA[b.id]}">akta</a>` : ''}</p>
       ${b.desc ? `<p class="book-desc">${esc(b.desc)}</p>` : ''}
       ${bookAudioHtml(b)}
-      ${b.unavailable ? `<p class="small muted" style="margin:4px 0 0">${esc(b.unavailable)}</p>` : `<div class="book-buy"><p class="price" style="margin:0">${typeof b.price === 'number' ? zl(b.price) : '<span class="small muted">Cena wkrótce</span>'}</p>
+      ${b.unavailable ? ((b.desc || '').trim().endsWith(b.unavailable) ? '' : `<p class="small muted" style="margin:4px 0 0">${esc(b.unavailable)}</p>`) : `<div class="book-buy"><p class="price" style="margin:0">${typeof b.price === 'number' ? zl(b.price) : '<span class="small muted">Cena wkrótce</span>'}</p>
       <div class="qty" data-id="${b.id}"><button class="btn sm ghost" type="button" data-q="-1" aria-label="Mniej: ${esc(b.title)}">−</button><output aria-live="polite">${c[b.id] || 0}</output><button class="btn sm primary" type="button" data-q="1" aria-label="Dodaj: ${esc(b.title)}">${c[b.id] ? '+' : (typeof b.price === 'number' ? 'Do koszyka' : 'Zarezerwuj')}</button></div></div>`}
       ${DIGITAL.some(d => d.book === b.id) ? `<ul class="book-dig">${DIGITAL.filter(d => d.book === b.id).map(d => `<li><span><b>${esc(d.kind)}</b> <span class="xs muted">${esc(d.format)}</span><br><span class="small">${typeof d.price === 'number' ? zl(d.price) : 'Cena wkrótce'}</span></span><button class="btn sm ghost" type="button" data-dig="${d.id}" aria-pressed="${c[d.id] ? 'true' : 'false'}" aria-label="${esc(d.kind)}: ${esc(b.title)}">${digLabel(d, c[d.id])}</button></li>`).join('')}</ul>` : ''}</div>
     </div>`).join('')}</div>
