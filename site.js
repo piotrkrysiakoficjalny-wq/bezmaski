@@ -579,7 +579,26 @@ function wMediach() {
 }
 /* ---------- książki: koszyk i zamówienie ---------- */
 const zl = n => n.toFixed(2).replace('.', ',') + ' zł';
-const cart = { get() { try { return JSON.parse(localStorage.getItem('bm-cart') || '{}'); } catch (e) { return {}; } }, set(c) { try { localStorage.setItem('bm-cart', JSON.stringify(c)); } catch (e) {} } };
+function cartClean(c) {
+  const out = {};
+  if (!c || typeof c !== 'object') return out;
+  BOOKS.forEach(b => { if (!b.unavailable && c[b.id] > 0) out[b.id] = c[b.id]; });
+  (window.BOOK_DIGITAL || []).forEach(d => {
+    const b = BOOKS.find(x => x.id === d.book);
+    if (b && !b.unavailable && c[d.id] > 0) out[d.id] = 1;
+  });
+  return out;
+}
+const cart = {
+  get() {
+    let raw = {};
+    try { raw = JSON.parse(localStorage.getItem('bm-cart') || '{}'); } catch (e) { raw = {}; }
+    const clean = cartClean(raw);
+    if (JSON.stringify(clean) !== JSON.stringify(raw)) { try { localStorage.setItem('bm-cart', JSON.stringify(clean)); } catch (e) {} }
+    return clean;
+  },
+  set(c) { try { localStorage.setItem('bm-cart', JSON.stringify(cartClean(c))); } catch (e) {} }
+};
 const priced = () => BOOKS.some(b => typeof b.price === 'number');
 function packTotal(n) {
   const P = window.BOOK_PACKS || {}, sizes = Object.keys(P).map(Number), best = [0];

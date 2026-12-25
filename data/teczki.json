@@ -1538,7 +1538,7 @@
       "title": "Edyta Górniak. Bez cenzury",
       "group": "Książki",
       "status": "W toku",
-      "lead": "Pierwsza książka Piotra Krysiaka (2005), nieautoryzowana biografia wokalistki. Sąd zakazał jej rozpowszechniania.",
+      "lead": "Pierwsza książka Piotra Krysiaka (2005), nieautoryzowana biografia wokalistki. Sąd częściowo zakazał jej rozpowszechniania.",
       "videos": [
         {
           "id": "SYJQXgzUwwc",
@@ -1560,9 +1560,9 @@
             "urlTitle": "Cyfrowa Biblioteka Polskiej Piosenki"
           },
           {
-            "text": "Edyta Górniak pozwała autora, twierdząc, że treść książki jest nieprawdziwa i narusza jej dobra osobiste. W 2009 roku Sąd Okręgowy w Warszawie zakazał rozpowszechniania publikacji i nakazał przeprosiny oraz wpłatę na cel charytatywny; Sąd Apelacyjny utrzymał wyrok.",
-            "url": "https://pl.wikipedia.org/wiki/Piotr_Krysiak_(pisarz)",
-            "urlTitle": "Wikipedia"
+            "text": "Edyta Górniak pozwała autora, twierdząc, że treść książki jest nieprawdziwa i narusza jej dobra osobiste. W 2009 roku Sąd Okręgowy w Warszawie zakazał rozpowszechniania książki w części dotyczącej życia prywatnego i wizerunku artystki oraz nakazał przeprosiny i wpłatę na cel charytatywny. Sąd Apelacyjny nieco zawęził ten wyrok.",
+            "url": "https://www.rp.pl/orzecznictwo/art15266941-gorniak-zablokowala-czesc-ksiazki-o-sobie",
+            "urlTitle": "Rzeczpospolita"
           },
           {
             "text": "Książka została wycofana ze sprzedaży na wniosek piosenkarki.",
@@ -1591,9 +1591,9 @@
           },
           {
             "when": "2009",
-            "text": "Sąd Okręgowy w Warszawie zakazuje rozpowszechniania książki, nakazuje przeprosiny i wpłatę na cel charytatywny; Sąd Apelacyjny utrzymuje wyrok.",
-            "url": "https://pl.wikipedia.org/wiki/Piotr_Krysiak_(pisarz)",
-            "urlTitle": "Wikipedia"
+            "text": "Sąd Okręgowy w Warszawie zakazuje rozpowszechniania książki w części dotyczącej życia prywatnego i wizerunku artystki, nakazuje przeprosiny i wpłatę na cel charytatywny. Sąd Apelacyjny nieco zawęża ten wyrok.",
+            "url": "https://www.rp.pl/orzecznictwo/art15266941-gorniak-zablokowala-czesc-ksiazki-o-sobie",
+            "urlTitle": "Rzeczpospolita"
           }
         ],
         "stanowiska": [],
