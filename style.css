@@ -176,6 +176,11 @@ label.f{display:block;font-size:var(--t-sm);color:var(--muted);margin:0 0 4px}
 .vip-hero h1{color:var(--gold);letter-spacing:.08em}
 .vip-card{border-color:#3a2f17}
 .vip-card:hover{border-color:var(--gold-dim)}
+.home-vip-stack{display:grid;gap:14px}
+.ms-home h2{margin:4px 0 8px;font-size:1.25rem}
+.ms-home-kicker{display:flex;align-items:center;gap:6px;color:var(--gold)}
+.ms-home .nav-lock{width:12px;height:12px;fill:var(--gold)}
+.ms-home .btn{margin-top:4px}
 .price{font-family:var(--display);font-weight:700;font-size:var(--t-xl)}
 
 /* modal */

@@ -160,7 +160,10 @@ function home() {
 
     <section class="section"><div class="wrap grid g2" style="align-items:start">
       <div class="nl-box"><h2>Newsletter</h2><p class="muted">Bezpłatny. Nowe odcinki, aktualizacje akt i wydania Info dnia w jednej wiadomości.</p>${newsletterForm('home')}</div>
-      <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Strefa VIP</p><h2>Wspierasz — masz wcześniej</h2><p class="muted small">Większość materiałów jest bezpłatna. Wspierający dostają wybrane odcinki wcześniej, komentarz autorski po odcinku i spotkania na żywo.</p>${vipBudowa}<div class="row"><a class="btn gold" href="#/vip">Wejdź do Strefy VIP</a><a class="btn ghost" href="#/wesprzyj">Progi wsparcia</a></div></div>
+      <div class="home-vip-stack">
+        <div class="card vip-card"><p class="eyebrow" style="color:var(--gold)">Strefa VIP</p><h2>Wspierasz — masz wcześniej</h2><p class="muted small">Większość materiałów jest bezpłatna. Wspierający dostają wybrane odcinki wcześniej, komentarz autorski po odcinku i spotkania na żywo.</p>${vipBudowa}<div class="row"><a class="btn gold" href="#/vip">Wejdź do Strefy VIP</a><a class="btn ghost" href="#/wesprzyj">Progi wsparcia</a></div></div>
+        <div class="card vip-card ms-home"><p class="eyebrow ms-home-kicker"><svg class="nav-lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1.5v11h-13V10H7zm2 0h6V8a3 3 0 0 0-6 0v2z"/></svg>Tylko dla VIP</p><h2>Moje sprawy sądowe</h2><p class="muted small">Postępowania, w których autor jest stroną: dokumenty, terminy i stan spraw.</p><a class="btn gold" href="#/procesy">Wejdź</a></div>
+      </div>
     </div></section>`;
 }
 
