@@ -61,7 +61,7 @@ def page(t):
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(h)
     return url, t.get('updated')
 
-urls = [(BASE + '/', datetime.date.today().isoformat())] + [page(t) for t in teczki]
+urls = [(BASE + '/', datetime.date.today().isoformat()), (BASE + '/2027/', datetime.date.today().isoformat())] + [page(t) for t in teczki]
 
 def index():
     h = src.replace('<head>', '<head>\n<base href="/">', 1)
