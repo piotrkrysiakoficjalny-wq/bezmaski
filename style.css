@@ -129,6 +129,11 @@ a.card:hover{border-color:var(--line2);background:var(--surface2)}
 .crumbs a{color:var(--muted)}
 .lead{font-family:var(--serif);font-size:var(--t-lg);color:#d8d3cb;max-width:70ch}
 .prose{font-family:var(--serif);font-size:1.06rem;max-width:70ch}
+.prose h2{margin:1.35em 0 .55em;font-size:1.28rem}
+.prose .yt{margin:1.15em 0 .45em}
+.chapter-src{font-family:var(--serif);font-size:1.05rem;line-height:1.5;color:var(--text);max-width:70ch;margin:0 0 1.15em;padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.chapter-src .link{font-weight:700;text-decoration:underline}
+.film-cap{font-family:var(--sans);font-size:.95rem;font-weight:600;color:var(--text);margin:0 0 1.15em}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}
 .aside{position:sticky;top:120px;display:grid;gap:14px}
 .player{aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:var(--r);display:grid;place-items:center;text-align:center;padding:20px;margin-bottom:22px;position:relative}
