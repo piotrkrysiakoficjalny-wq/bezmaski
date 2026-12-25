@@ -106,26 +106,29 @@
     if (zamkniete) return;
     if (!podglad) { try { localStorage.setItem(KLUCZ, '1'); } catch (e) {} }
     pasek.style.display = 'none';
-    var tlo = el('div', { position: 'absolute', top: '0', left: '0', right: '0', bottom: '0', background: 'rgba(0,0,0,.93)', overflow: 'auto', display: 'flex' });
-    var ramka = el('div', { margin: 'auto', width: '100%', maxWidth: '440px', boxSizing: 'border-box', padding: '24px 20px', display: 'grid', gap: '16px', justifyItems: 'center' });
+    var tlo = el('div', { position: 'absolute', top: '0', left: '0', right: '0', bottom: '0', background: 'linear-gradient(to bottom, rgba(0,0,0,.08) 0%, rgba(0,0,0,.08) 28%, rgba(0,0,0,.88) 52%, rgba(0,0,0,.96) 100%)', overflow: 'auto', display: 'flex' });
+    var ramka = el('div', { margin: 'auto 0 0', width: '100%', maxWidth: '440px', boxSizing: 'border-box', padding: '12px 16px calc(12px + env(safe-area-inset-bottom, 0px))', display: 'grid', gap: '10px', justifyItems: 'center' });
     var maApke = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
     var pierwszy;
     if (!maApke) {
-      var ikona = el('img', { width: '132px', height: '132px', borderRadius: '30px', display: 'block' });
+      var ikona = el('img', { width: '64px', height: '64px', borderRadius: '16px', display: 'block' });
       ikona.src = '/icons/icon-192.png';
       ikona.alt = '';
       ramka.appendChild(ikona);
-      ramka.appendChild(el('p', { margin: '0', color: '#fff', font: '700 24px/1.250 system-ui, -apple-system, Arial, sans-serif', textAlign: 'center' }, 'Miej Bez Maski w telefonie. Bezpłatnie.'));
-      pierwszy = link('ZAINSTALUJ APLIKACJĘ', '#/aplikacja', '#e0182d', '#fff', '28px');
-      pierwszy.style.padding = '26px 10px';
+      ramka.appendChild(el('p', { margin: '0', color: '#fff', font: '700 18px/1.250 system-ui, -apple-system, Arial, sans-serif', textAlign: 'center' }, 'Miej Bez Maski w telefonie. Bezpłatnie.'));
+      pierwszy = link('ZAINSTALUJ APLIKACJĘ', '#/aplikacja', '#e0182d', '#fff', '22px');
+      pierwszy.style.padding = '16px 10px';
       pierwszy.setAttribute('data-install', ''); // na Androidzie od razu okno instalacji (site.js)
       ramka.appendChild(pierwszy);
       if (pierwszy.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         pierwszy.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.040)' }, { transform: 'scale(1)' }], { duration: 1300, iterations: Infinity });
       }
     }
-    var koperta = link('OTWÓRZ KOPERTĘ', '#/teczka/sledztwo-stycznia-2027', '#ffd400', '#111', '22px');
+    var koperta = link('OTWÓRZ KOPERTĘ', '/2027/', '#ffd400', '#111', '22px');
     ramka.appendChild(koperta);
+    var sonda = link('OTWÓRZ SONDĘ', '/#/sonda', '#000', '#d4ad55', '22px');
+    sonda.style.border = '2px solid #d4ad55';
+    ramka.appendChild(sonda);
     var dalej = link('Przejdź na stronę', '#/', 'transparent', '#fff', '19px');
     dalej.style.padding = '12px';
     dalej.style.textDecoration = 'underline';

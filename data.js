@@ -47,7 +47,7 @@ window.VIP_ACCESS = {
 // Książki autora: lista na podstawie katalogu lubimyczytac.pl i wydawnictwa (stan 1.12.2026), do potwierdzenia przez autora.
 // price: cena brutto w zł (liczba). null = książka widoczna, zamówienie nieaktywne do podania ceny.
 window.BOOKS = [
-  { id: 'dzd2', img: 'okladki/ksiazki/dzd2.jpg?v=41', desc: 'Kontynuacja „Dziewczyn z Dubaju”. Nowe historie polskich kobiet z zagranicznych seks-wyjazdów i trop haremu arabskiego księcia z jednego z krajów Afryki Północnej, do którego przez jedenaście lat trafiło kilkaset Polek. Autor wraca do wątków porzuconych w śledztwie prokuratury i opisuje rolę prostytutek w aferze podsłuchowej.', price: 30, title: 'Dziewczyny z Dubaju 2', year: 2023, pub: 'Deadline', shop: null },
+  { id: 'dzd2', img: 'okladki/ksiazki/dzd2.jpg?v=42', desc: 'Kontynuacja „Dziewczyn z Dubaju”. Nowe historie polskich kobiet z zagranicznych seks-wyjazdów i trop haremu arabskiego księcia z jednego z krajów Afryki Północnej, do którego przez jedenaście lat trafiło kilkaset Polek. Autor wraca do wątków porzuconych w śledztwie prokuratury i opisuje rolę prostytutek w aferze podsłuchowej.', price: 30, title: 'Dziewczyny z Dubaju 2', year: 2023, pub: 'Deadline', shop: null },
   { id: 'chzd', img: 'okladki/ksiazki/chzd.jpg', desc: 'Reportaż o męskiej prostytucji, oparty na trzech latach obserwacji tego środowiska. Berlin, Ibiza, Katar, Dubaj, Szwajcaria. Historie młodych mężczyzn, ich klientów i narkotyków, które towarzyszą tej pracy. W przeciwieństwie do „Dziewczyn z Dubaju” książka nie opiera się na aktach, lecz na tym, co autor zobaczył i usłyszał.', price: 30, title: 'Chłopaki z Dubaju', year: 2021, pub: 'Deadline', shop: null },
   { id: 'dzd', img: 'okladki/ksiazki/dzd.jpg', desc: 'Reportaż o zorganizowanych seks-wyjazdach polskich modelek, celebrytek i hostess do Dubaju, Cannes i Saint-Tropez. Opiera się na aktach śledztwa i zeznaniach. Pokazuje mechanizm werbunku, rolę sutenerek i podwójne życie bohaterek. Na podstawie książki powstał film „Dziewczyny z Dubaju”.', price: 30, title: 'Dziewczyny z Dubaju', year: 2018, pub: 'Deadline', shop: null },
   { id: 'diler', img: 'okladki/ksiazki/diler.jpg', desc: 'Sprawa Cezarego P., nazywanego dilerem gwiazd, byłego pracownika warszawskiego MPO. Jego proces ruszył w listopadzie 2017 roku przed warszawskim sądem. Autor dotarł do akt i stenogramów podsłuchanych rozmów z klientami, wśród których byli politycy, dziennikarze, artyści i prawnicy. Opisuje też, kto doprowadził do jego wpadki.', price: 30, title: 'Diler gwiazd', year: 2018, pub: 'Deadline', shop: null },
@@ -84,6 +84,24 @@ window.PUSH_TAGS = [['breaking', 'BREAKING NEWS'], ['tylko', 'TYLKO U NAS'], ['l
 
 /* 5 najczęściej oglądanych podcastów (strona główna). Liczby: YouTube, w tysiącach, stan z pola TOP5_STAN. */
 window.TOP5_STAN = '2026-12-24';
+// Anonimowa sonda dla widzów. on:false = formularz nie wysyła głosów.
+window.SONDA = {
+  on: false,
+  endpoint: 'https://docs.google.com/forms/d/e/1FAIpQLSfbUMMSZDHa0fyGMkoCTwmwgqWls3SA0nWp3PQVsUqNLDVKiA/formResponse',
+  fields: { q1: 'entry.1471511227', other: 'entry.1753958222', q2: 'entry.1934202786', q3: 'entry.1049071661' }
+};
+// List w kopercie /2027/. Każdy akapit jest osobną pozycją.
+window.KOPERTA_2027 = {
+  akapity: [
+    'Otrzymaliście wcześniejszy dostęp do akt styczniowego śledztwa. Na razie nie mogę jeszcze za dużo powiedzieć, ale mam wrażenie, że tym tematem interesuje się ponad pół Polski.',
+    'To nie będzie jeden odcinek podcastu. Nie zmieściliby się w nim wszyscy bohaterowie. Pokażę Wam, kto był na rynku, zanim powstało Collegium Humanum.',
+    'Opowiem Wam przedziwną historię o tym, jak do jednej z uczelni trafił Jeffrey Epstein i po co szukał miejsca na kierunku związanym z medycyną.',
+    'Zdradzę Wam, kto według prokuratury miał za pieniądze wystawiać zaświadczenia o studiach dla prawie 1100 Ukraińców.',
+    'Sprawdzę też, czy wykładowcy z zarzutami dostali zakaz wykonywania zawodu, czy może wciąż uczą studentów. I czy ktokolwiek skontrolował uczelnie, na których pracowali lub pracują, i ustalił, komu wydano tam dyplomy.'
+  ],
+  podpis: 'Piotr Krysiak'
+};
+
 window.TOP5 = [
   { id: 'dc08qhciwjI', title: 'UKRYTY MAJĄTEK DODY: UJAWNIAMY KULISY', tys: 390 },
   { id: 'Z8bvPC6QXLE', title: 'DODA&EMIL: NAGRALI JAK UKRYWALI SWÓJ MAJĄTEK. TAŚMA W PROKURATURZE', tys: 315 },
