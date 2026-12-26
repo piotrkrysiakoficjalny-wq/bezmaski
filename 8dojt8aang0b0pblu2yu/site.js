@@ -573,9 +573,123 @@ function poznaj() {
     </aside></div>`);
 }
 function mediaWhen(d) { const [dd, mm, yy] = String(d || '').split('.').map(Number); return (yy || 0) * 10000 + (mm || 0) * 100 + (dd || 0); }
+/* ---------- W mediach: archiwum wywiadów, programów i tekstów ---------- */
+const WM = { data: null, tab: 'video', topic: 'Wszystkie', outlet: 'Wszystkie', year: 'Wszystkie', q: '', limit: 36 };
+const wmYtOk = id => /^[\w-]{11}$/.test(String(id || ''));
+const wmTabs = () => (WM.data && Array.isArray(WM.data.tabs) ? WM.data.tabs : []);
+const wmTab = () => wmTabs().find(t => t.id === WM.tab) || wmTabs()[0] || null;
+function wmHasImage(item) { return !!(item && item.image && item.has_real_image !== false); }
+function wmImgSrc(item) {
+  const src = String(item.image || '');
+  const yt = src.match(/i\.ytimg\.com\/vi\/([\w-]{11})\//);
+  return yt ? `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg` : src;
+}
+function wmFallback(item, hidden) {
+  const outlet = String(item.outlet || 'Redakcja').split(/[·|/]/)[0].trim() || 'Redakcja';
+  const year = item.year || 'Archiwum';
+  return `<div class="wm-fallback"${hidden ? ' hidden' : ''}><div class="wm-fb-top"><span>${esc(outlet)}</span><span>${esc(year)}</span></div><div class="wm-fb-mid">${esc(item.topic || 'Archiwum prasowe')}</div><div class="wm-fb-bot">Piotr Krysiak · Bez Maski</div></div>`;
+}
+function wmThumb(item) {
+  const yt = wmYtOk(item.yt_id);
+  const badge = item.source_credit ? `<span class="wm-credit">Źródło: ${esc(item.source_credit)}</span>` : (item.featured ? '<span class="wm-credit">Wyróżnione</span>' : '');
+  const play = yt ? '<span class="wm-play">WIDEO</span>' : (item.kind === 'audio' ? '<span class="wm-play">AUDIO</span>' : '');
+  const media = wmHasImage(item)
+    ? `<img class="wm-img" src="${esc(wmImgSrc(item))}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.hidden=true;var f=this.nextElementSibling;if(f)f.hidden=false;">${wmFallback(item, true)}`
+    : wmFallback(item, false);
+  return `<div class="wm-thumb">${media}${badge}${play}</div>`;
+}
+function wmCard(item) {
+  const yt = wmYtOk(item.yt_id);
+  const cta = yt ? 'Otwórz na YouTube' : (item.kind === 'audio' ? 'Słuchaj' : (item.kind === 'wywiad' ? 'Czytaj wywiad' : 'Czytaj artykuł'));
+  const co = item.coauthors ? ` · ${esc(item.coauthors)}` : '';
+  const preview = yt ? `<button class="btn sm" type="button" data-wm-yt="${esc(item.yt_id)}" data-wm-title="${esc(item.title)}">Podgląd</button>` : '';
+  return `<article class="wm-card">${wmThumb(item)}<div class="wm-body"><div class="wm-meta"><span class="wm-topic">${esc(item.topic || '')}</span><span>${esc(item.date_pl || item.date || '')}</span></div><h3>${esc(item.title)}</h3><p class="wm-desc">${esc(item.description || '')}</p><div class="wm-foot"><span class="wm-outlet" title="${esc((item.outlet || '') + (item.coauthors ? ' · ' + item.coauthors : ''))}">${esc(item.outlet || '')}${co}</span><div class="wm-actions">${preview}<a class="btn red sm" href="${esc(item.url)}" ${ext}>${cta}</a></div></div></div></article>`;
+}
+function wmMatch(item) {
+  if (WM.topic !== 'Wszystkie' && item.topic !== WM.topic) return false;
+  if (WM.tab === 'tekst') {
+    if (WM.outlet !== 'Wszystkie' && item.outlet !== WM.outlet) return false;
+    if (WM.year !== 'Wszystkie' && String(item.year) !== String(WM.year)) return false;
+  }
+  if (WM.q) {
+    const hay = `${item.title || ''} ${item.description || ''} ${item.outlet || ''} ${item.topic || ''} ${item.coauthors || ''}`.toLowerCase();
+    if (!hay.includes(WM.q.toLowerCase())) return false;
+  }
+  return true;
+}
+function wmItems() { const t = wmTab(); return ((t && t.items) || []).filter(wmMatch); }
+function wmTabsHtml() {
+  return `<div class="wm-tabs" id="wm-tabs" role="tablist" aria-label="Działy archiwum">${wmTabs().map(t => `<button class="wm-tab${t.id === WM.tab ? ' is-on' : ''}" type="button" role="tab" data-wm-tab="${esc(t.id)}" aria-selected="${t.id === WM.tab ? 'true' : 'false'}"><span>${esc(t.label)}</span><span class="wm-cnt">${esc(t.count != null ? t.count : (t.items || []).length)}</span></button>`).join('')}</div>`;
+}
+function wmControlsHtml() {
+  const tab = wmTab(), items = (tab && tab.items) || [];
+  const topics = ['Wszystkie', ...Array.from(new Set(items.map(i => i.topic).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'pl'))];
+  const pills = `<div class="wm-pills" role="group" aria-label="Filtr tematyczny">${topics.map(tp => `<button class="wm-pill${tp === WM.topic ? ' is-on' : ''}" type="button" data-wm-topic="${esc(tp)}">${esc(tp)}</button>`).join('')}</div>`;
+  if (WM.tab !== 'tekst') return `<div class="wm-controls" id="wm-controls">${pills}</div>`;
+  const outlets = ['Wszystkie', ...Array.from(new Set(items.map(i => i.outlet).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'pl'))];
+  const years = ['Wszystkie', ...Array.from(new Set(items.map(i => i.year).filter(Boolean))).sort((a, b) => b - a)];
+  return `<div class="wm-controls" id="wm-controls">${pills}<div class="wm-selects"><label class="sr" for="wm-outlet">Redakcja</label><select id="wm-outlet">${outlets.map(o => `<option value="${esc(o)}"${o === WM.outlet ? ' selected' : ''}>Redakcja: ${esc(o)}</option>`).join('')}</select><label class="sr" for="wm-year">Rok</label><select id="wm-year">${years.map(y => `<option value="${esc(y)}"${String(y) === String(WM.year) ? ' selected' : ''}>Rok: ${esc(y)}</option>`).join('')}</select></div></div>`;
+}
+function wmContentHtml() {
+  const tab = wmTab(), items = wmItems();
+  if (!items.length) return '<div class="empty">Brak materiałów spełniających wybrane filtry.</div>';
+  if (WM.tab === 'tekst') {
+    const feat = items.filter(i => i.featured);
+    const rest = items.filter(i => !i.featured);
+    const vis = rest.slice(0, WM.limit);
+    let h = '';
+    if (feat.length) h += `<div class="wm-sec"><h2>Wybrane najważniejsze śledztwa</h2><span>${feat.length} wyróżnionych materiałów</span></div><div class="wm-grid">${feat.map(wmCard).join('')}</div>`;
+    h += `<div class="wm-sec"><h2>Pełne archiwum tekstów śledczych</h2><span>Wyświetlono ${vis.length} z ${rest.length}</span></div><div class="wm-grid">${vis.map(wmCard).join('')}</div>`;
+    if (rest.length > WM.limit) h += `<div class="wm-more"><button class="btn red" type="button" data-wm-more>Pokaż kolejne artykuły (pozostało ${rest.length - WM.limit})</button></div>`;
+    return h;
+  }
+  return `<div class="wm-sec"><h2>${esc(tab ? tab.label : 'Materiały')}</h2><span>${items.length} materiałów</span></div><div class="wm-grid">${items.map(wmCard).join('')}</div>`;
+}
+function wmPaint() {
+  const tabs = $('#wm-tabs'), controls = $('#wm-controls'), content = $('#wm-content');
+  if (tabs) tabs.outerHTML = wmTabsHtml();
+  if (controls) controls.outerHTML = wmControlsHtml();
+  if (content) content.innerHTML = wmContentHtml();
+}
+function wmEnsureModal() {
+  if ($('#wm-modal')) return;
+  document.body.insertAdjacentHTML('beforeend', `<div class="wm-modal" id="wm-modal" hidden><div class="wm-dialog" role="dialog" aria-modal="true" aria-labelledby="wm-modal-title"><div class="wm-dialog-bar"><h2 id="wm-modal-title">Odtwarzacz YouTube</h2><button class="btn sm" type="button" data-wm-close>Zamknij</button></div><div class="wm-frame" id="wm-frame"></div><p class="wm-dialog-note"><a class="link" id="wm-modal-link" href="#" ${ext}>Otwórz w nowej karcie</a></p></div></div>`);
+}
+function wmOpenYt(id, title) {
+  if (!wmYtOk(id)) return;
+  wmEnsureModal();
+  const modal = $('#wm-modal'), frame = $('#wm-frame'), h = $('#wm-modal-title'), a = $('#wm-modal-link');
+  if (!modal || !frame) return;
+  if (h) h.textContent = title || 'Odtwarzacz YouTube';
+  if (a) a.href = 'https://www.youtube.com/watch?v=' + id;
+  frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(title || 'Film YouTube')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  modal.hidden = false;
+  document.body.classList.add('wm-lock');
+}
+function wmCloseModal() {
+  const modal = $('#wm-modal'), frame = $('#wm-frame');
+  if (frame) frame.innerHTML = '';
+  if (modal) modal.hidden = true;
+  document.body.classList.remove('wm-lock');
+}
+function bindWMediach() {
+  wmEnsureModal();
+  const q = $('#wm-q');
+  if (q && q.value !== WM.q) q.value = WM.q;
+}
 function wMediach() {
-  const items = [...(C.media || [])].sort((a, b) => mediaWhen(b.date) - mediaWhen(a.date));
-  return page('W mediach', 'W mediach', '', `<ul class="srcs">${items.map(m => `<li><a class="link" href="${esc(m.url)}" ${ext}>${esc(m.title)}</a> <span class="xs faint">· ${esc(m.outlet)}, ${esc(m.date)}</span></li>`).join('')}</ul>`);
+  if (!WM.data) return page('W mediach', 'W mediach', 'Archiwum wywiadów, programów i tekstów śledczych Piotra Krysiaka.', '<div class="empty">Ładowanie archiwum mediów…</div>');
+  if (!wmTab()) return page('W mediach', 'W mediach', '', '<div class="empty">Archiwum mediów jest chwilowo niedostępne.</div>');
+  if (!wmTabs().some(t => t.id === WM.tab)) WM.tab = wmTabs()[0].id;
+  const total = (WM.data.meta && WM.data.meta.total) || wmTabs().reduce((n, t) => n + ((t.items || []).length), 0);
+  return page('W mediach', 'W mediach', 'Wywiady, rozmowy, programy i teksty śledcze. Materiały zewnętrzne otwierają się u oryginalnych wydawców.', `
+    <div class="wm" id="wm-app">
+      <p class="wm-total">Łącznie w archiwum: <strong>${esc(total)}</strong></p>
+      <div class="wm-search"><label class="sr" for="wm-q">Szukaj w archiwum</label><input id="wm-q" type="search" placeholder="Szukaj po tytule, opisie lub redakcji…" value="${esc(WM.q)}" autocomplete="off"></div>
+      ${wmTabsHtml()}
+      ${wmControlsHtml()}
+      <div id="wm-content">${wmContentHtml()}</div>
+    </div>`);
 }
 /* ---------- książki: koszyk i zamówienie ---------- */
 const zl = n => n.toFixed(2).replace('.', ',') + ' zł';
@@ -1218,6 +1332,8 @@ function render() {
   $('#app').innerHTML = header(p[0]) + `<div class="with-side"><aside class="side" aria-label="Menu i wiadomości">${sideMenu(p[0])}${PASEK || newsList(1).length ? sideFeed() : ''}</aside><main id="main">${html}</main></div>` + footer() + fontPill();
   { const m = document.querySelector('.mast'); if (m) document.documentElement.style.setProperty('--mast-h', m.offsetHeight + 'px'); }
   bindBooksFilm();
+  if (p[0] === 'w-mediach') bindWMediach();
+  else wmCloseModal();
   if (p[0] === 'sonda' && window.BMSonda) BMSonda.mount(document.getElementById('sonda-root'));
   const titles = { breaking: 'BREAKING NEWS', 'tylko-u-nas': 'TYLKO U NAS', 'na-biezaco': 'NA BIEŻĄCO', 'na-zywo': 'NA ŻYWO', aplikacja: 'Aplikacja na telefon', '': 'Bez Maski — jedyny oficjalny serwis Piotra Krysiaka', rentgen: 'RTG LIVE — Rentgen na żywo', 'info-dnia': 'Info dnia', teczki: 'Akta', wideo: 'Bez Maski — odcinki', procesy: 'Moje sprawy sądowe', kim: 'Kim jest Piotr Krysiak?', poznaj: 'Poznaj mnie', 'w-mediach': 'W mediach', ksiazki: 'Książki', warsztat: 'Warsztat', newsletter: 'Newsletter', wesprzyj: 'Wesprzyj', klubowicze: 'Klubowicze', vip: 'Strefa VIP', informator: 'INFORMATOR', kontakt: 'Kontakt', informacje: 'Informacje prawne', regulamin: 'Regulamin sklepu', sonda: 'Anonimowa sonda' };
   if (p[0] === 'watek') { const u = (window.HUBY || []).find(x => x.id === p[1]); document.title = (u ? (u.seoTitle || u.title) : 'Wątek') + ' · Bez Maski'; return; }
@@ -1226,14 +1342,38 @@ function render() {
 }
 document.addEventListener('submit', e => { const f = e.target.closest('.nlf'); if (f) { e.preventDefault(); submitNl(f); } const o = e.target.closest('.order'); if (o) { e.preventDefault(); submitOrder(o); } });
 document.addEventListener('click', e => { const q = e.target.closest('.qty [data-q]'); if (q) bumpQty(q); const d = e.target.closest('[data-dig]'); if (d) toggleDigital(d); const s = e.target.closest('[data-books-scroll]'); if (s) { const list = $('#ksiazki-lista'); if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' }); } const a = e.target.closest('[data-book-audio]'); if (a) toggleBookAudio(a); });
-window.addEventListener('hashchange', () => { stopBooksFilm(); stopBooksAudio(); render(); window.scrollTo(0, 0); });
+document.addEventListener('click', e => {
+  const tab = e.target.closest('[data-wm-tab]');
+  if (tab) { WM.tab = tab.getAttribute('data-wm-tab'); WM.topic = 'Wszystkie'; WM.outlet = 'Wszystkie'; WM.year = 'Wszystkie'; WM.limit = 36; wmPaint(); return; }
+  const pill = e.target.closest('[data-wm-topic]');
+  if (pill) { WM.topic = pill.getAttribute('data-wm-topic'); WM.limit = 36; wmPaint(); return; }
+  const more = e.target.closest('[data-wm-more]');
+  if (more) { WM.limit += 48; wmPaint(); return; }
+  const yt = e.target.closest('[data-wm-yt]');
+  if (yt) { wmOpenYt(yt.getAttribute('data-wm-yt'), yt.getAttribute('data-wm-title')); return; }
+  if (e.target.closest('[data-wm-close]') || e.target.id === 'wm-modal') wmCloseModal();
+});
+document.addEventListener('input', e => { if (e.target.id !== 'wm-q') return; WM.q = e.target.value.trim(); WM.limit = 36; wmPaint(); });
+document.addEventListener('change', e => {
+  if (e.target.id === 'wm-outlet') { WM.outlet = e.target.value; WM.limit = 36; wmPaint(); }
+  if (e.target.id === 'wm-year') { WM.year = e.target.value; WM.limit = 36; wmPaint(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') wmCloseModal(); });
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || !img.classList.contains('wm-img')) return;
+  img.hidden = true;
+  const fb = img.nextElementSibling;
+  if (fb) fb.hidden = false;
+}, true);
+window.addEventListener('hashchange', () => { stopBooksFilm(); stopBooksAudio(); wmCloseModal(); render(); window.scrollTo(0, 0); });
 const getJ = u => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
 async function refreshStats() {
   const s = await getJ('data/stats.json'); if (!s || !s.videos) return;
   const changed = JSON.stringify(s) !== JSON.stringify(window.STATS); window.STATS = s;
   if (changed && route().startsWith('teczka/') && !document.querySelector('.cover-film iframe:focus')) { const y = window.scrollY; const c = document.querySelector('.cover-main'); if (c) { const t = allT().find(x => x.id === route().split('/')[1]); const old = c.querySelector('.counters'); const n = t ? counters(t) : ''; if (old) old.outerHTML = n || ''; else if (n) c.querySelector('p:nth-of-type(2)').insertAdjacentHTML('afterend', n); } window.scrollTo(0, y); }
 }
-Promise.all([getJ('data/teczki.json'), getJ('data/stats.json'), getJ('data/radar.json'), getJ('data/news.json'), getJ('data/zastrzezone.json'), getJ('data/huby.json'), getJ('data/okladki.json'), getJ('data/opisy-akt.json')]).then(async ([t, s, r, n, z, hb, ok, op]) => { if (ok) window.OKLADKI = ok; if (hb) window.HUBY = hb.huby || []; if (op) window.OPISY_AKT = op; if (t) window.TECZKI = t; if (s) window.STATS = s; if (r) window.RADAR = r; if (n) window.NEWS = n; if (z) { window.ZASTRZEZONE = z; await zbRestore(); } render(); });
+Promise.all([getJ('data/teczki.json'), getJ('data/stats.json'), getJ('data/radar.json'), getJ('data/news.json'), getJ('data/zastrzezone.json'), getJ('data/huby.json'), getJ('data/okladki.json'), getJ('data/opisy-akt.json'), getJ('data/archiwum-mediow.json')]).then(async ([t, s, r, n, z, hb, ok, op, am]) => { if (ok) window.OKLADKI = ok; if (hb) window.HUBY = hb.huby || []; if (op) window.OPISY_AKT = op; if (t) window.TECZKI = t; if (s) window.STATS = s; if (r) window.RADAR = r; if (n) window.NEWS = n; if (am) WM.data = am; if (z) { window.ZASTRZEZONE = z; await zbRestore(); } render(); });
 setInterval(async () => { const n = await getJ('data/news.json'); if (n && JSON.stringify(n) !== JSON.stringify(window.NEWS)) { window.NEWS = n; if (route() !== 'sonda' && !document.querySelector('iframe:focus, input:focus, textarea:focus')) { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 2 * 60 * 1000);
 setInterval(async () => { const r = await getJ('data/radar.json'); if (r && JSON.stringify(r) !== JSON.stringify(window.RADAR)) { window.RADAR = r; if (route() === '' || route() === 'info-dnia') { const y = window.scrollY; render(); window.scrollTo(0, y); } } }, 5 * 60 * 1000);
 setInterval(refreshStats, 10 * 60 * 1000);
