@@ -579,9 +579,27 @@ const wmYtOk = id => /^[\w-]{11}$/.test(String(id || ''));
 const wmTabs = () => (WM.data && Array.isArray(WM.data.tabs) ? WM.data.tabs : []);
 const wmTab = () => wmTabs().find(t => t.id === WM.tab) || wmTabs()[0] || null;
 function wmHasImage(item) { return !!(item && (item.miniatura_url || item.image)); }
+const WM_TOPIC_POOL = {
+  'Służby i polityka': ['sluzby-podsluchy', 'sejm-polityka', 'teczki-dokumenty', 'prokuratura', 'korupcja'],
+  'Śledztwa i społeczeństwo': ['sledztwo-kryminalne', 'sala-sadowa', 'policja-noc', 'zatrzymania', 'mafia-gangi'],
+  'Dubaj i książki': ['showbiznes-noc', 'media-telewizja', 'biznes-finanse'],
+  'Kościół i sprawa ks. Gila': ['kosciol', 'archiwum-prasa'],
+  'Media i show-biznes': ['media-telewizja', 'showbiznes-noc', 'biznes-finanse'],
+  'Collegium Humanum': ['teczki-dokumenty', 'sejm-polityka', 'archiwum-prasa'],
+  'RUTKOWSKI i przestępczość': ['zatrzymania', 'policja-noc', 'mafia-gangi'],
+  'Sprawa Epsteina': ['teczki-dokumenty', 'sluzby-podsluchy', 'granica-przemyt']
+};
+function wmHash(s) { let h = 0; for (const c of String(s || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+function wmTopicImg(item) {
+  if (item && item.ilustracja_temat) return `ilustracje/${item.ilustracja_temat}.jpg`;
+  const pool = WM_TOPIC_POOL[item && item.topic] || ['archiwum-prasa'];
+  return `ilustracje/${pool[wmHash(item && item.id) % pool.length]}.jpg`;
+}
+function wmRemoteBlocked(src) { return /(?:^https?:\/\/)?(?:img\.|www\.|m\.)?(?:wprost|natemat)\.pl\//i.test(String(src || '')); }
 function wmImgSrc(item) {
   const src = String((item && (item.miniatura_url || item.image)) || '');
   if (/^ilustracje\/[\w.-]+\.jpg$/i.test(src)) return src;
+  if (wmRemoteBlocked(src)) return wmTopicImg(item);
   const yt = src.match(/i\.ytimg\.com\/vi\/([\w-]{11})\//);
   return yt ? `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg` : src;
 }
@@ -592,11 +610,11 @@ function wmFallback(item, hidden) {
 }
 function wmThumb(item) {
   const yt = wmYtOk(item.yt_id);
-  const badge = item.source_credit ? `<span class="wm-credit">Źródło: ${esc(item.source_credit)}</span>` : (item.miniatura_zrodlo === 'ilustracja_redakcyjna' ? '<span class="wm-credit">Ilustracja</span>' : (item.featured ? '<span class="wm-credit">Wyróżnione</span>' : ''));
+  const src = wmHasImage(item) ? wmImgSrc(item) : wmTopicImg(item);
+  const local = /^ilustracje\//.test(src);
+  const badge = item.featured ? '<span class="wm-credit">Wyróżnione</span>' : (item.source_credit ? `<span class="wm-credit">Źródło: ${esc(item.source_credit)}</span>` : ((item.miniatura_zrodlo === 'ilustracja_redakcyjna' || local) ? '<span class="wm-credit">Ilustracja</span>' : ''));
   const play = yt ? '<span class="wm-play">WIDEO</span>' : (item.kind === 'audio' ? '<span class="wm-play">AUDIO</span>' : '');
-  const media = wmHasImage(item)
-    ? `<img class="wm-img" src="${esc(wmImgSrc(item))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;if(this.dataset.fbk!=='1'){this.dataset.fbk='1';this.src='ilustracje/archiwum-prasa.jpg';}else{this.hidden=true;var f=this.nextElementSibling;if(f)f.hidden=false;}">${wmFallback(item, true)}`
-    : `<img class="wm-img" src="ilustracje/archiwum-prasa.jpg" alt="" loading="lazy" decoding="async">${wmFallback(item, true)}`;
+  const media = `<img class="wm-img" src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fb="${esc(wmTopicImg(item))}" onerror="this.onerror=null;if(this.dataset.fbk!=='1'){this.dataset.fbk='1';this.src=this.dataset.fb||'ilustracje/archiwum-prasa.jpg';}else{this.hidden=true;var f=this.nextElementSibling;if(f)f.hidden=false;}">${wmFallback(item, true)}`;
   return `<div class="wm-thumb">${media}${badge}${play}</div>`;
 }
 function wmCard(item) {
