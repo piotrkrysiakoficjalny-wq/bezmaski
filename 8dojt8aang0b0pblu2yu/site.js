@@ -578,9 +578,10 @@ const WM = { data: null, tab: 'video', topic: 'Wszystkie', outlet: 'Wszystkie', 
 const wmYtOk = id => /^[\w-]{11}$/.test(String(id || ''));
 const wmTabs = () => (WM.data && Array.isArray(WM.data.tabs) ? WM.data.tabs : []);
 const wmTab = () => wmTabs().find(t => t.id === WM.tab) || wmTabs()[0] || null;
-function wmHasImage(item) { return !!(item && item.image && item.has_real_image !== false); }
+function wmHasImage(item) { return !!(item && (item.miniatura_url || item.image)); }
 function wmImgSrc(item) {
-  const src = String(item.image || '');
+  const src = String((item && (item.miniatura_url || item.image)) || '');
+  if (/^ilustracje\/[\w.-]+\.jpg$/i.test(src)) return src;
   const yt = src.match(/i\.ytimg\.com\/vi\/([\w-]{11})\//);
   return yt ? `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg` : src;
 }
@@ -591,11 +592,11 @@ function wmFallback(item, hidden) {
 }
 function wmThumb(item) {
   const yt = wmYtOk(item.yt_id);
-  const badge = item.source_credit ? `<span class="wm-credit">Źródło: ${esc(item.source_credit)}</span>` : (item.featured ? '<span class="wm-credit">Wyróżnione</span>' : '');
+  const badge = item.source_credit ? `<span class="wm-credit">Źródło: ${esc(item.source_credit)}</span>` : (item.miniatura_zrodlo === 'ilustracja_redakcyjna' ? '<span class="wm-credit">Ilustracja</span>' : (item.featured ? '<span class="wm-credit">Wyróżnione</span>' : ''));
   const play = yt ? '<span class="wm-play">WIDEO</span>' : (item.kind === 'audio' ? '<span class="wm-play">AUDIO</span>' : '');
   const media = wmHasImage(item)
-    ? `<img class="wm-img" src="${esc(wmImgSrc(item))}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.hidden=true;var f=this.nextElementSibling;if(f)f.hidden=false;">${wmFallback(item, true)}`
-    : wmFallback(item, false);
+    ? `<img class="wm-img" src="${esc(wmImgSrc(item))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;if(this.dataset.fbk!=='1'){this.dataset.fbk='1';this.src='ilustracje/archiwum-prasa.jpg';}else{this.hidden=true;var f=this.nextElementSibling;if(f)f.hidden=false;}">${wmFallback(item, true)}`
+    : `<img class="wm-img" src="ilustracje/archiwum-prasa.jpg" alt="" loading="lazy" decoding="async">${wmFallback(item, true)}`;
   return `<div class="wm-thumb">${media}${badge}${play}</div>`;
 }
 function wmCard(item) {
@@ -639,8 +640,10 @@ function wmContentHtml() {
     const vis = rest.slice(0, WM.limit);
     let h = '';
     if (feat.length) h += `<div class="wm-sec"><h2>Wybrane najważniejsze śledztwa</h2><span>${feat.length} wyróżnionych materiałów</span></div><div class="wm-grid">${feat.map(wmCard).join('')}</div>`;
-    h += `<div class="wm-sec"><h2>Pełne archiwum tekstów śledczych</h2><span>Wyświetlono ${vis.length} z ${rest.length}</span></div><div class="wm-grid">${vis.map(wmCard).join('')}</div>`;
-    if (rest.length > WM.limit) h += `<div class="wm-more"><button class="btn red" type="button" data-wm-more>Pokaż kolejne artykuły (pozostało ${rest.length - WM.limit})</button></div>`;
+    if (rest.length) {
+      h += `<div class="wm-sec"><h2>Pełne archiwum tekstów śledczych</h2><span>Wyświetlono ${vis.length} z ${rest.length}</span></div><div class="wm-grid">${vis.map(wmCard).join('')}</div>`;
+      if (rest.length > WM.limit) h += `<div class="wm-more"><button class="btn red" type="button" data-wm-more>Pokaż kolejne artykuły (pozostało ${rest.length - WM.limit})</button></div>`;
+    }
     return h;
   }
   return `<div class="wm-sec"><h2>${esc(tab ? tab.label : 'Materiały')}</h2><span>${items.length} materiałów</span></div><div class="wm-grid">${items.map(wmCard).join('')}</div>`;
@@ -1359,13 +1362,6 @@ document.addEventListener('change', e => {
   if (e.target.id === 'wm-year') { WM.year = e.target.value; WM.limit = 36; wmPaint(); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') wmCloseModal(); });
-document.addEventListener('error', e => {
-  const img = e.target;
-  if (!(img instanceof HTMLImageElement) || !img.classList.contains('wm-img')) return;
-  img.hidden = true;
-  const fb = img.nextElementSibling;
-  if (fb) fb.hidden = false;
-}, true);
 window.addEventListener('hashchange', () => { stopBooksFilm(); stopBooksAudio(); wmCloseModal(); render(); window.scrollTo(0, 0); });
 const getJ = u => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
 async function refreshStats() {

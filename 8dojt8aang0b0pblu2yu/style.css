@@ -763,9 +763,8 @@ html.subdlg-open,html.subdlg-open body{overflow:hidden}
 .wm-search{margin:0 0 16px}
 .wm-search input[type=search]{width:100%;max-width:520px;background:var(--bg2);border:1px solid var(--line2);border-radius:4px;padding:10px 12px;min-height:42px}
 .wm-search input[type=search]:focus{border-color:var(--gold);outline:none}
-.wm-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
-.wm-tabs::-webkit-scrollbar{display:none}
-.wm-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);border-radius:4px;padding:9px 12px;cursor:pointer;font-family:var(--display);font-size:var(--t-xs);font-weight:700;letter-spacing:.03em;color:var(--muted)}
+.wm-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 12px}
+.wm-tab{flex:0 1 auto;display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);border-radius:4px;padding:9px 12px;cursor:pointer;font-family:var(--display);font-size:var(--t-xs);font-weight:700;letter-spacing:.03em;color:var(--muted);white-space:normal;text-align:left}
 .wm-tab:hover{color:var(--text);background:var(--surface)}
 .wm-tab.is-on{background:var(--red);border-color:var(--red);color:#fff}
 .wm-cnt{font-size:11px;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.1)}
@@ -813,7 +812,7 @@ html.subdlg-open,html.subdlg-open body{overflow:hidden}
 body.wm-lock{overflow:hidden}
 @media (max-width:640px){
   .wm-grid{grid-template-columns:1fr}
-  .wm-tab{white-space:normal;max-width:78vw}
+  .wm-tab{max-width:100%}
   .wm-selects,.wm-selects select{width:100%}
   .wm-foot{align-items:stretch}
   .wm-actions{width:100%}

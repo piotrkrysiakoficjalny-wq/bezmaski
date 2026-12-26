@@ -20,7 +20,13 @@
       "tekst": 122
     },
     "featured_texts_count": 13,
-    "real_images_total": 191
+    "real_images_total": 191,
+    "illustrations": {
+      "count": 18,
+      "assigned_editorial": 112,
+      "note": "Ilustracje redakcyjne wygenerowane 26.12.2026 dla pozycji bez zdjęcia źródłowego. Nie są zdjęciami dokumentalnymi z archiwum."
+    },
+    "with_image": 303
   },
   "tabs": [
     {
@@ -41,7 +47,9 @@
           "url": "https://www.youtube.com/watch?v=2JblbkWF_UU",
           "yt_id": "2JblbkWF_UU",
           "image": "https://i.ytimg.com/vi/2JblbkWF_UU/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/2JblbkWF_UU/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-28",
@@ -56,7 +64,9 @@
           "url": "https://www.youtube.com/watch?v=tEr8Nc4QmHs",
           "yt_id": "tEr8Nc4QmHs",
           "image": "https://i.ytimg.com/vi/tEr8Nc4QmHs/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/tEr8Nc4QmHs/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-27",
@@ -71,7 +81,9 @@
           "url": "https://www.youtube.com/watch?v=IG455Tfsg-Q",
           "yt_id": "IG455Tfsg-Q",
           "image": "https://i.ytimg.com/vi/IG455Tfsg-Q/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/IG455Tfsg-Q/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-26",
@@ -86,7 +98,9 @@
           "url": "https://www.youtube.com/watch?v=fXwVGl1yAWs",
           "yt_id": "fXwVGl1yAWs",
           "image": "https://i.ytimg.com/vi/fXwVGl1yAWs/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/fXwVGl1yAWs/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-25",
@@ -101,7 +115,9 @@
           "url": "https://www.youtube.com/watch?v=REGHlgEGynU",
           "yt_id": "REGHlgEGynU",
           "image": "https://i.ytimg.com/vi/REGHlgEGynU/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/REGHlgEGynU/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-24",
@@ -116,7 +132,9 @@
           "url": "https://www.youtube.com/watch?v=rzacAd8eyXk",
           "yt_id": "rzacAd8eyXk",
           "image": "https://i.ytimg.com/vi/rzacAd8eyXk/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/rzacAd8eyXk/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-23",
@@ -131,7 +149,9 @@
           "url": "https://www.youtube.com/watch?v=QM44_hTI2RE",
           "yt_id": "QM44_hTI2RE",
           "image": "https://i.ytimg.com/vi/QM44_hTI2RE/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/QM44_hTI2RE/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-22",
@@ -146,7 +166,9 @@
           "url": "https://www.youtube.com/watch?v=MlzySSg3Fhk",
           "yt_id": "MlzySSg3Fhk",
           "image": "https://i.ytimg.com/vi/MlzySSg3Fhk/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/MlzySSg3Fhk/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-21",
@@ -161,7 +183,9 @@
           "url": "https://www.youtube.com/watch?v=z3WA6KIJWxU",
           "yt_id": "z3WA6KIJWxU",
           "image": "https://i.ytimg.com/vi/z3WA6KIJWxU/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/z3WA6KIJWxU/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-20",
@@ -176,7 +200,9 @@
           "url": "https://www.youtube.com/watch?v=USkdreqtTpc",
           "yt_id": "USkdreqtTpc",
           "image": "https://i.ytimg.com/vi/USkdreqtTpc/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/USkdreqtTpc/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-18",
@@ -191,7 +217,9 @@
           "url": "https://www.youtube.com/watch?v=aHh7RWd8bzk",
           "yt_id": "aHh7RWd8bzk",
           "image": "https://i.ytimg.com/vi/aHh7RWd8bzk/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/aHh7RWd8bzk/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-16",
@@ -206,7 +234,9 @@
           "url": "https://www.youtube.com/watch?v=Po9y24k1GsI",
           "yt_id": "Po9y24k1GsI",
           "image": "https://i.ytimg.com/vi/Po9y24k1GsI/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/Po9y24k1GsI/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-15",
@@ -221,7 +251,9 @@
           "url": "https://www.youtube.com/watch?v=9KDNtZqsXeA",
           "yt_id": "9KDNtZqsXeA",
           "image": "https://i.ytimg.com/vi/9KDNtZqsXeA/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/9KDNtZqsXeA/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-14",
@@ -236,7 +268,9 @@
           "url": "https://www.youtube.com/watch?v=tXYtIDKCwS0",
           "yt_id": "tXYtIDKCwS0",
           "image": "https://i.ytimg.com/vi/tXYtIDKCwS0/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/tXYtIDKCwS0/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-13",
@@ -251,7 +285,9 @@
           "url": "https://www.youtube.com/watch?v=1f4ojXNNDrI",
           "yt_id": "1f4ojXNNDrI",
           "image": "https://i.ytimg.com/vi/1f4ojXNNDrI/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/1f4ojXNNDrI/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-12",
@@ -266,7 +302,9 @@
           "url": "https://www.youtube.com/watch?v=oPrHkPBvtjg",
           "yt_id": "oPrHkPBvtjg",
           "image": "https://i.ytimg.com/vi/oPrHkPBvtjg/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/oPrHkPBvtjg/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-11",
@@ -281,7 +319,9 @@
           "url": "https://www.youtube.com/watch?v=OLmJDYESnhU",
           "yt_id": "OLmJDYESnhU",
           "image": "https://i.ytimg.com/vi/OLmJDYESnhU/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/OLmJDYESnhU/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-10",
@@ -296,7 +336,9 @@
           "url": "https://www.youtube.com/watch?v=FLLFzCgkQ50",
           "yt_id": "FLLFzCgkQ50",
           "image": "https://i.ytimg.com/vi/FLLFzCgkQ50/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/FLLFzCgkQ50/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-8",
@@ -311,7 +353,9 @@
           "url": "https://www.polsatnews.pl/wideo-program/skandalisci-piotr-krysiak_6735557/",
           "yt_id": null,
           "image": "https://ipla.pluscdn.pl/dituel/cp/45/45o1thsno29fqmk6x2t1sxnjqt537tom.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://ipla.pluscdn.pl/dituel/cp/45/45o1thsno29fqmk6x2t1sxnjqt537tom.jpg",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "video-7",
@@ -326,7 +370,9 @@
           "url": "https://www.polsatnews.pl/wiadomosc/2018-05-05/skandalisci-piotr-krysiak-o-tajemnicach-prostytucji-w-polskim-showbiznesie-sobota-godzina-2000/",
           "yt_id": null,
           "image": "https://ipla.pluscdn.pl/dituel/cp/zd/zdywtxj474hseq49ycaf6q3de2dgjbpi.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://ipla.pluscdn.pl/dituel/cp/zd/zdywtxj474hseq49ycaf6q3de2dgjbpi.jpg",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "video-6",
@@ -341,7 +387,9 @@
           "url": "https://www.youtube.com/watch?v=GJCEPUrzBR8",
           "yt_id": "GJCEPUrzBR8",
           "image": "https://i.ytimg.com/vi/GJCEPUrzBR8/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/GJCEPUrzBR8/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-4",
@@ -356,7 +404,9 @@
           "url": "https://www.youtube.com/watch?v=jP1sVuSjMpc",
           "yt_id": "jP1sVuSjMpc",
           "image": "https://i.ytimg.com/vi/jP1sVuSjMpc/hqdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/jP1sVuSjMpc/hqdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "video-2",
@@ -371,7 +421,9 @@
           "url": "https://www.youtube.com/watch?v=CMSxxqoj3Lc",
           "yt_id": "CMSxxqoj3Lc",
           "image": "https://i.ytimg.com/vi/CMSxxqoj3Lc/hqdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/CMSxxqoj3Lc/hqdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         }
       ]
     },
@@ -396,7 +448,9 @@
           "has_real_image": true,
           "extra_urls": [
             "https://www.wprost.pl/_mp3/podcast/2023-04/18042023-wprost-przeciwnie-e55.mp3"
-          ]
+          ],
+          "miniatura_url": "https://www.wprost.pl/wprost/_i/podcasts/podcast-spoleczny.jpg",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "audio-3",
@@ -411,7 +465,9 @@
           "url": "https://polskieradio24.pl/artykul/2300036,nisztor-pyta-o-ksiazce-dziewczyny-z-dubaju",
           "yt_id": null,
           "image": "https://static.prsa.pl/images/53a87a6d-3dda-4ed6-a3df-c6f0a4c2297f.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://static.prsa.pl/images/53a87a6d-3dda-4ed6-a3df-c6f0a4c2297f.jpg",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "audio-2",
@@ -429,7 +485,9 @@
           "has_real_image": true,
           "extra_urls": [
             "https://www.youtube.com/watch?v=RXpckIr_x0g"
-          ]
+          ],
+          "miniatura_url": "https://i.ytimg.com/vi/RXpckIr_x0g/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "audio-1",
@@ -444,7 +502,9 @@
           "url": "https://www.youtube.com/watch?v=VkjY2RTQPKg",
           "yt_id": "VkjY2RTQPKg",
           "image": "https://i.ytimg.com/vi/VkjY2RTQPKg/maxresdefault.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://i.ytimg.com/vi/VkjY2RTQPKg/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         }
       ]
     },
@@ -466,7 +526,9 @@
           "url": "https://kultura.wp.pl/piotr-krysiak-powinnoscia-dziennikarza-jest-ujawnic-kto-czerpie-korzysci-z-nierzadu-6886937561656256a",
           "yt_id": null,
           "image": "https://v.wpimg.pl/MDcxYjg4YiUCGi9ZSE9vMEFCewMOFmFmFlpjSEgFfXFbAG9YUhsrLQ8dKw8XW2MjEQ0pCxBEYzQPVzgaDhs7dUwcMBkXWCw9TB00CAJQYnQHSWxZBQcraQFIbFpKAHl2UVU7CVVVYHdTTGldVlZ1fFBPbUga",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://v.wpimg.pl/MDcxYjg4YiUCGi9ZSE9vMEFCewMOFmFmFlpjSEgFfXFbAG9YUhsrLQ8dKw8XW2MjEQ0pCxBEYzQPVzgaDhs7dUwcMBkXWCw9TB00CAJQYnQHSWxZBQcraQFIbFpKAHl2UVU7CVVVYHdTTGldVlZ1fFBPbUga",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "wywiad-11",
@@ -481,7 +543,9 @@
           "url": "https://rozrywka.spidersweb.pl/chlopaki-z-dubaju-piotr-krysiak-wywiad-dziewczyny-z-dubaju",
           "yt_id": null,
           "image": "https://cdn-rb.spidersweb.pl/2021/06/chlopaki-z-dubaju-piotr-krysiak-wywiad-5.webp",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://cdn-rb.spidersweb.pl/2021/06/chlopaki-z-dubaju-piotr-krysiak-wywiad-5.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "wywiad-10",
@@ -495,8 +559,11 @@
           "topic": "Dubaj i książki",
           "url": "https://wyborcza.pl/duzyformat/7,127290,27823023,autor-ksiazki-dziewczyny-z-dubaju-emil-stepien-mnie-wykorzystal.html",
           "yt_id": null,
-          "image": null,
-          "has_real_image": false
+          "image": "ilustracje/showbiznes-noc.jpg",
+          "has_real_image": false,
+          "miniatura_url": "ilustracje/showbiznes-noc.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "showbiznes-noc"
         },
         {
           "id": "wywiad-9",
@@ -511,7 +578,9 @@
           "url": "https://kultura.onet.pl/film/wiadomosci/dziewczyny-z-dubaju-piotr-krysiak-o-tworcach-nie-czytali-tego-co-podpisali/czvbbt0",
           "yt_id": null,
           "image": "https://cdn.kultura.onet.pl/1/kNtk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy9mMmZlMzQwZWQ0ZmFiOGY1MDhhMzI0ZmVkMjJjZjYyMS5qcGeSlQMBzJLNBhXNA2yTBc0JYM0E7N4AAqEwB6ExBA",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://cdn.kultura.onet.pl/1/kNtk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy9mMmZlMzQwZWQ0ZmFiOGY1MDhhMzI0ZmVkMjJjZjYyMS5qcGeSlQMBzJLNBhXNA2yTBc0JYM0E7N4AAqEwB6ExBA",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "wywiad-8",
@@ -526,7 +595,9 @@
           "url": "https://www.rmf24.pl/kultura/news-chlopcy-z-dubaju-nowa-wersja-my-dzieci-z-dworca-zoo,nId,5261792",
           "yt_id": null,
           "image": "https://rmf24.rmffm.pl/attachments/000C866BA5TQ7TH1-C0.png",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://rmf24.rmffm.pl/attachments/000C866BA5TQ7TH1-C0.png",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "wywiad-7",
@@ -541,7 +612,9 @@
           "url": "https://www.wprost.pl/kraj/10442895/chlopaki-z-dubaju-piotr-krysiak-oplacalem-meskie-prostytutki.html",
           "yt_id": null,
           "image": "https://img.wprost.pl/img/chlopaki-z-dubaju-piotr-krysiak-oplacalem-meskie-prostytutki/33/b9/94b6253de7b35bef8da36ab9ee94.webp",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://img.wprost.pl/img/chlopaki-z-dubaju-piotr-krysiak-oplacalem-meskie-prostytutki/33/b9/94b6253de7b35bef8da36ab9ee94.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "wywiad-6",
@@ -556,7 +629,9 @@
           "url": "https://www.plotek.pl/celebryci/7,198205,26735589,piotr-krysiak-wywiad.html",
           "yt_id": null,
           "image": "https://bi.im-g.pl/im/83/7f/19/z26735747IER,Piotr-Krysiak--Jaroslaw-Jakimowicz.jpg",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://bi.im-g.pl/im/83/7f/19/z26735747IER,Piotr-Krysiak--Jaroslaw-Jakimowicz.jpg",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "wywiad-5",
@@ -571,7 +646,9 @@
           "url": "https://natemat.pl/335379,kim-jest-piotr-krysiak-to-on-ujawnil-rzekomy-gwalt-jakimowicza-wywiad",
           "yt_id": null,
           "image": "https://m.natemat.pl/4246566601d28f48716be2052b9431d2,1200,0,0,0.webp",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://m.natemat.pl/4246566601d28f48716be2052b9431d2,1200,0,0,0.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "wywiad-4",
@@ -586,7 +663,9 @@
           "url": "https://viva.pl/ludzie/newsy/koronawirus-w-barcelonie-jak-wyglada-sytuacja-wywiad-z-pisarzem-piotrem-krysiakim-124811-r1/",
           "yt_id": null,
           "image": "https://cdn.burdamedia.pl/viva/default/0004/21/67b0377b5a285e5dc7f8a3d071c6fd0268b2fb89.jpg?width=1280&quality=95&format=webp",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://cdn.burdamedia.pl/viva/default/0004/21/67b0377b5a285e5dc7f8a3d071c6fd0268b2fb89.jpg?width=1280&quality=95&format=webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "wywiad-3",
@@ -601,7 +680,9 @@
           "url": "https://www.wprost.pl/tygodnik/10168734/piotr-krysiak-zdradza-kulisy-procesu-dilera-gwiazd-cezarego-p.html",
           "yt_id": null,
           "image": "https://img.wprost.pl/img/piotr-krysiak-zdradza-kulisy-procesu-dilera-gwiazd-cezarego-p/5d/94/0f04074192527570e02dfc049065.webp",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://img.wprost.pl/img/piotr-krysiak-zdradza-kulisy-procesu-dilera-gwiazd-cezarego-p/5d/94/0f04074192527570e02dfc049065.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "wywiad-2",
@@ -616,7 +697,9 @@
           "url": "https://kobieta.onet.pl/wiadomosci/sekswyjazdy-polek-do-dubaju-autor-kontrowersyjnej-ksiazki-zdradza-ich-szczegoly/erdj544",
           "yt_id": null,
           "image": "https://cdn.kobieta.onet.pl/1/M-9k9lCaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy85ODc1MDcwODMzZWY5ZTY2NTI3Zjg4ZjJmMjgyOTlmZS5qcGVnk5UDAMzUzRfgzQ1ukwXNCWDNBOyVB9mBaHR0cHM6Ly9jZG4ua29iaWV0YS5vbmV0LnBsLzEvU0JVazlrMWFIUjBjSE02THk5alpHNHVhMjlpYVdWMFlTNXZibVYwTG5Cc0wybHRaeTlzYjJkdlgyOXVaWFJmYTI5aWFXVjBZUzV3Ym1lUmxRSUFaTVBEM2dBQ29UQUhvVEVFCMIA3gACoTAHoTEE",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://cdn.kobieta.onet.pl/1/M-9k9lCaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy85ODc1MDcwODMzZWY5ZTY2NTI3Zjg4ZjJmMjgyOTlmZS5qcGVnk5UDAMzUzRfgzQ1ukwXNCWDNBOyVB9mBaHR0cHM6Ly9jZG4ua29iaWV0YS5vbmV0LnBsLzEvU0JVazlrMWFIUjBjSE02THk5alpHNHVhMjlpYVdWMFlTNXZibVYwTG5Cc0wybHRaeTlzYjJkdlgyOXVaWFJmYTI5aWFXVjBZUzV3Ym1lUmxRSUFaTVBEM2dBQ29UQUhvVEVFCMIA3gACoTAHoTEE",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "wywiad-1",
@@ -631,7 +714,9 @@
           "url": "https://www.fakt.pl/plotki/dziewczyny-z-dubaju-grozily-autorowi-krysiak-ujawnia-prawde/h5f2m82",
           "yt_id": null,
           "image": "https://ocdn.eu/pulscms-transforms/1/ujZk9kqTURBXy82YjUyMzk5YmY5YjkwNmU5OTI3NmM2ZmM2NjRjMjIzZi5qcGVnkpUDAADNCJDNBNGTBc0EsM0Cdt4AAaEwAQ",
-          "has_real_image": true
+          "has_real_image": true,
+          "miniatura_url": "https://ocdn.eu/pulscms-transforms/1/ujZk9kqTURBXy82YjUyMzk5YmY5YjkwNmU5OTI3NmM2ZmM2NjRjMjIzZi5qcGVnkpUDAADNCJDNBNGTBc0EsM0Cdt4AAaEwAQ",
+          "miniatura_zrodlo": "og_image"
         }
       ]
     },
@@ -654,7 +739,9 @@
           "yt_id": "JBbmMCdLwA8",
           "image": "https://i.ytimg.com/vi/JBbmMCdLwA8/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/JBbmMCdLwA8/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-31",
@@ -670,7 +757,9 @@
           "yt_id": "mGs9XdDkSl4",
           "image": "https://i.ytimg.com/vi/mGs9XdDkSl4/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/mGs9XdDkSl4/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-30",
@@ -686,7 +775,9 @@
           "yt_id": "ep3P9MScRWI",
           "image": "https://i.ytimg.com/vi/ep3P9MScRWI/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/ep3P9MScRWI/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-29",
@@ -702,7 +793,9 @@
           "yt_id": "kAE4ZI-v6gM",
           "image": "https://i.ytimg.com/vi/kAE4ZI-v6gM/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/kAE4ZI-v6gM/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-28",
@@ -718,7 +811,9 @@
           "yt_id": "rJDQQUP3MpY",
           "image": "https://i.ytimg.com/vi/rJDQQUP3MpY/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/rJDQQUP3MpY/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-27",
@@ -734,7 +829,9 @@
           "yt_id": "qTQpvTQwkkA",
           "image": "https://i.ytimg.com/vi/qTQpvTQwkkA/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/qTQpvTQwkkA/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-26",
@@ -750,7 +847,9 @@
           "yt_id": "u29koP2hSD4",
           "image": "https://i.ytimg.com/vi/u29koP2hSD4/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/u29koP2hSD4/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-25",
@@ -766,7 +865,9 @@
           "yt_id": "4fVYlcE0rLk",
           "image": "https://i.ytimg.com/vi/4fVYlcE0rLk/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/4fVYlcE0rLk/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-24",
@@ -782,7 +883,9 @@
           "yt_id": "9U2ixn832zk",
           "image": "https://i.ytimg.com/vi/9U2ixn832zk/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/9U2ixn832zk/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-23",
@@ -798,7 +901,9 @@
           "yt_id": "ReEBu3ajc9M",
           "image": "https://i.ytimg.com/vi/ReEBu3ajc9M/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/ReEBu3ajc9M/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-22",
@@ -814,7 +919,9 @@
           "yt_id": "GDeR-gQTV1w",
           "image": "https://i.ytimg.com/vi/GDeR-gQTV1w/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/GDeR-gQTV1w/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-21",
@@ -830,7 +937,9 @@
           "yt_id": "DSH9uINIWpg",
           "image": "https://i.ytimg.com/vi/DSH9uINIWpg/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/DSH9uINIWpg/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-20",
@@ -846,7 +955,9 @@
           "yt_id": "VhHBT5xhoGA",
           "image": "https://i.ytimg.com/vi/VhHBT5xhoGA/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/VhHBT5xhoGA/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-19",
@@ -862,7 +973,9 @@
           "yt_id": "BxloiMPi33g",
           "image": "https://i.ytimg.com/vi/BxloiMPi33g/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/BxloiMPi33g/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-18",
@@ -878,7 +991,9 @@
           "yt_id": "Kd5e8CfH_w4",
           "image": "https://i.ytimg.com/vi/Kd5e8CfH_w4/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/Kd5e8CfH_w4/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-17",
@@ -894,7 +1009,9 @@
           "yt_id": "l6fpmwWvx7k",
           "image": "https://i.ytimg.com/vi/l6fpmwWvx7k/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/l6fpmwWvx7k/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-16",
@@ -910,7 +1027,9 @@
           "yt_id": "t54x4_hctOQ",
           "image": "https://i.ytimg.com/vi/t54x4_hctOQ/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/t54x4_hctOQ/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-15",
@@ -926,7 +1045,9 @@
           "yt_id": "3rW9ZtA5z38",
           "image": "https://i.ytimg.com/vi/3rW9ZtA5z38/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/3rW9ZtA5z38/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-14",
@@ -942,7 +1063,9 @@
           "yt_id": "2yCxRKHcsfY",
           "image": "https://i.ytimg.com/vi/2yCxRKHcsfY/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/2yCxRKHcsfY/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-13",
@@ -958,7 +1081,9 @@
           "yt_id": "oBbZEJ19YvI",
           "image": "https://i.ytimg.com/vi/oBbZEJ19YvI/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/oBbZEJ19YvI/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-12",
@@ -974,7 +1099,9 @@
           "yt_id": "4EsrTMWJsd8",
           "image": "https://i.ytimg.com/vi/4EsrTMWJsd8/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/4EsrTMWJsd8/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-11",
@@ -990,7 +1117,9 @@
           "yt_id": "RO-4nHR6w4A",
           "image": "https://i.ytimg.com/vi/RO-4nHR6w4A/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/RO-4nHR6w4A/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-10",
@@ -1006,7 +1135,9 @@
           "yt_id": "j-OhAC3fb6A",
           "image": "https://i.ytimg.com/vi/j-OhAC3fb6A/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/j-OhAC3fb6A/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-9",
@@ -1022,7 +1153,9 @@
           "yt_id": "JJH8AXlaW90",
           "image": "https://i.ytimg.com/vi/JJH8AXlaW90/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/JJH8AXlaW90/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-7",
@@ -1038,7 +1171,9 @@
           "yt_id": "pngk9ZDnxgQ",
           "image": "https://i.ytimg.com/vi/pngk9ZDnxgQ/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/pngk9ZDnxgQ/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-6",
@@ -1054,7 +1189,9 @@
           "yt_id": "lJ3XJWm4xgw",
           "image": "https://i.ytimg.com/vi/lJ3XJWm4xgw/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/lJ3XJWm4xgw/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-5",
@@ -1070,7 +1207,9 @@
           "yt_id": "OmOxLvCjvkY",
           "image": "https://i.ytimg.com/vi/OmOxLvCjvkY/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/OmOxLvCjvkY/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-3",
@@ -1086,7 +1225,9 @@
           "yt_id": "9-aTEenM4KY",
           "image": "https://i.ytimg.com/vi/9-aTEenM4KY/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/9-aTEenM4KY/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-4",
@@ -1102,7 +1243,9 @@
           "yt_id": "zh-LU-yND2A",
           "image": "https://i.ytimg.com/vi/zh-LU-yND2A/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/zh-LU-yND2A/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-2",
@@ -1118,7 +1261,9 @@
           "yt_id": "t5W8mJbhOdQ",
           "image": "https://i.ytimg.com/vi/t5W8mJbhOdQ/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/t5W8mJbhOdQ/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         },
         {
           "id": "goniec-1",
@@ -1134,7 +1279,9 @@
           "yt_id": "fjoAbZ5oxQo",
           "image": "https://i.ytimg.com/vi/fjoAbZ5oxQo/maxresdefault.jpg",
           "has_real_image": true,
-          "source_credit": "Goniec"
+          "source_credit": "Goniec",
+          "miniatura_url": "https://i.ytimg.com/vi/fjoAbZ5oxQo/maxresdefault.jpg",
+          "miniatura_zrodlo": "youtube"
         }
       ]
     },
@@ -1157,7 +1304,9 @@
           "yt_id": null,
           "image": "https://ocdn.eu/pulscms-transforms/1/tt-ktkpTURBXy84ZmE4YjUxOTEzNDY5ZDExMWI5NzhjZGE0ZThmZTRjZC5qcGeSlQMAzEzNCcnNBYGTBc0EsM0Cdg",
           "has_real_image": true,
-          "featured": true
+          "featured": true,
+          "miniatura_url": "https://ocdn.eu/pulscms-transforms/1/tt-ktkpTURBXy84ZmE4YjUxOTEzNDY5ZDExMWI5NzhjZGE0ZThmZTRjZC5qcGeSlQMAzEzNCcnNBYGTBc0EsM0Cdg",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-240",
@@ -1173,7 +1322,9 @@
           "yt_id": null,
           "image": "https://bi.im-g.pl/im/68/da/14/z21866088IER,Padre-Alberto--czyli-ksiadz-Wojciech-G---molestowa.jpg",
           "has_real_image": true,
-          "featured": true
+          "featured": true,
+          "miniatura_url": "https://bi.im-g.pl/im/68/da/14/z21866088IER,Padre-Alberto--czyli-ksiadz-Wojciech-G---molestowa.jpg",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-239",
@@ -1190,7 +1341,9 @@
           "image": "https://img.wprost.pl/img/w-sprawie-olewnika-zarzuty-uslyszy-dwoch-prokuratorow/90/69/a907bf764f6ac17895792765b7d9.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": true
+          "featured": true,
+          "miniatura_url": "https://img.wprost.pl/img/w-sprawie-olewnika-zarzuty-uslyszy-dwoch-prokuratorow/90/69/a907bf764f6ac17895792765b7d9.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-238",
@@ -1204,10 +1357,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/128643/Sama-przeciw-mafii.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/mafia-gangi.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/mafia-gangi.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "mafia-gangi"
         },
         {
           "id": "tekst-237",
@@ -1223,7 +1379,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/dyscyplinarka-dla-prokuratora-ktory-zatrzymal-filipiaka/c5/fd/5b00463d9aaf1b12aa365d3668ff.webp",
           "has_real_image": true,
-          "featured": true
+          "featured": true,
+          "miniatura_url": "https://img.wprost.pl/img/dyscyplinarka-dla-prokuratora-ktory-zatrzymal-filipiaka/c5/fd/5b00463d9aaf1b12aa365d3668ff.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-236",
@@ -1237,9 +1395,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/128100/Tasmy-Durlika.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sluzby-podsluchy.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sluzby-podsluchy.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sluzby-podsluchy"
         },
         {
           "id": "tekst-235",
@@ -1255,7 +1416,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/prokuratura-ma-tasmy-durlika/eb/27/dc8c6c4ffc5c8b9d9c2612118f77.webp",
           "has_real_image": true,
-          "featured": true
+          "featured": true,
+          "miniatura_url": "https://img.wprost.pl/img/prokuratura-ma-tasmy-durlika/eb/27/dc8c6c4ffc5c8b9d9c2612118f77.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-234",
@@ -1271,7 +1434,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/cba-zatrzymalo-bylego-prezesa-optimusa/8a/91/ba80567a71e10c994fdc7xx0b57c.webp",
           "has_real_image": true,
-          "featured": true
+          "featured": true,
+          "miniatura_url": "https://img.wprost.pl/img/cba-zatrzymalo-bylego-prezesa-optimusa/8a/91/ba80567a71e10c994fdc7xx0b57c.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-233",
@@ -1288,7 +1453,9 @@
           "image": "https://img.wprost.pl/img/w-sprawie-petera-v-prokuratura-rozwazala-zarzuty-dla-hanny-sucho/a4/0b/c519xx3920a5ce3022bc540e0342.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": true
+          "featured": true,
+          "miniatura_url": "https://img.wprost.pl/img/w-sprawie-petera-v-prokuratura-rozwazala-zarzuty-dla-hanny-sucho/a4/0b/c519xx3920a5ce3022bc540e0342.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-232",
@@ -1302,10 +1469,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/126679/Uklad-olsztynski.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
           "coauthors": "Michał Krzymowski",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-231",
@@ -1319,10 +1489,13 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/126677/Przebudzenie-spiocha.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sluzby-podsluchy.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sluzby-podsluchy.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sluzby-podsluchy"
         },
         {
           "id": "tekst-230",
@@ -1338,7 +1511,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/sondaz-lepper-wraca-do-sejmu/31/5a/9eb90cd91b60xx6ae216c5741f97.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/sondaz-lepper-wraca-do-sejmu/31/5a/9eb90cd91b60xx6ae216c5741f97.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-229",
@@ -1354,7 +1529,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/z-pseudokibicami-beda-walczyc-specgrupy/54/5c/eea6ccfab3143395ef49e2115eff.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/z-pseudokibicami-beda-walczyc-specgrupy/54/5c/eea6ccfab3143395ef49e2115eff.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-228",
@@ -1370,7 +1547,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/komisja-zada-wyjasnien-w-sprawie-szpiega/58/ed/58e19c3e75a82216dd2977e267cb.webp",
           "has_real_image": true,
-          "featured": true
+          "featured": true,
+          "miniatura_url": "https://img.wprost.pl/img/komisja-zada-wyjasnien-w-sprawie-szpiega/58/ed/58e19c3e75a82216dd2977e267cb.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-227",
@@ -1386,7 +1565,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/przez-kilka-lat-w-kancelarii-premiera-mogl-dzialac-niemiecki-szpi/64/bb/38944137e9e78d93a27ab90e401c.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/przez-kilka-lat-w-kancelarii-premiera-mogl-dzialac-niemiecki-szpi/64/bb/38944137e9e78d93a27ab90e401c.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-226",
@@ -1400,9 +1581,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/125757/Kret-w-rzadzie.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sluzby-podsluchy.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sluzby-podsluchy.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sluzby-podsluchy"
         },
         {
           "id": "tekst-225",
@@ -1416,9 +1600,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/zycie/125644/sad-naprawil-swoj-blad.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sala-sadowa.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sala-sadowa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sala-sadowa"
         },
         {
           "id": "tekst-224",
@@ -1432,9 +1619,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/kraj/125376/tani-lot-premiera.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-222",
@@ -1450,7 +1640,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/w-poniedzialek-kolejna-operacja-zientarskiego/71/98/bc6ae5bf40d58db8b0f87958de0c.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/w-poniedzialek-kolejna-operacja-zientarskiego/71/98/bc6ae5bf40d58db8b0f87958de0c.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-223",
@@ -1464,9 +1656,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/kraj/125102/czy-nowy-komendant-policji-ugasi-pozary.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/policja-noc.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/policja-noc.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "policja-noc"
         },
         {
           "id": "tekst-221",
@@ -1482,7 +1677,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/zdjecie-z-monitoringu-potwierdza-ze-ferrari-kierowal-zientarski/f2/18/95942368db5458141ee085d7a55c.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/zdjecie-z-monitoringu-potwierdza-ze-ferrari-kierowal-zientarski/f2/18/95942368db5458141ee085d7a55c.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-220",
@@ -1498,7 +1695,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/barcikowski-wraca-do-abw/25/b3/015470695f060c126ab52eb0473a.webp",
           "has_real_image": true,
-          "featured": true
+          "featured": true,
+          "miniatura_url": "https://img.wprost.pl/img/barcikowski-wraca-do-abw/25/b3/015470695f060c126ab52eb0473a.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-219",
@@ -1514,7 +1713,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/zakonczyla-sie-sekcja-zwlok-dziennikarza/5a/9e/89a59acd4836b9d9b5b1462da5b7.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/zakonczyla-sie-sekcja-zwlok-dziennikarza/5a/9e/89a59acd4836b9d9b5b1462da5b7.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-218",
@@ -1530,7 +1731,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/swiadkowie-ferrari-prowadzil-maciej-zientarski/a6/79/8cd0663d0b44b800388f36b81e48.webp",
           "has_real_image": true,
-          "featured": true
+          "featured": true,
+          "miniatura_url": "https://img.wprost.pl/img/swiadkowie-ferrari-prowadzil-maciej-zientarski/a6/79/8cd0663d0b44b800388f36b81e48.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-217",
@@ -1546,7 +1749,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/policjant-zginal-w-wypadku/f5/cd/3a7135c5c2752581de4e144d26a2.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/policjant-zginal-w-wypadku/f5/cd/3a7135c5c2752581de4e144d26a2.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-216",
@@ -1562,7 +1767,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/cwiakalski-porozumial-sie-z-kaminskim/2b/a9/afd0941ef0b6b94aab3590abfa04.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/cwiakalski-porozumial-sie-z-kaminskim/2b/a9/afd0941ef0b6b94aab3590abfa04.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-215",
@@ -1578,7 +1785,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/pitera-kontroluje-szpitale-lekarze-minister-chce-nas-zastraszyc/db/6d/76869f15b62a60fc6e2eafc15614.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/pitera-kontroluje-szpitale-lekarze-minister-chce-nas-zastraszyc/db/6d/76869f15b62a60fc6e2eafc15614.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-214",
@@ -1594,7 +1803,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/rusza-szkola-marcinkiewicza/c4/b6/5aa3f21e8377dff465420d790fdd.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/rusza-szkola-marcinkiewicza/c4/b6/5aa3f21e8377dff465420d790fdd.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-213",
@@ -1610,7 +1821,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/swiadkowie-w-sprawie-papaly-beda-badani-wariografem/05/41/4060e0bbbd6262e7b359f90c2766.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/swiadkowie-w-sprawie-papaly-beda-badani-wariografem/05/41/4060e0bbbd6262e7b359f90c2766.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-212",
@@ -1626,7 +1839,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/mswia-tworzy-centrum-antyterrorystyczne/28/7d/e06a2f4bfbaa93e3897f5e99299e.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/mswia-tworzy-centrum-antyterrorystyczne/28/7d/e06a2f4bfbaa93e3897f5e99299e.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-211",
@@ -1642,7 +1857,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/bedzie-policyjny-raport-o-podsluchach/a3/6c/404e7a88c1c7f3b0f8c9b78269e5.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/bedzie-policyjny-raport-o-podsluchach/a3/6c/404e7a88c1c7f3b0f8c9b78269e5.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-210",
@@ -1658,7 +1875,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/premier-wroci-dzis-do-kraju/ff/af/8ed20fb08be513c1ab4aa43d6341.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/premier-wroci-dzis-do-kraju/ff/af/8ed20fb08be513c1ab4aa43d6341.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-209",
@@ -1674,7 +1893,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/tusk-szusuje-w-dolinie-plomieni/61/74/a1c498d55ef010908c5e3fa67289.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/tusk-szusuje-w-dolinie-plomieni/61/74/a1c498d55ef010908c5e3fa67289.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-208",
@@ -1688,9 +1909,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/zycie/123523/priorytetowe-sprawy-prokuratury.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/prokuratura.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/prokuratura.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "prokuratura"
         },
         {
           "id": "tekst-207",
@@ -1706,7 +1930,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/policjant-zaplanowal-zabojstwo-corki-i-samobojstwo/d9/76/1e832d6d624b0fce0959225338da.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/policjant-zaplanowal-zabojstwo-corki-i-samobojstwo/d9/76/1e832d6d624b0fce0959225338da.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-206",
@@ -1723,7 +1949,9 @@
           "image": "https://img.wprost.pl/img/schetyna-odbiera-ochrone-ludziom-prezydenta/fc/bd/92d97184365eab409cc9ef0d3b72.webp",
           "has_real_image": true,
           "coauthors": "Michał Krzymowski",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/schetyna-odbiera-ochrone-ludziom-prezydenta/fc/bd/92d97184365eab409cc9ef0d3b72.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-205",
@@ -1740,7 +1968,9 @@
           "image": "https://img.wprost.pl/img/specjalista-od-cosa-nostra-bedzie-bronil-polskiego-gangstera/81/85/28ae81df84dc40e91b2f83292af2.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/specjalista-od-cosa-nostra-bedzie-bronil-polskiego-gangstera/81/85/28ae81df84dc40e91b2f83292af2.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-202",
@@ -1756,7 +1986,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/schetyna-oddaje-kolekcje-dorna/78/73/2f7ec5624a6c9825a0fe93dfd9ae.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/schetyna-oddaje-kolekcje-dorna/78/73/2f7ec5624a6c9825a0fe93dfd9ae.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-204",
@@ -1770,9 +2002,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/122914/Schetyna-oddaje-kolekcje-Dorna.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-203",
@@ -1786,9 +2021,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/122879/Postac-tygodnia-Postrach-lewicy-Marek-Dochnal.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/biznes-finanse.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/biznes-finanse.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "biznes-finanse"
         },
         {
           "id": "tekst-201",
@@ -1805,7 +2043,9 @@
           "image": "https://img.wprost.pl/img/wieczerzakowi-pomagal-byly-wspolpracownik-buzka/b4/fd/2a559c5f8d39bc88e85314b6831e.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/wieczerzakowi-pomagal-byly-wspolpracownik-buzka/b4/fd/2a559c5f8d39bc88e85314b6831e.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-200",
@@ -1821,7 +2061,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/andrzej-kwiatkowski-wraca-do-pracy-w-tvp/aa/48/4d04d10ddeab8b5043f3472a304a.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/andrzej-kwiatkowski-wraca-do-pracy-w-tvp/aa/48/4d04d10ddeab8b5043f3472a304a.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-198",
@@ -1835,9 +2077,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/122382/Prezydent-zada-raportu.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/wojsko-obronnosc.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/wojsko-obronnosc.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "wojsko-obronnosc"
         },
         {
           "id": "tekst-199",
@@ -1851,10 +2096,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/122417/Lubie-Lecha-Kaczynskiego.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
           "coauthors": "Marcin Dzierżanowski",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-196",
@@ -1870,7 +2118,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/prezydent-chce-raportu-o-katastrofie/f8/da/3a33b5ca985012b171a9357c0e18.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/prezydent-chce-raportu-o-katastrofie/f8/da/3a33b5ca985012b171a9357c0e18.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-197",
@@ -1886,7 +2136,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/cba-podsluchiwalo-dziewiec-komorek-leppera/8a/00/4xxacc1a3bd4dd3xxfb2ab1098b4.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/cba-podsluchiwalo-dziewiec-komorek-leppera/8a/00/4xxacc1a3bd4dd3xxfb2ab1098b4.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-195",
@@ -1902,7 +2154,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/cba-wzywa-czlonka-krrit-z-samoobrony/64/0f/bebdbb1712b77122f31ea5d223d4.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/cba-wzywa-czlonka-krrit-z-samoobrony/64/0f/bebdbb1712b77122f31ea5d223d4.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-194",
@@ -1919,7 +2173,9 @@
           "image": "https://img.wprost.pl/img/prezydent-olsztyna-zaginal-i-sie-odnalazl/ba/43/e8fb05c2345c3fc560d5e294cf67.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/prezydent-olsztyna-zaginal-i-sie-odnalazl/ba/43/e8fb05c2345c3fc560d5e294cf67.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-193",
@@ -1936,7 +2192,9 @@
           "image": "https://img.wprost.pl/img/arcyzbrodniarze-pozostana-na-wolnosci/8b/a0/5f8db5de59de7a06a12087653ed3.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/arcyzbrodniarze-pozostana-na-wolnosci/8b/a0/5f8db5de59de7a06a12087653ed3.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-190",
@@ -1950,10 +2208,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/121877/Trojka-bez-sternika.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/media-telewizja.jpg",
           "has_real_image": false,
           "coauthors": "Michał Krzymowski, Wiktor Ferfecki",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/media-telewizja.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "media-telewizja"
         },
         {
           "id": "tekst-189",
@@ -1967,10 +2228,13 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/121874/Sluchowisko-rzadowe.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sluzby-podsluchy.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sluzby-podsluchy.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sluzby-podsluchy"
         },
         {
           "id": "tekst-191",
@@ -1984,9 +2248,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tylko-u-nas/121919/Dorn-kazal-gotowac-flaki-wedlug-przepisu-z-1860-roku.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-192",
@@ -2000,9 +2267,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/122137/ABW-specjalnej-beztroski.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sluzby-podsluchy.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sluzby-podsluchy.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sluzby-podsluchy"
         },
         {
           "id": "tekst-188",
@@ -2016,9 +2286,12 @@
           "topic": "Kościół i sprawa ks. Gila",
           "url": "https://www.wprost.pl/zycie/121558/epidemia-dymisji.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-187",
@@ -2034,7 +2307,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/zyte-gilowska-czeka-powazna-operacja-kardiochirurgiczna/93/b9/824afb9b15fac35b227d9e6e004f.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/zyte-gilowska-czeka-powazna-operacja-kardiochirurgiczna/93/b9/824afb9b15fac35b227d9e6e004f.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-185",
@@ -2051,7 +2326,9 @@
           "image": "https://img.wprost.pl/img/prokuratura-zbada-komputer-z-nagraniem-ziobry/6f/75/05a578e83466fb46b4b1095d6cf0.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/prokuratura-zbada-komputer-z-nagraniem-ziobry/6f/75/05a578e83466fb46b4b1095d6cf0.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-186",
@@ -2067,7 +2344,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/cba-ponownie-zatrzymalo-lodzkiego-lekarza-weterynarii/cc/3a/fb7dba79ab25d3be9618f4582790.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/cba-ponownie-zatrzymalo-lodzkiego-lekarza-weterynarii/cc/3a/fb7dba79ab25d3be9618f4582790.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-184",
@@ -2084,7 +2363,9 @@
           "image": "https://img.wprost.pl/img/sedzia-piwnik-wypuscila-czlonkow-gangu-obcinaczy-palcow/3d/a6/3832387daa02c61709ba7845e08f.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/sedzia-piwnik-wypuscila-czlonkow-gangu-obcinaczy-palcow/3d/a6/3832387daa02c61709ba7845e08f.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-183",
@@ -2100,7 +2381,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/pitera-skontroluje-leppera-giertycha-i-kalate/10/0d/27a929f4b541a260df2fa5dde528.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/pitera-skontroluje-leppera-giertycha-i-kalate/10/0d/27a929f4b541a260df2fa5dde528.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-181",
@@ -2114,9 +2397,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/120930/Wojna-ratuszowa.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-182",
@@ -2130,10 +2416,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/120947/Trojka-bez-sternika.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/media-telewizja.jpg",
           "has_real_image": false,
           "coauthors": "Marcin Dzierżanowski, Bogdan Borusewicz",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/media-telewizja.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "media-telewizja"
         },
         {
           "id": "tekst-180",
@@ -2149,7 +2438,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/gronkiewicz-waltz-zarzuca-lechowi-kaczynskiemu-milionowe-naduzyci/37/2d/a3a38a4b9d05a4002562f7ba1fb9.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/gronkiewicz-waltz-zarzuca-lechowi-kaczynskiemu-milionowe-naduzyci/37/2d/a3a38a4b9d05a4002562f7ba1fb9.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-179",
@@ -2163,9 +2454,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/121148/Adwokat-generalny.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sala-sadowa.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sala-sadowa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sala-sadowa"
         },
         {
           "id": "tekst-178",
@@ -2181,7 +2475,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/drzewiecki-zwolni-koordynatora-ds-euro-2012/c9/53/f0c33e797ea1562b59bc41595766.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/drzewiecki-zwolni-koordynatora-ds-euro-2012/c9/53/f0c33e797ea1562b59bc41595766.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-177",
@@ -2197,7 +2493,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/pitera-kaminski-zlamal-prawo/1b/7a/353cf4cc27ba9e227e3efabef82c.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/pitera-kaminski-zlamal-prawo/1b/7a/353cf4cc27ba9e227e3efabef82c.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-176",
@@ -2213,7 +2511,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/pitera-wydruki-ze-sluzbowych-kart-do-wtorku/68/79/0aa94deb3f1f3a0dc5eb6bebf496.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/pitera-wydruki-ze-sluzbowych-kart-do-wtorku/68/79/0aa94deb3f1f3a0dc5eb6bebf496.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-175",
@@ -2230,7 +2530,9 @@
           "image": "https://img.wprost.pl/img/prokuratura-zbada-czy-dziennikarze-byli-podsluchiwani/e4/30/0cee43703e774d8cb3c62dc15478.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/prokuratura-zbada-czy-dziennikarze-byli-podsluchiwani/e4/30/0cee43703e774d8cb3c62dc15478.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-173",
@@ -2247,7 +2549,9 @@
           "image": "https://img.wprost.pl/img/cwiakalski-dyktafony-po-ziobrze-oddam-na-aukcje-jerzemu-owsiakow/01/c3/ff02554ac074caecc5c0e8f46aa9.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański, Marcin Dzierżanowski",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/cwiakalski-dyktafony-po-ziobrze-oddam-na-aukcje-jerzemu-owsiakow/01/c3/ff02554ac074caecc5c0e8f46aa9.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-174",
@@ -2261,10 +2565,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/119337/Oblalem-brata-Ziobry.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sala-sadowa.jpg",
           "has_real_image": false,
           "coauthors": "Marcin Dzierżanowski, Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sala-sadowa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sala-sadowa"
         },
         {
           "id": "tekst-172",
@@ -2281,7 +2588,9 @@
           "image": "https://img.wprost.pl/img/schetyna-zdecyduje-o-ochronie-dla-pitery/a5/57/654284f7f617214dc59d5842e659.jpeg",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/schetyna-zdecyduje-o-ochronie-dla-pitery/a5/57/654284f7f617214dc59d5842e659.jpeg",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-170",
@@ -2298,7 +2607,9 @@
           "image": "https://img.wprost.pl/img/schetyna-ochroni-kaczynskiego/7d/78/4b79eb20b8c1befabf8997078117.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/schetyna-ochroni-kaczynskiego/7d/78/4b79eb20b8c1befabf8997078117.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-171",
@@ -2312,10 +2623,13 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/118914/Schetyna-ochroni-Kaczynskiego.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-169",
@@ -2332,7 +2646,9 @@
           "image": "https://img.wprost.pl/img/kontrola-po-artykule-wprost/b6/d5/bbdbaab66f55ce0d093a100bee7a.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/kontrola-po-artykule-wprost/b6/d5/bbdbaab66f55ce0d093a100bee7a.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-168",
@@ -2349,7 +2665,9 @@
           "image": "https://img.wprost.pl/img/pitera-zbadac-agentow-cba-wariografem/04/58/7493xx7b94c08a6aeb1c96c80fd7.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/pitera-zbadac-agentow-cba-wariografem/04/58/7493xx7b94c08a6aeb1c96c80fd7.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-166",
@@ -2363,10 +2681,13 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/118337/Policyjna-fabryka-amfetaminy.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/narkotyki.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/narkotyki.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "narkotyki"
         },
         {
           "id": "tekst-167",
@@ -2383,7 +2704,9 @@
           "image": "https://img.wprost.pl/img/czy-agenci-cba-wrobili-swojego-wspolpracownika/cc/b1/bb96678029c31804d2c861ac9a6b.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/czy-agenci-cba-wrobili-swojego-wspolpracownika/cc/b1/bb96678029c31804d2c861ac9a6b.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-165",
@@ -2399,7 +2722,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/podejrzani-ze-sprawy-tomasza-lipca-wyszli-na-wolnosc-przez-blad-s/e4/bb/da8460a6138860373765bffb4b37.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/podejrzani-ze-sprawy-tomasza-lipca-wyszli-na-wolnosc-przez-blad-s/e4/bb/da8460a6138860373765bffb4b37.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-164",
@@ -2413,10 +2738,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/117909/Wiezienia-klasy-lux.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/zatrzymania.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/zatrzymania.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "zatrzymania"
         },
         {
           "id": "tekst-162",
@@ -2432,7 +2760,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/marzec-zablokowal-zatrzymanie-stoklosy/42/78/7b79a0809c93e32f0655bb1d7d35.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/marzec-zablokowal-zatrzymanie-stoklosy/42/78/7b79a0809c93e32f0655bb1d7d35.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-163",
@@ -2446,9 +2776,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/117446/Marzec-sprzyjal-Stoklosie.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/korupcja.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/korupcja.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "korupcja"
         },
         {
           "id": "tekst-161",
@@ -2462,9 +2795,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/116983/Sprzatanie-po-Kwasniewskim.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/archiwum-prasa.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/archiwum-prasa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-160",
@@ -2478,9 +2814,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tylko-u-nas/116939/Dzialacze-SLD-chca-by-nowym-szefem-sojuszu-zostal-Grzegorz-Napieralski.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/teczki-dokumenty.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/teczki-dokumenty.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-159",
@@ -2496,7 +2835,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/stadion-narodowy-na-bialolece-sluzewcu-lub-przy-moscie-siekierko/99/2f/036f37dbbbe97d7f5f58fe29822f.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/stadion-narodowy-na-bialolece-sluzewcu-lub-przy-moscie-siekierko/99/2f/036f37dbbbe97d7f5f58fe29822f.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-158",
@@ -2512,7 +2853,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/biernacki-i-rapacki-u-gronkiewicz-waltz/81/f9/ff6df0e0e137f345a229801d060f.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/biernacki-i-rapacki-u-gronkiewicz-waltz/81/f9/ff6df0e0e137f345a229801d060f.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-157",
@@ -2526,9 +2869,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/116595/Nagrody-przedwyborcze.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-156",
@@ -2544,7 +2890,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/hojne-nagrody-przedwyborcze-w-mswia/f4/65/6de7a9da774774039e70ab387d45.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/hojne-nagrody-przedwyborcze-w-mswia/f4/65/6de7a9da774774039e70ab387d45.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-155",
@@ -2560,7 +2908,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/cba-lipiec-wzial-ponad-100-tysiecy-lapowki/12/ac/5125c3e91a5ebf2999715e47069d.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/cba-lipiec-wzial-ponad-100-tysiecy-lapowki/12/ac/5125c3e91a5ebf2999715e47069d.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-154",
@@ -2576,7 +2926,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/wojciech-picheta-o-maly-wlos-nie-zostal-poslem/45/da/70e82a84939ce7e45c4ff941515d.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/wojciech-picheta-o-maly-wlos-nie-zostal-poslem/45/da/70e82a84939ce7e45c4ff941515d.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-153",
@@ -2590,10 +2942,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/116221/Ambitna-i-nierozwazna.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/archiwum-prasa.jpg",
           "has_real_image": false,
           "coauthors": "Michał Krzymowski",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/archiwum-prasa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-151",
@@ -2609,7 +2964,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/szef-cba-to-nie-biernacki-jest-na-nagraniach-biernacki-rozmawi/e2/34/eef4c192171764f7f6d7b8b96d48.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/szef-cba-to-nie-biernacki-jest-na-nagraniach-biernacki-rozmawi/e2/34/eef4c192171764f7f6d7b8b96d48.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-152",
@@ -2626,7 +2983,9 @@
           "image": "https://img.wprost.pl/img/na-tasmach-cba-jest-posel-po-wojciech-picheta/4b/c4/6337b91c1bb8ed38255c2c816b94.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/na-tasmach-cba-jest-posel-po-wojciech-picheta/4b/c4/6337b91c1bb8ed38255c2c816b94.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-150",
@@ -2640,10 +2999,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/115681/Wirus-III-RP.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
           "coauthors": "Anita Blinkiewicz, Dorota Kania, Marcin Gryglik",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-148",
@@ -2660,7 +3022,9 @@
           "image": "https://img.wprost.pl/img/sawicka-powolywala-sie-na-szefow-po/c5/38/c1abd4a4a6865cc649a940c3f3f5.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/sawicka-powolywala-sie-na-szefow-po/c5/38/c1abd4a4a6865cc649a940c3f3f5.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-149",
@@ -2674,10 +3038,13 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/115663/Sawicka-powolywala-sie-na-szefow-PO.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/korupcja.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/korupcja.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "korupcja"
         },
         {
           "id": "tekst-147",
@@ -2693,7 +3060,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/nieznani-sprawcy-wlamali-sie-do-domu-oleksego/49/6b/8577049d26a2cefb870b79f7465b.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/nieznani-sprawcy-wlamali-sie-do-domu-oleksego/49/6b/8577049d26a2cefb870b79f7465b.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-146",
@@ -2709,7 +3078,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/wprost-nie-sprostowal-informacji-o-sabie/4f/3f/6f43xxf9c6f04bdd4f8e02326b98.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/wprost-nie-sprostowal-informacji-o-sabie/4f/3f/6f43xxf9c6f04bdd4f8e02326b98.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-145",
@@ -2725,7 +3096,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/nie-bedzie-europejskiego-nakazu-aresztowania-ryszarda-krauzego/8a/36/d2234a26535d9bdb6714efc98c9f.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/nie-bedzie-europejskiego-nakazu-aresztowania-ryszarda-krauzego/8a/36/d2234a26535d9bdb6714efc98c9f.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-140",
@@ -2739,9 +3112,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/114822/Sprawiedliwosc-ekspresowa.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sala-sadowa.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sala-sadowa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sala-sadowa"
         },
         {
           "id": "tekst-143",
@@ -2757,7 +3133,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/prokuratura-przeszukala-siedzibe-bartimpeksu/e3/54/24d5b676f469cb5edc66bc128e28.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/prokuratura-przeszukala-siedzibe-bartimpeksu/e3/54/24d5b676f469cb5edc66bc128e28.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-142",
@@ -2773,7 +3151,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/prawie-90-proc-skazanych-przez-ekspresowe-sady-to-pijani-kierowc/ba/81/318dd65a4d7384c0e702910f031d.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/prawie-90-proc-skazanych-przez-ekspresowe-sady-to-pijani-kierowc/ba/81/318dd65a4d7384c0e702910f031d.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-144",
@@ -2790,7 +3170,9 @@
           "image": "https://img.wprost.pl/img/gudzowaty-przekazal-prokuraturze-kwity-na-kwasniewskiego/64/07/0faf1b1329332b36c936958f7e44.webp",
           "has_real_image": true,
           "coauthors": "Michał Krzymowski",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/gudzowaty-przekazal-prokuraturze-kwity-na-kwasniewskiego/64/07/0faf1b1329332b36c936958f7e44.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-139",
@@ -2807,7 +3189,9 @@
           "image": "https://img.wprost.pl/img/w-piatek-przesluchanie-krauzego/5c/cc/a3857760df710d0ce051e308aa63.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/w-piatek-przesluchanie-krauzego/5c/cc/a3857760df710d0ce051e308aa63.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-134",
@@ -2821,9 +3205,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/114377/Saba-Dorna-zzarla-meble-MSWiA.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-135",
@@ -2839,7 +3226,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/saba-dorna-zzarla-meble-mswia/ef/aa/ce1b00f158bb0c62ffe1189d92ab.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/saba-dorna-zzarla-meble-mswia/ef/aa/ce1b00f158bb0c62ffe1189d92ab.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-132",
@@ -2853,9 +3242,12 @@
           "topic": "Media i show-biznes",
           "url": "https://www.wprost.pl/tygodnik/114399/Reporterzy-z-Samoobrony.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/media-telewizja.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/media-telewizja.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "media-telewizja"
         },
         {
           "id": "tekst-136",
@@ -2871,7 +3263,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/oleksy-nie-wystartuje-z-listy-samoobrony/14/aa/6c35a456fe797351472f6f49899c.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/oleksy-nie-wystartuje-z-listy-samoobrony/14/aa/6c35a456fe797351472f6f49899c.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-137",
@@ -2887,7 +3281,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/ludzie-leppera-podszywali-sie-pod-dziennikarzy-wprost822/a3/c9/349db76d9386f3a3f4b450d15839.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/ludzie-leppera-podszywali-sie-pod-dziennikarzy-wprost822/a3/c9/349db76d9386f3a3f4b450d15839.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-133",
@@ -2901,10 +3297,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/114376/Goraca-linia-Kaczmarek-Krauze.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sluzby-podsluchy.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sluzby-podsluchy.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sluzby-podsluchy"
         },
         {
           "id": "tekst-138",
@@ -2921,7 +3320,9 @@
           "image": "https://img.wprost.pl/img/cba-odkrylo-sekretne-telefony-kaczmarka-i-krauzego/a5/c5/70e2b7854eac4055c09cf365e18d.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/cba-odkrylo-sekretne-telefony-kaczmarka-i-krauzego/a5/c5/70e2b7854eac4055c09cf365e18d.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-131",
@@ -2937,7 +3338,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/platforma-wstawia-logo-wprost-do-swego-spotu-wyborc/76/b7/d8d62efbb7119d73f45d0b562f19.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/platforma-wstawia-logo-wprost-do-swego-spotu-wyborc/76/b7/d8d62efbb7119d73f45d0b562f19.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-130",
@@ -2953,7 +3356,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/platforma-obywatelska-wykradla-tasmy-rydzyka/5a/9c/1c86f627942e141c27ba378cccee.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/platforma-obywatelska-wykradla-tasmy-rydzyka/5a/9c/1c86f627942e141c27ba378cccee.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-129",
@@ -2969,7 +3374,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/wszyscy-placimy-za-studia-syna-lyzwinskiego/e8/f5/cb24826f8bca6078ba5a65d73823.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/wszyscy-placimy-za-studia-syna-lyzwinskiego/e8/f5/cb24826f8bca6078ba5a65d73823.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-125",
@@ -2983,9 +3390,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/113485/Zarzuty-dla-Marca.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/prokuratura.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/prokuratura.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "prokuratura"
         },
         {
           "id": "tekst-126",
@@ -2999,10 +3409,13 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/113521/Sadne-dni-sadow.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/mafia-gangi.jpg",
           "has_real_image": false,
           "coauthors": "Wiktor Ferfecki",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/mafia-gangi.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "mafia-gangi"
         },
         {
           "id": "tekst-128",
@@ -3016,9 +3429,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tylko-u-nas/113554/Beda-zarzuty-dla-Marca.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/teczki-dokumenty.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/teczki-dokumenty.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "teczki-dokumenty"
         },
         {
           "id": "tekst-127",
@@ -3035,7 +3451,9 @@
           "image": "https://img.wprost.pl/img/bossowie-pruszkowa-i-setki-innych-gangsterow-moga-w/ea/e4/1cceb959b5f5b67496b832c59267.webp",
           "has_real_image": true,
           "coauthors": "Wiktor Ferfecki",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/bossowie-pruszkowa-i-setki-innych-gangsterow-moga-w/ea/e4/1cceb959b5f5b67496b832c59267.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-124",
@@ -3051,7 +3469,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/tajemniczy-telefon-kaczmarka/a6/0a/8c828c321be9c4d7432c129d7184.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/tajemniczy-telefon-kaczmarka/a6/0a/8c828c321be9c4d7432c129d7184.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-123",
@@ -3067,7 +3487,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/tusk-nie-chce-pitery-w-warszawie/77/c6/9fc26e31b50c05f2823a812d0d7e.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/tusk-nie-chce-pitery-w-warszawie/77/c6/9fc26e31b50c05f2823a812d0d7e.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-122",
@@ -3083,7 +3505,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/bohater-glosnych-podsluchow-stracil-stanowisko/39/64/0dbab88e8b63a7db66fbcc2ccb91.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/bohater-glosnych-podsluchow-stracil-stanowisko/39/64/0dbab88e8b63a7db66fbcc2ccb91.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-120",
@@ -3099,7 +3523,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/poslanka-samoobrony-zamieszana-w-afere-gruntowa/56/f3/78a5a4f13d3a8777091c3e7b1f61.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/poslanka-samoobrony-zamieszana-w-afere-gruntowa/56/f3/78a5a4f13d3a8777091c3e7b1f61.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-121",
@@ -3113,10 +3539,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/111558/Kiedy-zlepperuja-Leppera.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
           "coauthors": "Michał Krzymowski",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-119",
@@ -3132,7 +3561,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/leppera-wsypal-andrzej-k/9b/7b/2454e0e37exx5953bb940e7815ac.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/leppera-wsypal-andrzej-k/9b/7b/2454e0e37exx5953bb940e7815ac.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-118",
@@ -3148,7 +3579,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/cba-zabiera-pensje/1b/ca/012e86c0e2635410d912ec3598a2.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/cba-zabiera-pensje/1b/ca/012e86c0e2635410d912ec3598a2.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-117",
@@ -3164,7 +3597,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/kolejny-zarzut-dla-detektywa-rutkowskiego/aa/74/af4f9ed06fbc564d9b613d10933e.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/kolejny-zarzut-dla-detektywa-rutkowskiego/aa/74/af4f9ed06fbc564d9b613d10933e.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-115",
@@ -3178,9 +3613,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/111087/Wiceminister-obciaza-Leppera.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-116",
@@ -3194,9 +3632,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tylko-u-nas/111175/Wiceminister-obciaza-Leppera.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/teczki-dokumenty.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/teczki-dokumenty.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "teczki-dokumenty"
         },
         {
           "id": "tekst-113",
@@ -3212,7 +3653,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/lapowkarz-szedl-do-lipca/22/ec/0ca24f1844a27c1e756a5ffca042.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/lapowkarz-szedl-do-lipca/22/ec/0ca24f1844a27c1e756a5ffca042.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-114",
@@ -3229,7 +3672,9 @@
           "image": "https://img.wprost.pl/img/cba-wykrylo-sprawce-przecieku/41/e2/bf914d3016b3921a7b8a9714cxxa.webp",
           "has_real_image": true,
           "coauthors": "Dorota Kania",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/cba-wykrylo-sprawce-przecieku/41/e2/bf914d3016b3921a7b8a9714cxxa.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-112",
@@ -3245,7 +3690,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/polska-chce-przejac-od-francuzow-sledztwo-ws-wypadku-pod-grenobl/71/eb/a6771a62559eff1f5e15ab3ec643.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/polska-chce-przejac-od-francuzow-sledztwo-ws-wypadku-pod-grenobl/71/eb/a6771a62559eff1f5e15ab3ec643.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-111",
@@ -3262,7 +3709,9 @@
           "image": "https://img.wprost.pl/img/cba-zatrzymalo-brata-doradcy-leppera/22/56/28707e64b74ee545230dfef68625.webp",
           "has_real_image": true,
           "coauthors": "Michał Krzymowski",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/cba-zatrzymalo-brata-doradcy-leppera/22/56/28707e64b74ee545230dfef68625.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-109",
@@ -3278,7 +3727,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/sekretarki-leppera-probowaly-w-nocy-wejsc-do-jego-gabinetu/47/b9/f2cbd4dd260850f88869ee111104.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/sekretarki-leppera-probowaly-w-nocy-wejsc-do-jego-gabinetu/47/b9/f2cbd4dd260850f88869ee111104.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-110",
@@ -3294,7 +3745,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/lepper-byl-zdruzgotany-mial-lzy-w-oczach/4d/b7/4a5ca96cab63e2610845b38c5854.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/lepper-byl-zdruzgotany-mial-lzy-w-oczach/4d/b7/4a5ca96cab63e2610845b38c5854.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-108",
@@ -3310,7 +3763,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/wojewoda-do-poniedzialku-miasteczko-pielegniarek-musi-zniknac/f8/f0/6ae6cae43eaff52815c6fb88e018.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/wojewoda-do-poniedzialku-miasteczko-pielegniarek-musi-zniknac/f8/f0/6ae6cae43eaff52815c6fb88e018.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-107",
@@ -3326,7 +3781,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/wojewoda-kontroluje-protest-pielegniarek/99/ed/0c5417f0e4d4a6c6ab36229a8bd9.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/wojewoda-kontroluje-protest-pielegniarek/99/ed/0c5417f0e4d4a6c6ab36229a8bd9.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-106",
@@ -3342,7 +3799,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/minister-sportu-moze-miec-klopoty/ae/1b/d59fe515648b1465fc8e2da4d5e4.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/minister-sportu-moze-miec-klopoty/ae/1b/d59fe515648b1465fc8e2da4d5e4.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-104",
@@ -3356,9 +3815,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/109364/Twardy-skruszony.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sala-sadowa.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sala-sadowa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sala-sadowa"
         },
         {
           "id": "tekst-105",
@@ -3374,7 +3836,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/cba-bada-oswiadczenia-majatkowych-pierwszych-parlamentarzystow/73/8d/87295ba5931e1cfca1a8328094b1.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/cba-bada-oswiadczenia-majatkowych-pierwszych-parlamentarzystow/73/8d/87295ba5931e1cfca1a8328094b1.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-103",
@@ -3390,7 +3854,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/z-belfastu-do-mswia/7c/6f/e30487a6ecd882db6xxaa38b1090.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/z-belfastu-do-mswia/7c/6f/e30487a6ecd882db6xxaa38b1090.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-102",
@@ -3404,10 +3870,13 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/108890/Lewica-i-Pielegniarki.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
           "coauthors": "Wiktor Ferfecki",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-101",
@@ -3423,7 +3892,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/nalot-nik-na-kalate/9a/31/f2153f8918cea25a6f8dd35a2843.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/nalot-nik-na-kalate/9a/31/f2153f8918cea25a6f8dd35a2843.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-100",
@@ -3440,7 +3911,9 @@
           "image": "https://img.wprost.pl/img/liderki-protestu-pielegniarek-to-aktywne-dzialaczki-opozycji/4c/45/db1bdbe6e95af841c6ffde1d546a.webp",
           "has_real_image": true,
           "coauthors": "Wiktor Ferfecki",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/liderki-protestu-pielegniarek-to-aktywne-dzialaczki-opozycji/4c/45/db1bdbe6e95af841c6ffde1d546a.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-99",
@@ -3456,7 +3929,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/samoobrona-chce-wejsc-do-resortow-silowych/1d/fe/b583d60a5e2664655f6c15f78cac.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/samoobrona-chce-wejsc-do-resortow-silowych/1d/fe/b583d60a5e2664655f6c15f78cac.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-98",
@@ -3472,7 +3947,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/kluzik-rostkowska-odchodzi-z-ministerstwa-pracy/6e/db/3b78513c194ed58ecdff39981edc.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/kluzik-rostkowska-odchodzi-z-ministerstwa-pracy/6e/db/3b78513c194ed58ecdff39981edc.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-97",
@@ -3488,7 +3965,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/cba-wkroczylo-na-woronicza/19/f2/f955b9f6055d10a0cdxx72521cca.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/cba-wkroczylo-na-woronicza/19/f2/f955b9f6055d10a0cdxx72521cca.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-95",
@@ -3502,9 +3981,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/107997/Zarzuty-dla-dyrektora-Durlika.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/prokuratura.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/prokuratura.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "prokuratura"
         },
         {
           "id": "tekst-94",
@@ -3518,9 +4000,12 @@
           "topic": "RUTKOWSKI i przestępczość",
           "url": "https://www.wprost.pl/tygodnik/108042/Szemrany-detektyw.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/teczki-dokumenty.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/teczki-dokumenty.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "teczki-dokumenty"
         },
         {
           "id": "tekst-96",
@@ -3536,7 +4021,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/beda-zarzuty-dla-dyrektora-durlika/14/d0/2ae08280cb1dd2b23c45bffe483f.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/beda-zarzuty-dla-dyrektora-durlika/14/d0/2ae08280cb1dd2b23c45bffe483f.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-93",
@@ -3552,7 +4039,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/strzelanina-tuz-przed-wizyta-busha/f5/d0/670b65088a22662f1f97d791f203.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/strzelanina-tuz-przed-wizyta-busha/f5/d0/670b65088a22662f1f97d791f203.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-92",
@@ -3566,10 +4055,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/107662/Czlowiek-z-mitow.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/policja-noc.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/policja-noc.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "policja-noc"
         },
         {
           "id": "tekst-91",
@@ -3586,7 +4078,9 @@
           "image": "https://img.wprost.pl/img/immunitet-lyzwinskiego-na-razie-niezagrozony/ca/e6/dbb4cab4e5db95e2167158f44810.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/immunitet-lyzwinskiego-na-razie-niezagrozony/ca/e6/dbb4cab4e5db95e2167158f44810.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-90",
@@ -3600,10 +4094,13 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tylko-u-nas/106723/Minister-Surmacz-odwolany.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-89",
@@ -3620,7 +4117,9 @@
           "image": "https://img.wprost.pl/img/kuba-wojewodzki-przesluchany-przez-abw/6f/2f/4d7bef9c0a14dbbc15643ec7afe9.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/kuba-wojewodzki-przesluchany-przez-abw/6f/2f/4d7bef9c0a14dbbc15643ec7afe9.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-88",
@@ -3634,10 +4133,13 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/106343/Idole-na-haju.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/narkotyki.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/narkotyki.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "narkotyki"
         },
         {
           "id": "tekst-86",
@@ -3653,7 +4155,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/przywieczerski-uciekl-z-usa/2a/ef/7a9007e908dcccfd6dac15293c2c.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/przywieczerski-uciekl-z-usa/2a/ef/7a9007e908dcccfd6dac15293c2c.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-87",
@@ -3667,9 +4171,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/106063/Przywieczerski-uciekl-z-USA.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/granica-przemyt.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/granica-przemyt.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "granica-przemyt"
         },
         {
           "id": "tekst-85",
@@ -3686,7 +4193,9 @@
           "image": "https://img.wprost.pl/img/abw-juz-bada-wariografem-uczestnikow-akcji-u-blidy/17/88/0ba06ba2391c7509aa03246303c1.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/abw-juz-bada-wariografem-uczestnikow-akcji-u-blidy/17/88/0ba06ba2391c7509aa03246303c1.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-84",
@@ -3702,7 +4211,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/prokuratura-zbada-na-wariografie-swiadkow-samobojstwa-blidy/b7/08/5067b561051e9bed0d775082d8c4.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/prokuratura-zbada-na-wariografie-swiadkow-samobojstwa-blidy/b7/08/5067b561051e9bed0d775082d8c4.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-83",
@@ -3718,7 +4229,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/oleksy-nie-stawi-sie-przed-komisja-sledcza/87/bc/231153d0380149e30ac92965ce74.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/oleksy-nie-stawi-sie-przed-komisja-sledcza/87/bc/231153d0380149e30ac92965ce74.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-81",
@@ -3734,7 +4247,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/premier-wezwal-wassermanna/d6/cb/3308bfac0249a40416d210e6f9cc.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/premier-wezwal-wassermanna/d6/cb/3308bfac0249a40416d210e6f9cc.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-82",
@@ -3750,7 +4265,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/film-z-akcji-u-blidy-ma-10-sekund/07/2d/9088cff8d7841fdd009c2c75dc45.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/film-z-akcji-u-blidy-ma-10-sekund/07/2d/9088cff8d7841fdd009c2c75dc45.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-80",
@@ -3764,9 +4281,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/105567/Nielegalny-wiesmac.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/archiwum-prasa.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/archiwum-prasa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "archiwum-prasa"
         },
         {
           "id": "tekst-79",
@@ -3782,7 +4302,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/ludwik-dorn-zbadal-wiesmaca/10/7c/c37b46bce376a4e30f8319afcdf7.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/ludwik-dorn-zbadal-wiesmaca/10/7c/c37b46bce376a4e30f8319afcdf7.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-78",
@@ -3798,7 +4320,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/kornatowski-wyslal-policjantow-do-oleksego/14/5c/f8b85fe3032fb42b2ca904e7930f.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/kornatowski-wyslal-policjantow-do-oleksego/14/5c/f8b85fe3032fb42b2ca904e7930f.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-77",
@@ -3814,7 +4338,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/jozef-oleksy-boje-sie-o-zycie/48/f4/98debd52ee427f1f75d4828e4324.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/jozef-oleksy-boje-sie-o-zycie/48/f4/98debd52ee427f1f75d4828e4324.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-76",
@@ -3828,9 +4354,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/104711/Przywieczerski-odnaleziony-w-USA.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/granica-przemyt.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/granica-przemyt.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "granica-przemyt"
         },
         {
           "id": "tekst-74",
@@ -3846,7 +4375,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/zarzuty-dla-bylego-wojewody-mazowieckiego/ac/2e/3ec4786c1cdf4ab99d6238cc1482.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/zarzuty-dla-bylego-wojewody-mazowieckiego/ac/2e/3ec4786c1cdf4ab99d6238cc1482.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-75",
@@ -3862,7 +4393,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/policja-potwierdza-zarzuty-dla-dabrowskiego/36/bc/24ab0afb0f96273ac4597f93580e.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/policja-potwierdza-zarzuty-dla-dabrowskiego/36/bc/24ab0afb0f96273ac4597f93580e.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-73",
@@ -3876,9 +4409,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/103183/SUPERNIEBEZPIECZNY-NARKOTYK-W-POLSCE.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/narkotyki.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/narkotyki.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "narkotyki"
         },
         {
           "id": "tekst-72",
@@ -3892,10 +4428,13 @@
           "topic": "Kościół i sprawa ks. Gila",
           "url": "https://www.wprost.pl/tylko-u-nas/102569/Nowe-dokumenty-w-sprawie-inwigilacji-prawicy.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sluzby-podsluchy.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sluzby-podsluchy.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sluzby-podsluchy"
         },
         {
           "id": "tekst-71",
@@ -3909,10 +4448,13 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/102192/Prokuratura.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/prokuratura.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/prokuratura.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "prokuratura"
         },
         {
           "id": "tekst-70",
@@ -3926,10 +4468,13 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/101998/Mafiopolo.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/mafia-gangi.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/mafia-gangi.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "mafia-gangi"
         },
         {
           "id": "tekst-69",
@@ -3946,7 +4491,9 @@
           "image": "https://img.wprost.pl/img/pani-prezydent-doniosla-na-pania-dyrektor/e0/ca/0f3809765b0f7fbcaac3048d816e.webp",
           "has_real_image": true,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/pani-prezydent-doniosla-na-pania-dyrektor/e0/ca/0f3809765b0f7fbcaac3048d816e.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-68",
@@ -3962,7 +4509,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/wstrzymywano-pogrzeby-pacjentow-miroslawa-g/f0/6a/6534f89ff3907220f48df757acb0.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/wstrzymywano-pogrzeby-pacjentow-miroslawa-g/f0/6a/6534f89ff3907220f48df757acb0.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-66",
@@ -3976,10 +4525,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "https://www.wprost.pl/tygodnik/101204/Sledztwo.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/prokuratura.jpg",
           "has_real_image": false,
           "coauthors": "Marcin Dzierżanowski",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/prokuratura.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "prokuratura"
         },
         {
           "id": "tekst-67",
@@ -3993,10 +4545,13 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/101424/Policja.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/policja-noc.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/policja-noc.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "policja-noc"
         },
         {
           "id": "tekst-65",
@@ -4013,7 +4568,9 @@
           "image": "https://img.wprost.pl/img/policja-zlapala-sobowtora-stoklosy/cf/5a/a9a33b8b78b1bfd7e94f614284d9.webp",
           "has_real_image": true,
           "coauthors": "Marcin Dzierżanowski",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/policja-zlapala-sobowtora-stoklosy/cf/5a/a9a33b8b78b1bfd7e94f614284d9.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-64",
@@ -4029,7 +4586,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/bienkowski-dostal-ochrone-bor/c1/64/f23747b716d8067618xxd5493d45.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/bienkowski-dostal-ochrone-bor/c1/64/f23747b716d8067618xxd5493d45.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-63",
@@ -4045,7 +4604,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/dorn-zwolnil-doradce/25/32/5e722d27aab0e0d80bfc367665a5.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/dorn-zwolnil-doradce/25/32/5e722d27aab0e0d80bfc367665a5.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-62",
@@ -4059,9 +4620,12 @@
           "topic": "Media i show-biznes",
           "url": "https://www.wprost.pl/kraj/100806/gotowiec-od-dabrowskiego.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/media-telewizja.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/media-telewizja.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "media-telewizja"
         },
         {
           "id": "tekst-61",
@@ -4077,7 +4641,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/premier-zazada-od-kalaty-zwrotu-pieniedzy/62/71/45f83ed2ddbac5016bae3c00c05d.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/premier-zazada-od-kalaty-zwrotu-pieniedzy/62/71/45f83ed2ddbac5016bae3c00c05d.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-60",
@@ -4093,7 +4659,9 @@
           "yt_id": null,
           "image": "https://img.wprost.pl/img/wojewoda-chcial-wyludzic-prawo-jazdy/c2/26/b81b45cfecc9d7d0d36b5d442154.webp",
           "has_real_image": true,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "https://img.wprost.pl/img/wojewoda-chcial-wyludzic-prawo-jazdy/c2/26/b81b45cfecc9d7d0d36b5d442154.webp",
+          "miniatura_zrodlo": "og_image"
         },
         {
           "id": "tekst-59",
@@ -4107,10 +4675,13 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tylko-u-nas/100224/stoklosa-uciekl-do-wenezueli.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/korupcja.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/korupcja.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "korupcja"
         },
         {
           "id": "tekst-57",
@@ -4124,10 +4695,13 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tylko-u-nas/100539/Minister-Kalata-placi-z-budzetu-za-wizazystke.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/biznes-finanse.jpg",
           "has_real_image": false,
           "coauthors": "Jakub Urbański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/biznes-finanse.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "biznes-finanse"
         },
         {
           "id": "tekst-58",
@@ -4141,9 +4715,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tylko-u-nas/100610/czy-dyrektor-w-mswia-zlozyl-falszywe-zeznania.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/prokuratura.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/prokuratura.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "prokuratura"
         },
         {
           "id": "tekst-56",
@@ -4157,10 +4734,13 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/tygodnik/100718/Pani-minister-gotuje.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/biznes-finanse.jpg",
           "has_real_image": false,
           "coauthors": "Jakub Urbański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/biznes-finanse.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "biznes-finanse"
         },
         {
           "id": "tekst-54",
@@ -4174,9 +4754,12 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/kraj/100160/wojewoda-mazowiecki-pijany-na-rowerze.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sala-sadowa.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sala-sadowa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sala-sadowa"
         },
         {
           "id": "tekst-55",
@@ -4190,10 +4773,13 @@
           "topic": "Służby i polityka",
           "url": "https://www.wprost.pl/kraj/100318/kolejne-zatrzymania-ws-katastrofy-mtk.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/zatrzymania.jpg",
           "has_real_image": false,
           "coauthors": "Rafał Pasztelański",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/zatrzymania.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "zatrzymania"
         },
         {
           "id": "tekst-52",
@@ -4207,9 +4793,12 @@
           "topic": "RUTKOWSKI i przestępczość",
           "url": "http://web.archive.org/web/20021025141240id_/http://www.trybuna.com.pl:80/200210/d.htm?id=0403",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/teczki-dokumenty.jpg",
           "has_real_image": false,
-          "featured": true
+          "featured": true,
+          "miniatura_url": "ilustracje/teczki-dokumenty.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "teczki-dokumenty"
         },
         {
           "id": "tekst-51",
@@ -4223,9 +4812,12 @@
           "topic": "RUTKOWSKI i przestępczość",
           "url": "http://web.archive.org/web/20021025142219id_/http://www.trybuna.com.pl:80/200210/d.htm?id=0303",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/granica-przemyt.jpg",
           "has_real_image": false,
-          "featured": true
+          "featured": true,
+          "miniatura_url": "ilustracje/granica-przemyt.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "granica-przemyt"
         },
         {
           "id": "tekst-50",
@@ -4239,10 +4831,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20021004101732id_/http://www.trybuna.com.pl:80/200209/d.htm?id=2831",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/policja-noc.jpg",
           "has_real_image": false,
           "coauthors": "Piotr Ożadowicz",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/policja-noc.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "policja-noc"
         },
         {
           "id": "tekst-45",
@@ -4256,9 +4851,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20020417082654id_/http://www.trybuna.com.pl:80/200204/d.htm?id=922",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/zatrzymania.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/zatrzymania.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "policja-noc"
         },
         {
           "id": "tekst-46",
@@ -4272,10 +4870,13 @@
           "topic": "Służby i polityka",
           "url": "http://web.archive.org/web/20020417031325id_/http://www.trybuna.com.pl:80/200204/d.htm?id=929",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/policja-noc.jpg",
           "has_real_image": false,
           "coauthors": "DS (skrót nierozwinięty), PAP",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/policja-noc.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "policja-noc"
         },
         {
           "id": "tekst-44",
@@ -4289,9 +4890,12 @@
           "topic": "Służby i polityka",
           "url": "http://web.archive.org/web/20020514230846id_/http://www.trybuna.com.pl:80/200203/d.htm?id=2802",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/zatrzymania.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/zatrzymania.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sledztwo-kryminalne"
         },
         {
           "id": "tekst-43",
@@ -4305,9 +4909,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20020712211836id_/http://www.trybuna.com.pl:80/200203/d.htm?id=2702",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sledztwo-kryminalne.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sledztwo-kryminalne.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sledztwo-kryminalne"
         },
         {
           "id": "tekst-42",
@@ -4321,10 +4928,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20020712212637id_/http://www.trybuna.com.pl:80/200203/d.htm?id=2601",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/zatrzymania.jpg",
           "has_real_image": false,
           "coauthors": "Piotr Ożadowicz",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/zatrzymania.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "policja-noc"
         },
         {
           "id": "tekst-41",
@@ -4338,9 +4948,12 @@
           "topic": "Służby i polityka",
           "url": "http://web.archive.org/web/20020712212403id_/http://www.trybuna.com.pl:80/200203/d.htm?id=2502",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sledztwo-kryminalne.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sledztwo-kryminalne.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sledztwo-kryminalne"
         },
         {
           "id": "tekst-40",
@@ -4354,10 +4967,13 @@
           "topic": "Służby i polityka",
           "url": "http://web.archive.org/web/20030530101355id_/http://www.trybuna.com.pl:80/200203/d.htm?id=501",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sala-sadowa.jpg",
           "has_real_image": false,
           "coauthors": "Dawid Sawicki",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sala-sadowa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sala-sadowa"
         },
         {
           "id": "tekst-39",
@@ -4371,9 +4987,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20020718214929id_/http://www.trybuna.com.pl:80/200203/d.htm?id=425",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sledztwo-kryminalne.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sledztwo-kryminalne.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sledztwo-kryminalne"
         },
         {
           "id": "tekst-38",
@@ -4387,9 +5006,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20020708071642id_/http://www.trybuna.com.pl:80/200202/d.htm?id=1629",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/zatrzymania.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/zatrzymania.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "zatrzymania"
         },
         {
           "id": "tekst-37",
@@ -4403,10 +5025,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20020531034306id_/http://www.trybuna.com.pl:80/200112/d13.htm?id=1304",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/archiwum-prasa.jpg",
           "has_real_image": false,
           "coauthors": "JK (skrót nierozwinięty); Anna Turska (nazwisko na końcu strony, rola niejasna)",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/archiwum-prasa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-34",
@@ -4420,10 +5045,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20020507123605id_/http://www.trybuna.com.pl:80/200112/d12.htm?id=1202",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
           "coauthors": "JK (skrót nierozwinięty)",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-35",
@@ -4437,9 +5065,12 @@
           "topic": "Służby i polityka",
           "url": "http://web.archive.org/web/20020507123605id_/http://www.trybuna.com.pl:80/200112/d12.htm?id=1202",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/prokuratura.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/prokuratura.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "prokuratura"
         },
         {
           "id": "tekst-36",
@@ -4453,9 +5084,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20020507123605id_/http://www.trybuna.com.pl:80/200112/d12.htm?id=1202",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/teczki-dokumenty.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/teczki-dokumenty.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "teczki-dokumenty"
         },
         {
           "id": "tekst-33",
@@ -4469,9 +5103,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20011225054456id_/http://www.trybuna.com.pl:80/200112/d11.htm?id=1101",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sala-sadowa.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sala-sadowa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sala-sadowa"
         },
         {
           "id": "tekst-32",
@@ -4485,9 +5122,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20011225055908id_/http://www.trybuna.com.pl:80/200112/d10.htm?id=1001",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/archiwum-prasa.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/archiwum-prasa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "teczki-dokumenty"
         },
         {
           "id": "tekst-30",
@@ -4501,9 +5141,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20011225202110id_/http://www.trybuna.com.pl:80/200112/d8.htm?id=805",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sala-sadowa.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sala-sadowa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sala-sadowa"
         },
         {
           "id": "tekst-31",
@@ -4517,9 +5160,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20011225204134id_/http://www.trybuna.com.pl:80/200112/d8.htm?id=825",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-29",
@@ -4533,9 +5179,12 @@
           "topic": "RUTKOWSKI i przestępczość",
           "url": "http://web.archive.org/web/20020704114432id_/http://www.trybuna.com.pl:80/200112/d6.htm?id=623",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/teczki-dokumenty.jpg",
           "has_real_image": false,
-          "featured": true
+          "featured": true,
+          "miniatura_url": "ilustracje/teczki-dokumenty.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "teczki-dokumenty"
         },
         {
           "id": "tekst-28",
@@ -4549,9 +5198,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20020704114348id_/http://www.trybuna.com.pl:80/200112/d3.htm?id=302",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sluzby-podsluchy.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sluzby-podsluchy.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sluzby-podsluchy"
         },
         {
           "id": "tekst-27",
@@ -4565,9 +5217,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20020430130053id_/http://www.trybuna.com.pl:80/200111/d10.htm?id=1021",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/archiwum-prasa.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/archiwum-prasa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "archiwum-prasa"
         },
         {
           "id": "tekst-26",
@@ -4581,9 +5236,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20020105154039id_/http://www.trybuna.com.pl:80/200111/d9.htm?id=903",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/media-telewizja.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/media-telewizja.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "media-telewizja"
         },
         {
           "id": "tekst-25",
@@ -4597,9 +5255,12 @@
           "topic": "Służby i polityka",
           "url": "http://web.archive.org/web/20010902004218id_/http://www.trybuna.com.pl:80/200108/1403.php",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/mafia-gangi.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/mafia-gangi.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "mafia-gangi"
         },
         {
           "id": "tekst-24",
@@ -4613,9 +5274,12 @@
           "topic": "Służby i polityka",
           "url": "http://web.archive.org/web/20010625071456id_/http://www.trybuna.com.pl:80/10052001/04.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/prokuratura.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/prokuratura.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "teczki-dokumenty"
         },
         {
           "id": "tekst-23",
@@ -4629,9 +5293,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20010630183509id_/http://www.trybuna.com.pl:80/27042001/07.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/archiwum-prasa.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/archiwum-prasa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "teczki-dokumenty"
         },
         {
           "id": "tekst-22",
@@ -4645,9 +5312,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20010501044756id_/http://www.trybuna.com.pl:80/26042001/03.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/teczki-dokumenty.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/teczki-dokumenty.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "teczki-dokumenty"
         },
         {
           "id": "tekst-21",
@@ -4661,9 +5331,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20010630110715id_/http://www.trybuna.com.pl:80/25042001/06.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/archiwum-prasa.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/archiwum-prasa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "archiwum-prasa"
         },
         {
           "id": "tekst-20",
@@ -4677,9 +5350,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20010630110715id_/http://www.trybuna.com.pl:80/25042001/06.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/teczki-dokumenty.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/teczki-dokumenty.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "teczki-dokumenty"
         },
         {
           "id": "tekst-18",
@@ -4693,9 +5369,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20010628105008id_/http://www.trybuna.com.pl:80/17042001/05.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/archiwum-prasa.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/archiwum-prasa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "archiwum-prasa"
         },
         {
           "id": "tekst-16",
@@ -4709,9 +5388,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20010625071035id_/http://www.trybuna.com.pl:80/12042001/03.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/teczki-dokumenty.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/teczki-dokumenty.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "teczki-dokumenty"
         },
         {
           "id": "tekst-15",
@@ -4725,9 +5407,12 @@
           "topic": "Służby i polityka",
           "url": "http://web.archive.org/web/20010425214629id_/http://www.trybuna.com.pl:80/02042001/05.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/prokuratura.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/prokuratura.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "prokuratura"
         },
         {
           "id": "tekst-14",
@@ -4741,9 +5426,12 @@
           "topic": "Służby i polityka",
           "url": "http://web.archive.org/web/20010411105743id_/http://www.trybuna.com.pl:80/31032001/04.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/teczki-dokumenty.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/teczki-dokumenty.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "korupcja"
         },
         {
           "id": "tekst-13",
@@ -4757,10 +5445,13 @@
           "topic": "Służby i polityka",
           "url": "http://web.archive.org/web/20010419213526id_/http://www.trybuna.com.pl:80/30032001/03.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/biznes-finanse.jpg",
           "has_real_image": false,
           "coauthors": "WIT, AR (skróty nierozwinięte)",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/biznes-finanse.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "biznes-finanse"
         },
         {
           "id": "tekst-12",
@@ -4774,9 +5465,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20010622040906id_/http://www.trybuna.com.pl:80/05032001/05.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sledztwo-kryminalne.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sledztwo-kryminalne.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sledztwo-kryminalne"
         },
         {
           "id": "tekst-11",
@@ -4790,10 +5484,13 @@
           "topic": "Służby i polityka",
           "url": "http://web.archive.org/web/20010306193619id_/http://www.trybuna.com.pl:80/28022001/03.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/korupcja.jpg",
           "has_real_image": false,
           "coauthors": "Urszula Wróblewska (autorka)",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/korupcja.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "korupcja"
         },
         {
           "id": "tekst-10",
@@ -4807,9 +5504,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20010512155019id_/http://www.trybuna.com.pl:80/12022001/03.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/narkotyki.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/narkotyki.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "narkotyki"
         },
         {
           "id": "tekst-9",
@@ -4823,9 +5523,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20010418231006id_/http://www.trybuna.com.pl:80/25012001/08.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/granica-przemyt.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/granica-przemyt.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "granica-przemyt"
         },
         {
           "id": "tekst-8",
@@ -4839,9 +5542,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20010210043410id_/http://www.trybuna.com.pl:80/09112000/05.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/biznes-finanse.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/biznes-finanse.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "biznes-finanse"
         },
         {
           "id": "tekst-7",
@@ -4855,10 +5561,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20010218113123id_/http://www.trybuna.com.pl:80/17102000/07.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/sejm-polityka.jpg",
           "has_real_image": false,
           "coauthors": "Maciej Petrycki",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/sejm-polityka.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "sejm-polityka"
         },
         {
           "id": "tekst-6",
@@ -4872,9 +5581,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20010210024537id_/http://www.trybuna.com.pl:80/02102000/11.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/biznes-finanse.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/biznes-finanse.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "biznes-finanse"
         },
         {
           "id": "tekst-5",
@@ -4888,10 +5600,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20010419213734id_/http://www.trybuna.com.pl:80/30082000/03.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/teczki-dokumenty.jpg",
           "has_real_image": false,
           "coauthors": "Maciej Petrycki",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/teczki-dokumenty.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "archiwum-prasa"
         },
         {
           "id": "tekst-4",
@@ -4905,10 +5620,13 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20010703142652id_/http://www.trybuna.com.pl:80/26082000/04.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/archiwum-prasa.jpg",
           "has_real_image": false,
           "coauthors": "Maciej Petrycki",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/archiwum-prasa.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "archiwum-prasa"
         },
         {
           "id": "tekst-3",
@@ -4922,10 +5640,13 @@
           "topic": "Dubaj i książki",
           "url": "http://web.archive.org/web/20010422235030id_/http://www.trybuna.com.pl:80/23082000/06.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/showbiznes-noc.jpg",
           "has_real_image": false,
           "coauthors": "Maciej Petrycki",
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/showbiznes-noc.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "showbiznes-noc"
         },
         {
           "id": "tekst-2",
@@ -4939,9 +5660,12 @@
           "topic": "Śledztwa i społeczeństwo",
           "url": "http://web.archive.org/web/20010703135959id_/http://www.trybuna.com.pl:80/28072000/03.html",
           "yt_id": null,
-          "image": null,
+          "image": "ilustracje/narkotyki.jpg",
           "has_real_image": false,
-          "featured": false
+          "featured": false,
+          "miniatura_url": "ilustracje/narkotyki.jpg",
+          "miniatura_zrodlo": "ilustracja_redakcyjna",
+          "ilustracja_temat": "narkotyki"
         }
       ]
     }
