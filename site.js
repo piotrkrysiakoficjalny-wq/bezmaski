@@ -34,13 +34,19 @@ const navTop = t => t === 'radar' ? 'info-dnia' : t === 'film' ? 'wideo' : t;
 function sideMenu(top) {
   return `<nav class="side-nav" aria-label="Działy (menu boczne)"><p class="sn-h">MENU</p><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${navLabel(id, l)}</a></li>`).join('')}</ul></nav>`;
 }
+/* telefon: w jednym rzędzie trzy działy i przycisk MENU, reszta rozwija się po stuknięciu */
+const NAV_MAIN = ['info-dnia', 'teczki', 'wideo'];
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-nav-more]'); if (!b) return;
+  const on = b.closest('.nav').classList.toggle('open'); b.setAttribute('aria-expanded', on); b.textContent = on ? 'ZWIŃ' : 'MENU';
+});
 function header(top) {
   return `<header class="mast"><div class="wrap mast-row">
     <a class="brand" href="#/" aria-label="Bez Maski — strona główna">${BMLogo()}</a>
     <div class="mast-social">${socialsHtml('socials')}${ytBtn()}</div>
     <a class="btn-informator" href="#/informator"><i aria-hidden="true"></i>INFORMATOR</a>
   </div>
-  <nav class="nav" aria-label="Działy"><ul>${NAV.map(([id, l]) => `<li><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${navLabel(id, l)}</a></li>`).join('')}</ul></nav></header>${appTop(top)}`;
+  <nav class="nav" aria-label="Działy"><ul>${NAV.map(([id, l]) => `<li class="${NAV_MAIN.includes(id) ? '' : 'nav-x'}"><a href="#/${id}" class="${navCls(id)}" ${navTop(top) === id ? 'aria-current="page"' : ''}>${navLabel(id, l)}</a></li>${id === 'wideo' ? `<li><button type="button" class="nav-more${NAV.some(([x]) => x === navTop(top) && !NAV_MAIN.includes(x)) ? ' on' : ''}" aria-expanded="false" data-nav-more>MENU</button></li>` : ''}`).join('')}</ul></nav></header>${appTop(top)}`;
 }
 function footer() {
   return `<footer class="foot"><div class="wrap">

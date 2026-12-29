@@ -818,3 +818,18 @@ body.wm-lock{overflow:hidden}
   .wm-actions{width:100%}
   .wm-actions .btn{flex:1 1 auto}
 }
+
+/* ---- menu na telefonie i tablecie: jeden niski rząd + przycisk MENU ---- */
+.nav-more{display:none}
+@media (max-width:1099.98px){
+  .nav{padding:6px 0 7px}
+  .nav ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 10px}
+  .nav li,.nav li:nth-child(n+10){grid-column:auto}
+  .nav:not(.open) .nav-x{display:none}
+  .nav a,.nav-more{min-height:44px;padding:4px 3px;font-size:12px;letter-spacing:0;line-height:1.15}
+  .nav-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;font-family:'Inter',system-ui,sans-serif;font-weight:800;color:#111;background:#fff;border:1px solid #fff;border-radius:6px;cursor:pointer}
+  .nav-more::before{content:"";width:14px;height:10px;flex:none;background:linear-gradient(currentColor 2px,transparent 2px 4px,currentColor 4px 6px,transparent 6px 8px,currentColor 8px)}
+  .nav-more.on{box-shadow:0 0 0 2px var(--red)}
+  .nav a .nav-lock{margin-left:3px}
+}
+@media (max-width:359.98px){.nav a,.nav-more{font-size:10.5px;padding:4px 1px;min-height:44px}}
