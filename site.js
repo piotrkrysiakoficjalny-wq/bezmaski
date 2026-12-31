@@ -536,9 +536,25 @@ function teczkaRozdzial(t, slug) {
 /* ---------- procesy ---------- */
 // Dział tylko dla wspierających. Treść nie może trafić do data/teczki.json: jest w zaszyfrowanym zbiorze pod kluczem „moje-sprawy”.
 const MS_BUDOWA = 'Moje sprawy są w budowie i będą powstawały na bieżąco.';
+const SPRAWY = [{
+  tytul: 'Sprawa z oskarżenia Jarosława Jakimowicza', status: 'Zakończona prawomocnie', sygn: 'III K 31/21',
+  opis: ['Jarosław Jakimowicz wniósł prywatny akt oskarżenia o zniesławienie (art. 212 k.k.) po wpisie Piotra Krysiaka na Facebooku z 18 stycznia 2021 roku. Wpis nie podawał nazwiska.',
+    'Sąd Rejonowy dla Warszawy-Mokotowa uniewinnił Piotra Krysiaka 20 października 2022 roku. Kosztami procesu obciążył oskarżyciela prywatnego.',
+    'Sąd uznał, że autor wpisu miał prawo poinformować opinię publiczną o toczącym się postępowaniu i w żadnym miejscu nie wskazał Jarosława Jakimowicza jako sprawcy. Sąd nie rozstrzygał, czy do opisanego zdarzenia doszło.',
+    'Jarosław Jakimowicz złożył apelację. 30 czerwca 2023 roku sąd drugiej instancji prawomocnie zakończył sprawę na korzyść Piotra Krysiaka.'],
+  wazne: 'Jarosław Jakimowicz od początku zaprzeczał, że kogokolwiek zgwałcił. Nikomu nie postawiono zarzutów. W marcu 2024 roku prokuratura umorzyła śledztwo opisane we wpisie. Jej rzeczniczka przekazała, że nie doszło do przestępstwa zgwałcenia.',
+  pliki: [['dokumenty/III_K_31_21_wyrok_2022-10-20.pdf', 'Wyrok sądu pierwszej instancji', 'PDF, 1 strona'], ['dokumenty/III_K_31_21_uzasadnienie.pdf', 'Uzasadnienie wyroku', 'PDF, 17 stron']],
+  linki: [['https://www.facebook.com/pkrysiak.96.f/posts/3722564894430487', 'Wpis z 18 stycznia 2021 roku (Facebook)'], ['https://kultura.onet.pl/wiadomosci/prawomocny-wyrok-w-sprawie-jakimowicza-sad-rozklada-rece/6j1ypqv', 'Prawomocny wyrok z 30 czerwca 2023 roku (Onet)'], ['https://wiadomosci.onet.pl/kraj/jaroslaw-jakimowicz-posadzony-o-gwalt-zapadla-decyzja-prokuratury/btbh0vt', 'Umorzenie śledztwa (Onet)']]
+}];
+const sprawaCard = x => `<article class="card sprawa"><p class="eyebrow"><span class="tag">${esc(x.status)}</span> Sygn. akt ${esc(x.sygn)}</p><h2>${esc(x.tytul)}</h2>${x.opis.map(p => `<p>${esc(p)}</p>`).join('')}
+    <div class="notice"><strong>Stanowisko drugiej strony i wynik śledztwa.</strong> ${esc(x.wazne)}</div>
+    <h3>Dokumenty</h3><div class="sprawa-pliki">${x.pliki.map(([u, t, i]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(t)}<small>${esc(i)}</small></a>`).join('')}</div>
+    <p class="small muted">Dokumenty pochodzą z portalu orzeczeń. Dane osób zanonimizował sąd.</p>
+    <h3>Źródła</h3><ul class="srcs">${x.linki.map(([u, t]) => `<li><a class="link" href="${u}" ${ext}>${esc(t)}</a></li>`).join('')}</ul></article>`;
 function procesy() {
   const own = (ZB_OPEN || {})['moje-sprawy'], jest = !!((ZB().meta || {})['moje-sprawy']);
-  return page('Moje sprawy sądowe', 'Moje sprawy sądowe', 'Dział tylko dla wspierających i patronów.', `
+  return page('Moje sprawy sądowe', 'Moje sprawy sądowe', 'Postępowania, w których autor jest stroną. Część materiałów jest dostępna tylko dla wspierających i patronów.', `
+    ${SPRAWY.map(sprawaCard).join('')}
     <div class="notice gold-n vip-bud"><strong>${MS_BUDOWA}</strong></div>
     ${own ? zbEntries(own) : `<div class="card vip-card" style="max-width:680px"><p class="eyebrow" style="color:var(--gold)">Dla wspierających i patronów</p>
       <p class="small muted">Postępowania, w których autor jest stroną: dokumenty, terminy i stan spraw.</p>${jest ? zbForm() : ''}
